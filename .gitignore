@@ -8,6 +8,12 @@
 *.pfx
 secrets/
 credentials/
+*.secret
+*.token
+*credentials*
+*api-key*
+*apikey*
+.secrets/
 
 # Large source recordings / reference videos
 *.mp4
