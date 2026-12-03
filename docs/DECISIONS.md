@@ -2025,3 +2025,30 @@ Entri terbaru di paling atas.
   - GDD diperbarui ke v3.53 dan PRD Spring serta README diselaraskan.
   - Tidak ada perubahan peluang Mutation, urutan roll, atau aturan cuaca.
 - D-102 tidak menaikkan spec menjadi READY dan tidak menetapkan scope Vertical Slice.
+
+
+### D-103 · Penyesuaian Mutation Value Charged
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Nilai Mutation Spring pada D-101/D-102. D-101 tetap menjadi keputusan dasar untuk model Mutation Value aditif, rumus harga, faktor netral, Variant Factor, dan aturan evolusi.
+- Konteks: Pemilik menilai Mutation Value Charged +5,0 masih perlu dinaikkan agar nilai ekonomi Mutation evolusi Shocked → Charged lebih mencerminkan status akhirnya.
+- Keputusan:
+  - Mutation Value **Charged diubah dari +5,0 menjadi +6,0**.
+  - Nilai Mutation Spring final setelah D-102 dan D-103:
+
+    | Mutation | Mutation Value |
+    |---|---:|
+    | Wet | +1,5 |
+    | Flooded | +2,5 |
+    | Hazy | +2,5 |
+    | Foggy | +3,5 |
+    | Shocked | +4,0 |
+    | Charged | +6,0 |
+  - Charged tetap menggantikan Shocked setelah evolusi berhasil; nilai Shocked tidak lagi dihitung.
+  - Rumus harga, faktor netral, peluang roll Charged 15%, dan aturan cuaca tetap mengikuti D-101/D-094 serta keputusan terkait.
+- Dampak:
+  - D-103 hanya mengubah Mutation Value Charged; nilai Mutation Spring lainnya tidak berubah.
+  - GDD diperbarui ke v3.54 dan README, PRD Spring, serta HANDOFF diselaraskan.
+  - Tidak ada perubahan peluang Mutation, urutan roll, aturan cuaca, atau scope Vertical Slice.
+- D-103 tidak menaikkan spec menjadi READY.
