@@ -1996,3 +1996,32 @@ Entri terbaru di paling atas.
   - Pembulatan akhir harga jual jika hasil rumus mengandung pecahan.
   - Apakah seluruh Mutation di musim selain Spring akan memakai skema Mutation Value yang sama dan berapa nilainya.
 - D-101 menetapkan baseline balancing harga dan aturan evolusi Shocked/Charged; tidak menaikkan spec menjadi READY dan tidak menetapkan scope Vertical Slice.
+
+
+### D-102 · Finalisasi Mutation Value Spring: Flooded dan Foggy
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Nilai Mutation Spring pada D-101. D-101 tetap menjadi keputusan dasar untuk model Mutation Value aditif, rumus harga, nilai Mutation lainnya, dan aturan evolusi.
+- Konteks: Pemilik menilai nilai Flooded +3,0 terlalu tinggi dan meminta penyesuaian. Nilai Foggy yang sebelumnya belum ditetapkan juga perlu difinalisasi agar seluruh Mutation Spring memiliki nilai.
+- Keputusan:
+  - Mutation Value **Flooded diubah dari +3,0 menjadi +2,5**.
+  - Mutation Value **Foggy ditetapkan +3,5**.
+  - Nilai Mutation Spring final:
+
+    | Mutation | Mutation Value |
+    |---|---:|
+    | Wet | +1,5 |
+    | Flooded | +2,5 |
+    | Hazy | +2,5 |
+    | Foggy | +3,5 |
+    | Shocked | +4,0 |
+    | Charged | +5,0 |
+
+  - Evolusi tetap menggantikan Mutation asal: Wet → Flooded, Hazy → Foggy, dan Shocked → Charged. Nilai Mutation asal tidak lagi dihitung setelah evolusi berhasil.
+  - Rumus harga, faktor netral, dan Variant Factor tetap mengikuti D-101.
+- Dampak:
+  - D-101 tetap berlaku kecuali dua nilai yang diperbarui oleh D-102.
+  - GDD diperbarui ke v3.53 dan PRD Spring serta README diselaraskan.
+  - Tidak ada perubahan peluang Mutation, urutan roll, atau aturan cuaca.
+- D-102 tidak menaikkan spec menjadi READY dan tidak menetapkan scope Vertical Slice.
