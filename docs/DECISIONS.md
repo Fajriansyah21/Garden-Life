@@ -1929,3 +1929,29 @@ Entri terbaru di paling atas.
   - Apakah stage plot berikutnya mempertahankan pola kapasitas tile berdasarkan luas geometris yang tersedia atau memiliki batas khusus.
   - Detail origin grid, pivot asset, dan toleransi snapping tetap mengikuti perincian teknis FEAT-001.
 - D-099 tidak mengubah ukuran plot tiap stage, aturan ekspansi, Starter Kit, hak Build, Hybrid Collision, atau scope Vertical Slice; tidak menaikkan spec menjadi READY.
+
+
+### D-100 · Kapasitas tile proporsional untuk seluruh stage plot
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Melanjutkan D-099 yang menetapkan footprint tile 16×16 studs dan kapasitas gabungan Stage 1 sebanyak 25 tile. Kapasitas stage berikutnya perlu mengikuti pertambahan luas plot secara proporsional.
+- Keputusan:
+  - Kapasitas maksimum tile mengikuti luas geometris plot berdasarkan footprint satu tile **16×16 studs**.
+  - Kapasitas maksimum gabungan Farm Tile dan Build Tile ditetapkan:
+    - **Stage 1:** plot 80×80 studs, susunan 5×5, maksimum **25 tile**.
+    - **Stage 2:** plot 160×160 studs, susunan 10×10, maksimum **100 tile**.
+    - **Stage 3:** plot 240×240 studs, susunan 15×15, maksimum **225 tile**.
+    - **Stage 4:** plot 320×320 studs, susunan 20×20, maksimum **400 tile**.
+  - Kapasitas berlaku untuk gabungan Farm Tile dan Build Tile, bukan kuota terpisah. Pemain bebas menentukan komposisi kedua jenis tile.
+  - Tidak ada hard cap tambahan di bawah kapasitas geometris. Penempatan tetap harus memenuhi batas plot, grid placement, dan Hybrid Collision.
+  - Kapasitas adalah batas maksimum, bukan kewajiban pemain untuk mengisi seluruh posisi.
+  - D-100 melengkapi D-099 dan tidak mengganti keputusan sebelumnya. Ketentuan ukuran tile 16×16 studs dan kapasitas Stage 1 pada D-099 tetap berlaku.
+- Dampak:
+  - README dan GDD diperbarui; GDD menjadi v3.50.
+  - FEAT-001 diperbarui ke v1.5 dan tetap DRAFT.
+  - HANDOFF diperbarui untuk mencatat kapasitas seluruh stage.
+- Hal yang belum diputuskan:
+  - Detail teknis origin grid, pivot asset, dan toleransi snapping tetap mengikuti perincian FEAT-001.
+  - Aturan objek yang footprint-nya melintasi batas tile atau berada sebagian di luar area tile yang sesuai masih perlu dirinci.
+- D-100 tidak mengubah ukuran plot, aturan ekspansi, Starter Kit, hak Build, Hybrid Collision, atau scope Vertical Slice; tidak menaikkan spec menjadi READY.
