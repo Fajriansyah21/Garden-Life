@@ -58,7 +58,7 @@
 - Farm Tile dan Build Tile ditempatkan dengan grid.
 - Satu sel grid berukuran **4 × 4 studs**.
 - Satu Farm Tile atau Build Tile memiliki footprint **4 × 4 sel grid**, sehingga ukurannya **16 × 16 studs**.
-- Plot Stage 1 berukuran 80 × 80 studs dan menyediakan **25 posisi tile (5 × 5)**. Kapasitas 25 adalah jumlah gabungan Farm Tile dan Build Tile, bukan 25 untuk masing-masing jenis (D-099).
+- Kapasitas gabungan Farm Tile dan Build Tile mengikuti luas plot, dengan ukuran tile tetap 16×16 studs di semua Stage (D-099, D-100): Stage 1 **25** posisi (5×5), Stage 2 **100** (10×10), Stage 3 **225** (15×15), dan Stage 4 **400** (20×20). Kapasitas merupakan batas maksimum gabungan, bukan kewajiban untuk mengisi semuanya.
 - Tanaman menggunakan free placement tetapi wajib ditempatkan di area Farm Tile. Bangunan menggunakan free placement tetapi wajib ditempatkan di area Build Tile. Satu tile dapat menampung banyak objek sesuai kategorinya.
 - Dekorasi menggunakan free placement dan dapat ditempatkan di seluruh area plot tanpa membutuhkan tile.
 - Snap to Grid tersedia sebagai opsi untuk objek free placement.
@@ -88,10 +88,10 @@ Greenhouse (kapasitas 18 tanaman), 4 musim, siklus cuaca, dan dua tier pupuk dit
 
 - Fase: **1 Konsep & GDD**.
 - Gameplay: belum ada implementasi.
-- GDD: v3.49 (2026-12-03).
+- GDD: v3.51 (2026-12-03).
 - Build Mode: `FEAT-001`, status `DRAFT`.
 - Tools & Perawatan Tanaman: `FEAT-002`, status `DRAFT` (v12).
-- Log keputusan: D-001 sampai D-098. Balancing ekonomi tanaman terbaru: Common D-065, Uncommon D-076, Rare D-077/D-080, Epic D-079/D-080, Legendary D-082, Mystic D-083. Kalender global dan siklus spawn buah dicatat pada D-085; sumber Mutation Wet, penghapusan jalur Flooded dari WaterLevel tinggi, dan aturan evolusi Wet yang digantikan Flooded dicatat pada D-086/D-087/D-088; identitas Foggy sebagai buah tertutup kabut tebal dicatat pada D-091 dan nama Mutation Hazy untuk cuaca Misty dicatat pada D-092; identitas Shocked sebagai dampak listrik langsung dan Charged sebagai energi tersimpan dicatat pada D-093; aturan urutan evaluasi roll Wet dan Flooded pada tick yang sama, peluang baseline per tick, serta multiplier Mutation Spring dan Variant dicatat pada D-094; titik epoch kalender ditetapkan sebelum launch. Roster reguler kini 21 tanaman setelah Starfruit ditambahkan melalui D-081. D-066 adalah riwayat provisional Uncommon dan telah digantikan D-076.
+- Log keputusan: D-001 sampai D-100. Balancing ekonomi tanaman terbaru: Common D-065, Uncommon D-076, Rare D-077/D-080, Epic D-079/D-080, Legendary D-082, Mystic D-083. Kalender global dan siklus spawn buah dicatat pada D-085; sumber Mutation Wet, penghapusan jalur Flooded dari WaterLevel tinggi, dan aturan evolusi Wet yang digantikan Flooded dicatat pada D-086/D-087/D-088; identitas Foggy sebagai buah tertutup kabut tebal dicatat pada D-091 dan nama Mutation Hazy untuk cuaca Misty dicatat pada D-092; identitas Shocked sebagai dampak listrik langsung dan Charged sebagai energi tersimpan dicatat pada D-093; aturan urutan evaluasi roll Wet dan Flooded pada tick yang sama, peluang baseline per tick, serta multiplier Mutation Spring dan Variant dicatat pada D-094; titik epoch kalender ditetapkan sebelum launch. Roster reguler kini 21 tanaman setelah Starfruit ditambahkan melalui D-081. D-066 adalah riwayat provisional Uncommon dan telah digantikan D-076.
 - Tidak ada spec yang berstatus `READY`; hanya pemilik yang dapat menyetujui status tersebut.
 
 ## Dokumen utama
