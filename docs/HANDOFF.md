@@ -1707,3 +1707,29 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
   - Scenery kosmetik di luar batas Build diasumsikan tidak memiliki collision dan tidak ikut sistem placement.
   - `CLAUDE.md` tidak dibuat karena D-095 menetapkan Codex sebagai satu-satunya Engineer aktif; aturan agen dicatat di AGENTS.md.
   - Catatan Obsidian tetap DRAFT/PROPOSED dan tidak diubah dalam pekerjaan repository ini.
+
+
+## 2026-12-03 · ChatGPT Website -> Pemilik (Identitas Pemain & Filosofi Sesi)
+- Selesai:
+  - Pemilik menyetujui target pengalaman utama **Creative Cozy Player**: pemain ingin menciptakan dan mengembangkan kebun impian dalam suasana santai; kreativitas, koleksi tanaman, dan perawatan tanpa tekanan menjadi motivasi utama; sosial bersifat opsional.
+  - Pemilik menyetujui Stardew Valley, Horizons (map Roblox), dan Grow a Garden sebagai game referensi untuk dipelajari.
+  - Pemilik menetapkan durasi sesi bebas/fleksibel seperti Grow a Garden, tanpa target durasi numerik.
+  - D-097 ditambahkan; GDD diperbarui ke v3.47 dan README diselaraskan.
+  - Mulai menerapkan kebiasaan dokumentasi: setiap sesi obrolan Garden Life dicatat dalam HANDOFF; keputusan yang disetujui dicatat append-only dalam DECISIONS; dokumen terkait diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada.
+- Pertanyaan terbuka:
+  - Aspek spesifik yang akan dipelajari dari masing-masing game referensi.
+  - Identitas/judul lengkap map Roblox Horizons.
+  - Prioritas perangkat untuk playtest.
+- Asumsi yang perlu dicek:
+  - Nama "Horizons" dipertahankan sesuai penyebutan pemilik; belum diasumsikan sebagai judul lain.
+  - Durasi sesi bebas tidak berarti seluruh timer/pertumbuhan tanaman harus dirancang tanpa batas offline; detail tersebut tetap mengikuti sistem dan keputusan masing-masing.
+- Workflow dokumentasi:
+  - Setiap sesi obrolan Garden Life harus memiliki ringkasan di HANDOFF.
+  - Keputusan yang secara eksplisit disetujui pemilik ditambahkan ke DECISIONS secara append-only.
+  - GDD, README, atau spec terkait diselaraskan jika substansi sesi mengubahnya.

@@ -12,12 +12,18 @@
 | Platform | Roblox |
 | Genre / pengalaman | Cozy Garden Life Simulator: garden building, decorating, light farming, social co-op |
 | Fokus utama | Kebun pribadi sebagai ruang personal yang terus berkembang; dekorasi, ekspresi, koleksi tanaman, dan perawatan santai |
-| Prioritas pengalaman | Dekorasi & ekspresi personal > sosial/co-op > farming santai > manajemen dan ekonomi ringan |
+| Prioritas pengalaman | Dekorasi & ekspresi personal > sosial/co-op > koleksi dan perawatan kebun > farming santai > manajemen dan ekonomi ringan |
 | Mode bermain | Solo dan multiplayer dalam plot bersama |
 | Mata uang | **Life Coin** |
 | Identitas mata uang | Koin emas dengan ikon daun |
 | Saldo awal pribadi | **1.000 Life Coin** |
 | Item awal | Starter Kit gratis: perlengkapan farming dan dua dekorasi (D-009, D-010) |
+
+## Target pemain & referensi pengalaman
+
+- **Target pengalaman utama:** Creative Cozy Player, yaitu pemain yang ingin menciptakan dan mengembangkan kebun impiannya dalam suasana santai. Mereka menikmati kebebasan berkreasi, mengoleksi tanaman, dan merawat kebun tanpa tekanan. Bermain bersama teman adalah pengalaman tambahan yang menyenangkan, bukan kewajiban.
+- **Game referensi yang disetujui untuk dipelajari:** Stardew Valley, Horizons (map Roblox, identitas/judul lengkap perlu dikonfirmasi), dan Grow a Garden. Persetujuan ini menetapkan daftar referensi, bukan keputusan untuk menyalin seluruh sistemnya.
+- **Durasi sesi:** Bebas/fleksibel, mengikuti pendekatan sesi bebas seperti Grow a Garden. Tidak ada target durasi numerik yang ditetapkan.
 
 ## Pilar desain
 
@@ -80,10 +86,10 @@ Greenhouse (kapasitas 18 tanaman), 4 musim, siklus cuaca, dan dua tier pupuk dit
 
 - Fase: **1 Konsep & GDD**.
 - Gameplay: belum ada implementasi.
-- GDD: v3.46 (2026-12-03).
+- GDD: v3.47 (2026-12-03).
 - Build Mode: `FEAT-001`, status `DRAFT`.
 - Tools & Perawatan Tanaman: `FEAT-002`, status `DRAFT` (v12).
-- Log keputusan: D-001 sampai D-096. Balancing ekonomi tanaman terbaru: Common D-065, Uncommon D-076, Rare D-077/D-080, Epic D-079/D-080, Legendary D-082, Mystic D-083. Kalender global dan siklus spawn buah dicatat pada D-085; sumber Mutation Wet, penghapusan jalur Flooded dari WaterLevel tinggi, dan aturan evolusi Wet yang digantikan Flooded dicatat pada D-086/D-087/D-088; identitas Foggy sebagai buah tertutup kabut tebal dicatat pada D-091 dan nama Mutation Hazy untuk cuaca Misty dicatat pada D-092; identitas Shocked sebagai dampak listrik langsung dan Charged sebagai energi tersimpan dicatat pada D-093; aturan urutan evaluasi roll Wet dan Flooded pada tick yang sama, peluang baseline per tick, serta multiplier Mutation Spring dan Variant dicatat pada D-094; titik epoch kalender ditetapkan sebelum launch. Roster reguler kini 21 tanaman setelah Starfruit ditambahkan melalui D-081. D-066 adalah riwayat provisional Uncommon dan telah digantikan D-076.
+- Log keputusan: D-001 sampai D-097. Balancing ekonomi tanaman terbaru: Common D-065, Uncommon D-076, Rare D-077/D-080, Epic D-079/D-080, Legendary D-082, Mystic D-083. Kalender global dan siklus spawn buah dicatat pada D-085; sumber Mutation Wet, penghapusan jalur Flooded dari WaterLevel tinggi, dan aturan evolusi Wet yang digantikan Flooded dicatat pada D-086/D-087/D-088; identitas Foggy sebagai buah tertutup kabut tebal dicatat pada D-091 dan nama Mutation Hazy untuk cuaca Misty dicatat pada D-092; identitas Shocked sebagai dampak listrik langsung dan Charged sebagai energi tersimpan dicatat pada D-093; aturan urutan evaluasi roll Wet dan Flooded pada tick yang sama, peluang baseline per tick, serta multiplier Mutation Spring dan Variant dicatat pada D-094; titik epoch kalender ditetapkan sebelum launch. Roster reguler kini 21 tanaman setelah Starfruit ditambahkan melalui D-081. D-066 adalah riwayat provisional Uncommon dan telah digantikan D-076.
 - Tidak ada spec yang berstatus `READY`; hanya pemilik yang dapat menyetujui status tersebut.
 
 ## Dokumen utama

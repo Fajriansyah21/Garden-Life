@@ -1864,3 +1864,25 @@ Entri terbaru di paling atas.
   - Jumlah variasi, tema scenery tiap plot, dan aset visual belum diputuskan.
 - Dampak: GDD bagian Dunia/Map, README, dan Game prompt diselaraskan. Tidak mengubah ukuran plot, aturan ekspansi, atau hak Build yang sudah ada.
 - D-096 tidak menetapkan jumlah/tema scenery final, tidak mengubah scope Vertical Slice, dan tidak menaikkan spec menjadi READY.
+
+
+### D-097 · Target pemain, game referensi, dan durasi sesi
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Menetapkan sasaran pengalaman utama, daftar game referensi untuk dipelajari, dan filosofi durasi sesi Garden Life sebagai bagian dari tahap identitas game.
+- Keputusan:
+  - **Target pengalaman utama: Creative Cozy Player.** Garden Life terutama melayani pemain yang ingin menciptakan dan mengembangkan kebun impiannya dalam suasana santai.
+  - Pemain menikmati kebebasan berkreasi, mengoleksi tanaman, dan merawat kebun tanpa tekanan.
+  - Bermain bersama teman merupakan pengalaman tambahan yang menyenangkan, bukan kewajiban.
+  - **Game referensi yang disetujui untuk dipelajari:** Stardew Valley, Horizons (map Roblox; identitas/judul lengkap perlu dikonfirmasi), dan Grow a Garden.
+  - Persetujuan daftar referensi tidak berarti seluruh mekanik atau sistem dari game tersebut harus ditiru atau masuk scope Garden Life.
+  - **Durasi sesi bebas/fleksibel**, mengikuti pendekatan sesi bebas seperti Grow a Garden. Pemain boleh bermain sebentar atau lama; tidak ditetapkan target durasi numerik.
+  - Prinsip pengalaman sesi singkat yang tetap bermakna dan tidak menghukum pemain yang pergi tetap berlaku.
+- Dampak: GDD bagian identitas, target pemain, game referensi, dan panjang sesi diperbarui ke v3.47; README diselaraskan.
+- Hal yang belum diputuskan:
+  - Aspek spesifik yang akan dipelajari dari setiap game referensi.
+  - Identitas/judul lengkap map Roblox Horizons.
+  - Prioritas perangkat untuk playtest (PC atau perangkat sentuh).
+  - Metrik playtest dan baseline keberhasilan.
+- D-097 tidak menetapkan scope fitur First Release, tidak menambahkan mekanik baru, dan tidak menaikkan spec menjadi READY.

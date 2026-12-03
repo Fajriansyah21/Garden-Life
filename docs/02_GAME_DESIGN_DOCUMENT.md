@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.46 · **Terakhir diubah:** 2026-12-03
+**Versi:** 3.47 · **Terakhir diubah:** 2026-12-03
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -14,15 +14,15 @@
 - **Pengalaman utama:** Kreativitas, relaksasi, rasa memiliki terhadap kebun sebagai ruang personal, koleksi, interaksi sosial, dan kepuasan melihat kebun berkembang sesuai gaya pemain.
 - **Prioritas desain:** Dekorasi dan ekspresi personal > pengalaman sosial/co-op > koleksi dan perawatan kebun > farming santai > manajemen dan ekonomi ringan.
 - **Arah scope:** Visi mencakup pengembangan jangka panjang, tetapi fitur dibagi ke First Release, Post-Release, dan Long-Term Vision. Persetujuan visi tidak otomatis menyetujui seluruh fitur sebagai scope rilis.
-- **Game referensi (3):** **BELUM DIPUTUSKAN**. Jangan menetapkan referensi tanpa persetujuan pemilik.
+- **Game referensi yang disetujui untuk dipelajari:** Stardew Valley, Horizons (map Roblox; identitas/judul lengkap masih perlu dikonfirmasi), dan Grow a Garden. Referensi digunakan untuk mempelajari aspek pengalaman yang relevan, bukan untuk menyalin keseluruhan game.
 - **Player Journey (D-024):** empat tahap pengalaman, yaitu First Visit, Early Garden, Growing Garden, dan Established Garden. Tahap ini bukan level atau gerbang waktu. Rincian pengalaman DRAFT berada di [PLAYER_JOURNEY.md](design/PLAYER_JOURNEY.md).
 
 ## 2. Target pemain
 
-- **Target pengalaman:** Pemain yang ingin bermain santai, menata kebun, mengoleksi dekorasi, dan sesekali mengurus tanaman atau ekonomi.
+- **Target pengalaman utama:** **Creative Cozy Player**. Pemain yang ingin menciptakan dan mengembangkan kebun impiannya dalam suasana santai. Mereka menikmati kebebasan berkreasi, mengoleksi tanaman, dan merawat kebun tanpa tekanan. Bermain bersama teman adalah pengalaman tambahan yang menyenangkan, bukan kewajiban.
 - **Perangkat:** Roblox; UI wajib nyaman untuk PC dan perangkat sentuh.
 - **Mode:** Solo maupun multiplayer/co-op dalam plot yang sama.
-- **Panjang sesi:** **BELUM DIPUTUSKAN**. Core experience harus tetap menyenangkan dalam sesi singkat dan tidak menghukum pemain yang pergi.
+- **Panjang sesi:** **Bebas/fleksibel**, mengikuti pendekatan sesi bebas seperti Grow a Garden. Pemain dapat bermain sebentar atau lama; tidak ada target durasi numerik yang ditetapkan. Core experience tetap harus menyenangkan dalam sesi singkat dan tidak menghukum pemain yang pergi.
 
 ## 3. Core loop
 
