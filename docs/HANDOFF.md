@@ -1733,3 +1733,25 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
   - Setiap sesi obrolan Garden Life harus memiliki ringkasan di HANDOFF.
   - Keputusan yang secara eksplisit disetujui pemilik ditambahkan ke DECISIONS secara append-only.
   - GDD, README, atau spec terkait diselaraskan jika substansi sesi mengubahnya.
+
+
+## 2026-12-03 · ChatGPT Website -> Pemilik (Koreksi Aturan Area Tile)
+- Selesai:
+  - Pemilik mengonfirmasi bahwa Farm Tile dan Build Tile adalah area penempatan berdasarkan kategori, bukan slot satu objek.
+  - Tanaman wajib berada di area Farm Tile dan menggunakan free placement.
+  - Bangunan wajib berada di area Build Tile dan menggunakan free placement.
+  - Dekorasi bebas ditempatkan di seluruh area plot tanpa membutuhkan tile.
+  - Satu tile dapat menampung banyak objek sesuai kategorinya.
+  - D-098 ditambahkan sebagai keputusan baru yang menggantikan bagian D-004 yang bertentangan; D-003, D-005, dan D-007 tetap dipertahankan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.48)
+  - docs/DECISIONS.md
+  - docs/design/FEAT-001_build_mode.md (v1.3, DRAFT)
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Aturan validasi jika footprint objek melintasi batas dua tile atau sebagian berada di luar area tile yang sesuai.
+- Asumsi / risiko:
+  - Validasi area kategori harus dibedakan dari Hybrid Collision D-005.
+  - Tidak ada perubahan kode atau scope Vertical Slice.
