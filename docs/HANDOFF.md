@@ -1,3 +1,24 @@
+## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Ukuran dan Kapasitas Tile Stage 1)
+- Selesai:
+  - Pemilik menyetujui ukuran Farm Tile dan Build Tile menjadi 16×16 studs, terdiri dari 4×4 sel grid dengan ukuran dasar 4×4 studs.
+  - Plot Stage 1 berukuran 80×80 studs menyediakan 25 posisi tile (susunan 5×5).
+  - Kapasitas 25 adalah jumlah gabungan Farm Tile dan Build Tile, dengan komposisi bebas.
+  - D-099 ditambahkan untuk menggantikan ketentuan ukuran tile lama pada D-003/D-007 tanpa mengubah ketentuan lain dari kedua keputusan tersebut.
+  - GDD diperbarui ke v3.49; README dan FEAT-001 v1.4 diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/design/FEAT-001_build_mode.md
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Apakah stage plot berikutnya mengikuti kapasitas tile berdasarkan luas geometris atau memiliki batas khusus?
+  - Aturan validasi footprint objek yang melintasi batas tile atau berada sebagian di luar area tile yang sesuai masih perlu dirinci.
+- Asumsi / risiko:
+  - Belum menetapkan kapasitas tile khusus untuk Stage 2, Stage 3, dan Stage 4.
+  - Perubahan footprint tile memerlukan penyesuaian metadata ukuran/pivot asset dan pengujian grid placement; tidak ada perubahan kode gameplay dalam pekerjaan ini.
+
 ## 2026-12-03 · ChatGPT Website -> Pemilik / Codex / ChatGPT Work
 - Keputusan pemilik: Opsi A. Codex menggantikan Claude sebagai satu-satunya Engineer aktif Garden Life.
 - Selesai:

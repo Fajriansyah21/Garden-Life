@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.48 · **Terakhir diubah:** 2026-12-03
+**Versi:** 3.49 · **Terakhir diubah:** 2026-12-03
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -239,7 +239,8 @@ Prioritas di atas adalah rekomendasi awal untuk konsep, bukan persetujuan scope 
 - Detail jumlah variasi scenery, tema visual tiap plot, dan asetnya **BELUM DIPUTUSKAN**.
 
 ### Tile, dekorasi, bangunan, dan tanaman
-- Farm Tile dan Build Tile masing-masing menempati footprint 5×5 sel grid. Berdasarkan D-007, 1 sel = 4×4 studs sehingga footprint satu tile = 20×20 studs dan menggunakan **grid placement**.
+- Farm Tile dan Build Tile masing-masing menempati footprint **4×4 sel grid**. Satu sel berukuran 4×4 studs, sehingga footprint satu tile adalah **16×16 studs** dan menggunakan **grid placement** (D-099).
+- Plot Stage 1 berukuran 80×80 studs dan menyediakan **25 posisi tile dalam susunan 5×5**. Jumlah maksimal 25 berlaku untuk gabungan Farm Tile dan Build Tile, bukan 25 per jenis. Komposisi kedua jenis tile bebas selama totalnya tidak melebihi 25.
 - Farm/Build Tile harus dibeli dan masuk inventori terlebih dahulu sebelum ditempatkan.
 - **Tanaman:** menggunakan free placement dan wajib ditempatkan di area Farm Tile. Tanaman tidak mengikuti grid tile; posisinya bebas selama berada di area Farm Tile yang sesuai.
 - **Bangunan:** menggunakan free placement dan wajib ditempatkan di area Build Tile. Bangunan tidak mengikuti grid tile; posisinya bebas selama berada di area Build Tile yang sesuai.
@@ -438,8 +439,8 @@ UI yang dibutuhkan secara konseptual:
 | Plot | Area kebun milik satu Original Owner | `Plot` |
 | Original Owner | Pemilik permanen plot | `OriginalOwner` |
 | Active Owner | Anggota yang memegang kendali aktif plot saat sesi | `ActiveOwner` |
-| Farm Tile | Tile untuk area pertanian, ukuran 5×5 | `FarmTile` |
-| Build Tile | Tile untuk area pembangunan, ukuran 5×5 | `BuildTile` |
+| Farm Tile | Area pertanian berukuran 16×16 studs (4×4 sel grid) | `FarmTile` |
+| Build Tile | Area pembangunan berukuran 16×16 studs (4×4 sel grid) | `BuildTile` |
 | Decoration | Objek dekorasi yang tidak membutuhkan tile | `Decoration` |
 | Life Coin | Mata uang utama pemain | `LifeCoin` |
 | Shared Savings | Saldo bersama yang dimiliki plot | `SharedSavings` |
