@@ -1668,3 +1668,18 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
   - docs/DECISIONS.md (D-047)
   - docs/HANDOFF.md
 - Pertanyaan terbuka: harga item, mekanik detail tanaman Strict, detail visual tanaman Layu.
+
+
+## 2026-12-03 · ChatGPT Website -> Pemilik (GitHub ↔ ChatGPT Work)
+- Selesai:
+  - Pemilik menyetujui Feature Branch + Pull Request sebagai jalur wajib untuk seluruh perubahan ChatGPT Work ke GitHub.
+  - Work tidak boleh mengedit branch utama secara langsung.
+  - Perubahan harus disimpan di branch khusus, disertai diff dan laporan, lalu diajukan melalui Pull Request.
+  - Pemilik meninjau dan menentukan merge atau penolakan.
+- File diubah:
+  - docs/ai/COLLABORATIVE_AI_WORKFLOW.md (v0.3, tetap DRAFT)
+  - docs/HANDOFF.md
+- Status workflow: DRAFT; persetujuan atas mekanisme branch/PR tidak berarti seluruh workflow integrasi telah disetujui untuk implementasi.
+- Spec READY untuk dikerjakan: tidak ada.
+- Pertanyaan terbuka: metode akses GitHub yang akan digunakan ChatGPT Work dan konfigurasi izin aktualnya.
+- Asumsi yang perlu dicek: koneksi GitHub ChatGPT Work tersedia dan memiliki izin minimum yang diperlukan.
