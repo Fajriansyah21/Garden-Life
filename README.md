@@ -92,7 +92,7 @@ Greenhouse (kapasitas 18 tanaman), 4 musim, siklus cuaca, dan dua tier pupuk dit
 | [GDD](docs/02_GAME_DESIGN_DOCUMENT.md) | Visi, core loop, sistem, ekonomi, dunia, dan scope |
 | [Player Journey](docs/design/PLAYER_JOURNEY.md) | Perjalanan pengalaman pemain dari First Visit hingga Established Garden |
 | [DECISIONS](docs/DECISIONS.md) | Log keputusan yang disetujui; hanya ditambah, tidak menghapus |
-| [HANDOFF](docs/HANDOFF.md) | Status kerja dan serah-terima ChatGPT ↔ Claude |
+| [HANDOFF](docs/HANDOFF.md) | Status kerja dan serah-terima antaragen |
 | [Concept Backlog](docs/design/CONCEPT_BACKLOG.md) | Ide terdahulu, status, dan pertanyaan desain |
 | [PRD Spring](docs/design/PRD_SPRING.md) | Draft kebutuhan produk Spring untuk First Release; belum disetujui |
 | [FEAT-001 Build Mode](docs/design/FEAT-001_build_mode.md) | Spec Build Mode dan Hybrid Placement |
@@ -105,10 +105,12 @@ Greenhouse (kapasitas 18 tanaman), 4 musim, siklus cuaca, dan dua tier pupuk dit
 | Peran | Penanggung jawab | Tugas |
 |---|---|---|
 | Pemilik / Producer | Pemilik proyek | Menentukan arah, menyetujui keputusan dan spec, menguji game |
-| Game Designer | ChatGPT | GDD, keputusan desain yang diusulkan, spec, balancing, analisis |
-| Engineer | Claude | Implementasi Luau, arsitektur teknis, pengujian kode, dan laporan hambatan |
+| Game Designer | ChatGPT Website | GDD, keputusan desain yang diusulkan, spec, balancing, analisis |
+| Repository Workflow | ChatGPT Work | Analisis repo, pekerjaan lintas file dan dokumentasi sesuai izin; bukan Engineer Roblox |
+| Engineer | Codex | Implementasi Luau, debugging, refactoring, code review, pengujian teknis, dan laporan hambatan |
+| Orchestrator | Hermes | Koordinasi agen dan sinkronisasi pengetahuan sesuai izin |
 
-**Aturan kerja:** ChatGPT hanya menyetel spec ke `DRAFT`. Pemilik mengubahnya ke `READY` setelah menyetujui. Claude mengimplementasikan spec yang `READY` dan tidak menebak aturan yang belum diputuskan.
+**Aturan kerja:** ChatGPT Website hanya menyetel spec ke `DRAFT`. Pemilik mengubahnya ke `READY` setelah menyetujui. Codex mengimplementasikan spec yang `READY` dan tidak menebak aturan yang belum diputuskan. D-095 menggantikan penetapan Claude sebagai Engineer pada D-001.
 
 ## Struktur repo
 
