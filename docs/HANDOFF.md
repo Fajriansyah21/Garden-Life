@@ -1,3 +1,27 @@
+## 2026-12-03 · ChatGPT Website -> ChatGPT Work / Hermes / Codex
+- Selesai:
+  - Membaca ulang workflow repo, instruksi ChatGPT Designer dan Claude Engineer, Tech Architecture, Roadmap, serta template Feature Spec.
+  - Membuat `docs/ai/COLLABORATIVE_AI_WORKFLOW.md` v0.1 berstatus DRAFT.
+  - Dokumen mengusulkan pembagian peran ChatGPT Website (planning), ChatGPT Work (repo dan workflow implementasi), Codex (Roblox coding/debugging/testing), Hermes (central orchestrator), GitHub (source of truth), dan Obsidian (shared knowledge base).
+  - Rekomendasi awal memakai GitHub-mediated synchronization dengan Hermes sebagai penulis Obsidian, karena koneksi Obsidian Hermes yang tersedia bersifat lokal dan akses Work ke endpoint lokal belum diverifikasi.
+  - Dokumen mempertahankan CAE-ADR-001–016 dan Master Architecture Blueprint v1.5 sebagai acuan; tidak membuat keputusan baru atau mengubah DECISIONS.
+- File dibuat:
+  - `docs/ai/COLLABORATIVE_AI_WORKFLOW.md`
+- File diubah:
+  - `docs/HANDOFF.md`
+- Spec READY untuk dikerjakan:
+  - Tidak ada.
+- Pertanyaan terbuka untuk pemilik:
+  - Review dan setujui atau revisi rancangan integrasi v0.1.
+  - Tentukan metode Hermes membaca GitHub dan pemicu sinkronisasi.
+  - Tentukan strategi branch/PR untuk ChatGPT Work.
+  - Tentukan lokasi catatan Garden Life di Obsidian tanpa menduplikasi struktur Collaborative AI Ecosystem.
+  - Tentukan jalur Codex mengambil konteks Obsidian melalui Hermes atau MCP lokal.
+- Asumsi / risiko:
+  - Akses GitHub ChatGPT Work, akses GitHub Hermes, dan jalur Codex ke Obsidian masih harus diuji di lingkungan masing-masing.
+  - Tidak ada perubahan kode gameplay, permission, atau konfigurasi koneksi.
+  - Semua usulan di dokumen tetap DRAFT sampai ditinjau dan disetujui pemilik.
+
 ## 2026-11-27 · Kiro -> Pemilik / Claude
 - Selesai:
   - Pemilik menyetujui D-094: Aturan urutan evaluasi roll Wet dan Flooded pada tick yang sama, peluang baseline per tick Mutation Spring, serta multiplier harga jual Mutation Spring dan Variant.
