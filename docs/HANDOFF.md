@@ -1683,3 +1683,27 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
 - Spec READY untuk dikerjakan: tidak ada.
 - Pertanyaan terbuka: metode akses GitHub yang akan digunakan ChatGPT Work dan konfigurasi izin aktualnya.
 - Asumsi yang perlu dicek: koneksi GitHub ChatGPT Work tersedia dan memiliki izin minimum yang diperlukan.
+
+
+## 2026-12-03 · ChatGPT Website -> Pemilik (Fondasi Dunia & Struktur Repository)
+- Selesai:
+  - Mencatat D-096: seluruh plot memakai pondasi dan batas Build identik; variasi hanya scenery kosmetik statis di luar batas Build dan tidak memengaruhi gameplay.
+  - Menyelaraskan README dan GDD dengan aturan D-096.
+  - Menyiapkan struktur folder dokumentasi/perencanaan baru secara bertahap.
+- File diubah / dibuat:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/HANDOFF.md
+  - .gitignore, .env.example, AGENTS.md, Game prompt.md
+  - Design docs/README.md, Art prompts/README.md, Audio plan/README.md, Budgets/README.md, Milestones/README.md, Changelog/README.md
+- Status: perubahan diajukan melalui Pull Request; belum digabungkan ke main.
+- Spec READY untuk dikerjakan: tidak ada.
+- Pertanyaan terbuka:
+  - Migrasi penuh isi `docs/` ke `Design docs/` perlu ditinjau terpisah karena banyak tautan internal dan integrasi workflow yang harus diperbarui.
+  - Direktori teknis `src/`, `assets/`, `maps/`, `tests/`, `tools/`, dan `default.project.json` dipertahankan agar proyek Roblox/Rojo yang ada tidak rusak; perlu konfirmasi jika pemilik memang ingin menghapus atau memindahkannya.
+  - Jumlah variasi scenery dan tema visual masing-masing plot.
+- Asumsi / risiko:
+  - Scenery kosmetik di luar batas Build diasumsikan tidak memiliki collision dan tidak ikut sistem placement.
+  - `CLAUDE.md` tidak dibuat karena D-095 menetapkan Codex sebagai satu-satunya Engineer aktif; aturan agen dicatat di AGENTS.md.
+  - Catatan Obsidian tetap DRAFT/PROPOSED dan tidak diubah dalam pekerjaan repository ini.
