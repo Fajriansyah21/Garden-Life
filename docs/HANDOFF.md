@@ -1,3 +1,15 @@
+## 2026-12-03 · ChatGPT Website -> Pemilik / Codex / ChatGPT Work
+- Keputusan pemilik: Opsi A. Codex menggantikan Claude sebagai satu-satunya Engineer aktif Garden Life.
+- Selesai:
+  - Menambahkan D-095 ke `docs/DECISIONS.md`, secara eksplisit menggantikan penetapan peran Engineer Claude pada D-001 tanpa menghapus riwayat D-001 lainnya.
+  - Memperbarui README, workflow, instruksi Designer, dan Collaborative AI Workflow agar konsisten dengan peran Codex.
+  - Menandai instruksi Claude sebagai arsip historis, bukan instruksi aktif.
+  - Menyiapkan instruksi Engineer Codex pada `docs/ai/CODEX_ENGINEER_INSTRUCTIONS.md`.
+- Status integrasi: Collaborative AI Workflow tetap DRAFT; persetujuan peran Engineer tidak otomatis menyetujui seluruh rancangan integrasi.
+- Spec READY: Tidak ada. FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka: Uji Codex membaca repo dan menjalankan workflow implementasi hanya setelah ada spec READY.
+- Batasan: Tidak ada perubahan kode gameplay, status spec, atau permission koneksi.
+ 
 ## 2026-12-03 · ChatGPT Website -> ChatGPT Work / Hermes / Codex
 - Selesai:
   - Membaca ulang workflow repo, instruksi ChatGPT Designer dan Claude Engineer, Tech Architecture, Roadmap, serta template Feature Spec.
