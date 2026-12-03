@@ -3,12 +3,12 @@
 | Field | Isi |
 |---|---|
 | Status | DRAFT |
-| Versi | v1.4 |
+| Versi | v1.5 |
 | Prioritas | Must |
 | Fase | 2 Vertical Slice (usulan; scope fase menunggu persetujuan pemilik) |
 | Penulis | ChatGPT |
 | Disetujui oleh | |
-| Bergantung pada | D-003, D-004, D-005, D-006, D-007, D-098, D-099 |
+| Bergantung pada | D-003, D-004, D-005, D-006, D-007, D-098, D-099, D-100 |
 | Perkiraan biaya | Belum dinilai Claude |
 
 ## 1. Tujuan pemain
@@ -105,7 +105,11 @@ Setiap asset yang dapat ditempatkan wajib memiliki satu `PlacementProfile` dan b
 |---|---:|---|---|
 | Tile grid footprint | 4×4 | sel grid | D-099; satu tile = 16×16 studs |
 | Grid cell size | 4×4 | studs | D-007; unit grid dasar pada bidang horizontal |
-| Tile world footprint | 16×16 | studs | 4 sel × 4 studs per sel |
+| Tile world footprint | 16×16 | studs | 4 sel × 4 studs per sel; tetap pada semua Stage |
+| Stage 1 tile capacity | 25 | posisi gabungan | 5×5; Farm Tile + Build Tile |
+| Stage 2 tile capacity | 100 | posisi gabungan | 10×10; Farm Tile + Build Tile |
+| Stage 3 tile capacity | 225 | posisi gabungan | 15×15; Farm Tile + Build Tile |
+| Stage 4 tile capacity | 400 | posisi gabungan | 20×20; Farm Tile + Build Tile |
 | Tanaman placement area | Farm Tile | kategori area | Free placement di dalam area Farm Tile |
 | Bangunan placement area | Build Tile | kategori area | Free placement di dalam area Build Tile |
 | Dekorasi placement area | Seluruh plot | kategori area | Free placement tanpa tile |
@@ -131,7 +135,7 @@ Setiap asset yang dapat ditempatkan wajib memiliki satu `PlacementProfile` dan b
 - Dekorasi tidak memerlukan tile, tetapi tetap wajib berada di dalam batas plot.
 - Posisi tile tidak sejajar grid 4-stud: server menolak penempatan.
 - Tile dengan footprint bukan 16×16 studs atau metadata grid yang tidak sesuai D-099: asset tidak dapat ditempatkan sampai metadata diperbaiki.
-- Pada Stage 1, jumlah Farm Tile dan Build Tile yang ditempatkan secara gabungan tidak boleh melebihi 25; server menolak tile ke-26 dan inventori tidak berubah.
+- Kapasitas gabungan Farm Tile dan Build Tile mengikuti Stage aktif: Stage 1 maksimal 25, Stage 2 maksimal 100, Stage 3 maksimal 225, dan Stage 4 maksimal 400. Server menolak penempatan yang melampaui kapasitas Stage aktif dan inventori tidak berubah.
 - Collision tidak valid: preview berstatus tidak valid; tidak ada perubahan data.
 - Metadata asset tidak lengkap: asset tidak dapat dipilih untuk placement.
 - Pemain tidak memiliki hak Build: server menolak permintaan dan UI menampilkan pesan izin.
@@ -231,7 +235,9 @@ Setiap model yang dapat ditempatkan wajib menyediakan metadata PlacementProfile 
 - [ ] Pemain dapat memilih objek dan melihat placement preview.
 - [ ] Farm Tile dan Build Tile mengikuti grid placement 4×4 sel dengan ukuran 4 studs per sel.
 - [ ] Footprint Farm Tile dan Build Tile adalah 16×16 studs.
-- [ ] Stage 1 berukuran 80×80 studs dan dapat menampung 4×4 footprint tile secara geometris.
+- [ ] Ukuran tile tetap 16×16 studs pada seluruh Stage 1–4.
+- [ ] Kapasitas gabungan Farm Tile dan Build Tile adalah 25 pada Stage 1, 100 pada Stage 2, 225 pada Stage 3, dan 400 pada Stage 4.
+- [ ] Server menolak tile tambahan jika kapasitas gabungan Stage aktif sudah tercapai.
 - [ ] Tanaman mendukung free placement hanya di area Farm Tile.
 - [ ] Bangunan mendukung free placement hanya di area Build Tile.
 - [ ] Dekorasi mendukung free placement di seluruh area plot tanpa tile.
@@ -268,3 +274,4 @@ Setiap model yang dapat ditempatkan wajib menyediakan metadata PlacementProfile 
 | v1.2 | 2026-11-15 | Menetapkan ukuran grid dunia 4 studs dan footprint tile 20×20 studs | D-007 menyelaraskan grid tile dengan ukuran plot |
 | v1.3 | 2026-12-03 | Memperjelas tile sebagai area penempatan kategori: tanaman di Farm Tile, bangunan di Build Tile, dekorasi bebas di plot | D-098 mengoreksi bagian D-004 yang sebelumnya membebaskan tanaman/bangunan dari kebutuhan area tile |
 | v1.4 | 2026-12-03 | Mengubah footprint tile menjadi 16×16 studs (4×4 sel) dan menetapkan kapasitas Stage 1 sebanyak 25 tile gabungan | D-099 menggantikan ukuran tile 20×20 studs dan menetapkan susunan 5×5 pada plot 80×80 studs |
+| v1.5 | 2026-12-03 | Menetapkan kapasitas gabungan Stage 1–4 menjadi 25/100/225/400 dengan ukuran tile tetap 16×16 studs | D-100 menetapkan kapasitas berdasarkan luas geometris plot tanpa batas tambahan |
