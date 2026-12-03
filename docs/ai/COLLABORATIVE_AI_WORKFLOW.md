@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | DRAFT |
-| Version | v0.1 |
+| Version | v0.3 |
 | Date | 2026-12-03 |
 | Owner | Project Owner |
 | Prepared by | ChatGPT (Planning) |
@@ -109,8 +109,8 @@ ChatGPT Website (Planning)
 Hermes currently has a working local Obsidian MCP connection according to the owner's previous test report. A local endpoint such as `127.0.0.1` is reachable only from the local machine/network context where it is running. A cloud-hosted Work environment must not be assumed to reach that local endpoint.
 
 Therefore, the recommended initial design is **GitHub-mediated synchronization with Hermes as the Obsidian writer**:
-1. Work reads the connected GitHub repository and performs its assigned work.
-2. Work commits or prepares a reviewable change in GitHub and records a handoff with exact file paths and commit SHA.
+1. Work reads the connected GitHub repository and performs its assigned work on a dedicated feature branch. Work must not edit the default branch directly.
+2. Work commits its changes to the feature branch, opens or prepares a Pull Request against the default branch, and records a handoff with exact file paths, commit SHA, and Pull Request link. The Project Owner reviews and decides whether to merge.
 3. Hermes detects or retrieves the new revision through an authorized GitHub access path.
 4. Hermes validates the source, permission, revision, and write policy.
 5. Hermes writes a curated summary/index/reference to Obsidian through its existing local MCP connection.
@@ -126,7 +126,7 @@ Direct Work-to-Obsidian access may be evaluated later only if the selected Work 
 |---|---|---|---|---|
 | Design proposal created | ChatGPT Website | Commit DRAFT spec or proposed documentation | GitHub | Owner approval required before READY |
 | Spec approved | Project Owner | Change status to READY and record approval | GitHub | Explicit owner action |
-| Repository/documentation task completed | ChatGPT Work | Commit permitted documentation changes and provide diff + validation evidence | GitHub | Review/merge policy applies |
+| Repository/documentation task completed | ChatGPT Work | Commit permitted changes to a dedicated feature branch; open/prep a Pull Request and provide diff + validation evidence | GitHub | Project Owner reviews and approves/rejects merge |
 | Roblox implementation completed | Codex | Commit Luau/code changes and provide diff + test evidence | GitHub | Review/merge policy applies |
 | Canonical project change detected | GitHub | Hermes retrieves changed paths and revision metadata | Hermes intake | Automated retrieval allowed within permissions |
 | Knowledge update prepared | Hermes | Create/update summary with source links and revision | Obsidian | Hybrid Write policy; significant changes require owner approval |
@@ -160,7 +160,7 @@ Every Obsidian note derived from Garden Life repository content should include:
 2. ChatGPT Website checks the current repository context and prepares the design output.
 3. The design output is committed as DRAFT. The owner reviews it and is the only party who changes a feature spec to READY.
 4. Codex receives Roblox implementation tasks with the exact approved spec path, branch, and acceptance criteria. ChatGPT Work receives separate repository/documentation tasks within its permissions.
-5. The assigned implementation owner works on an isolated branch or task scope where practical.
+5. ChatGPT Work always uses a dedicated feature branch and Pull Request; it does not write directly to the default branch. Codex also uses an isolated branch/task scope according to the engineering workflow.
 6. The implementation owner reports changed files, commit/PR, tests run, test results, limitations, and unresolved questions.
 7. Hermes retrieves relevant task and project context from Obsidian on demand and updates the knowledge index under the write policy.
 8. The owner reviews and tests the result in Roblox Studio. Only the owner marks a feature VERIFIED under the current workflow.
@@ -231,7 +231,7 @@ Use a low-risk documentation-only task before any gameplay implementation:
 
 These items remain unresolved until explicitly approved:
 - Which GitHub access method Hermes will use for repository intake (existing authorized connector, local Git checkout, or another approved integration).
-- Whether Work will operate directly on the default branch, feature branches, or pull requests. Recommended default: feature branch + review before merge.
+- No longer open: the Project Owner approved Feature Branch + Pull Request as the mandatory GitHub change path for ChatGPT Work on 2026-12-03. Direct edits to the default branch are not permitted.
 - Which Obsidian folder structure will hold Garden Life synchronized knowledge, without duplicating the existing Collaborative AI Ecosystem architecture folders.
 - Whether Codex retrieves Obsidian context through Hermes, a local MCP connection, or both.
 - Which event/notification mechanism will trigger or schedule synchronization.
@@ -252,3 +252,4 @@ These items remain unresolved until explicitly approved:
 |---|---|---|---|
 | v0.1 | 2026-12-03 | Initial DRAFT of Garden Life multi-agent workflow and integration topology | Align ChatGPT Website, Work, Hermes, Codex, GitHub, and Obsidian |
 | v0.2 | 2026-12-03 | Confirm Codex as sole active Engineer, replacing Claude per D-095 | Record Project Owner role decision |
+| v0.3 | 2026-12-03 | Set Feature Branch + Pull Request as the mandatory Work-to-GitHub change path | Project Owner approval; protect the default branch and require review before merge |
