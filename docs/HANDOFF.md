@@ -1,13 +1,12 @@
-## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Mutation Value Spring)
+## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Finalisasi Mutation Value Spring)
 - Selesai:
-  - Pemilik menyetujui perubahan model ekonomi Mutation dari multiplier individual menjadi Mutation Value aditif.
-  - Rumus harga jual: Base Price × Variant Factor × Total Mutation Value.
-  - Jika tidak ada Mutation atau Variant, faktor terkait bernilai netral 1,0.
-  - Nilai Spring yang disetujui: Wet +1,5; Hazy +2,5; Flooded +3,0; Shocked +4,0; Charged +5,0.
-  - Charged menjadi evolusi Shocked dengan peluang roll 15%; jika berhasil Charged menggantikan Shocked. Keduanya tidak dapat dimiliki bersamaan.
-  - Foggy belum memiliki Mutation Value dan tetap BELUM DIPUTUSKAN.
-  - D-101 ditambahkan untuk menggantikan model harga Mutation D-022/D-094 serta aturan kepemilikan bersamaan Shocked/Charged pada D-093/D-094. Aturan Variant D-022 dan peluang baseline lain D-094 tetap berlaku.
-  - GDD diperbarui ke v3.52; README dan PRD Spring diselaraskan.
+  - Pemilik menyetujui model Mutation Value aditif dan rumus harga jual: Base Price × Variant Factor × Total Mutation Value (D-101).
+  - Nilai Mutation Spring difinalisasi melalui D-102: Wet +1,5; Flooded +2,5; Hazy +2,5; Foggy +3,5; Shocked +4,0; Charged +5,0.
+  - Flooded diturunkan dari +3,0 menjadi +2,5; Foggy ditetapkan +3,5.
+  - Evolusi Wet → Flooded, Hazy → Foggy, dan Shocked → Charged menggantikan Mutation asal, bukan menumpuk.
+  - Faktor netral tanpa Mutation/Variant tetap 1,0; Variant Factor tetap mengikuti D-022.
+  - D-102 memperbarui hanya nilai Flooded dan Foggy pada D-101; peluang dan urutan roll cuaca tidak berubah.
+  - GDD diperbarui ke v3.53; README dan PRD Spring diselaraskan.
 - File diubah:
   - README.md
   - docs/02_GAME_DESIGN_DOCUMENT.md
@@ -16,13 +15,11 @@
   - docs/HANDOFF.md
 - Spec READY untuk dikerjakan: tidak ada.
 - Pertanyaan terbuka:
-  - Mutation Value Foggy.
-  - Aturan pembulatan harga akhir jika hasil perhitungan pecahan.
+  - Pembulatan akhir harga jual jika hasil rumus mengandung pecahan.
   - Apakah skema Mutation Value berlaku juga untuk Mutation musim lain.
 - Asumsi / risiko:
-  - Nilai lama Foggy 2,0× tidak otomatis dikonversi ke Mutation Value baru.
+  - Nilai Mutation Spring sudah lengkap; tidak ada nilai Foggy yang tertunda.
   - Tidak ada perubahan kode gameplay atau scope Vertical Slice.
-
 ---
 
 ## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Kapasitas Tile Stage 1–4)
