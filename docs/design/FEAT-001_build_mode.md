@@ -28,12 +28,16 @@ Pemain dapat menata kebunnya dengan memasang, memindahkan, dan menyimpan tile, b
 1. Pemain memilih objek yang jumlahnya tersedia di inventori.
 2. Sistem membuat placement preview lokal. Preview tidak dianggap sebagai objek dunia yang tersimpan.
 3. Pemain menggerakkan preview dengan mouse atau input sentuh.
-4. Farm Tile dan Build Tile menggunakan grid placement 5×5 sel sesuai D-004. Berdasarkan D-007, setiap sel berukuran 4×4 studs, sehingga footprint satu tile adalah 20×20 studs.
-5. Dekorasi, bangunan, dan tanaman menggunakan free placement sesuai D-004.
+4. Farm Tile dan Build Tile menggunakan grid placement 5×5 sel sesuai D-004. Berdasarkan D-007, setiap sel berukuran 4×4 studs, sehingga footprint tile adalah 20×20 studs.
+5. Tanaman menggunakan free placement dan wajib berada di area Farm Tile. Posisi tanaman tidak diwajibkan mengikuti grid tile.
+6. Bangunan menggunakan free placement dan wajib berada di area Build Tile. Posisi bangunan tidak diwajibkan mengikuti grid tile.
+7. Dekorasi menggunakan free placement dan boleh ditempatkan di seluruh area plot tanpa membutuhkan tile.
+8. Satu Farm Tile dapat menampung banyak tanaman dan satu Build Tile dapat menampung banyak bangunan. Tile merupakan area penempatan berdasarkan kategori, bukan slot satu objek.
+9. Server memvalidasi kategori objek terhadap area tile yang sesuai. Validasi area kategori ini terpisah dari pemeriksaan Hybrid Collision.
 10. Snap to Grid merupakan opsi bagi objek free placement. Status ON/OFF dipertahankan selama sesi Build Mode; nilai default awal **ASUMSI: OFF** agar free placement terasa bebas. Saat ON, posisi snap menggunakan kelipatan 4 studs pada bidang horizontal, relatif terhadap origin grid plot yang ditetapkan server.
 11. Semua objek dapat diputar dalam interval 90° sesuai D-004. Rotasi preview tidak mengubah data inventori.
 12. Preview menampilkan status valid atau tidak valid. Pemain tidak dapat mengonfirmasi preview yang tidak valid.
-13. Saat Place ditekan, client mengirim permintaan penempatan. Server memvalidasi ulang hak Build, inventori, batas plot, metadata objek, dan collision.
+13. Saat Place ditekan, client mengirim permintaan penempatan. Server memvalidasi ulang hak Build, inventori, batas plot, metadata objek, kesesuaian area kategori, dan collision.
 14. Jika validasi server berhasil, server membuat objek pada posisi dan rotasi yang disetujui, menyimpan perubahan layout, lalu mengurangi inventori sebanyak 1.
 15. Jika validasi gagal, tidak ada objek yang dibuat dan inventori tidak berubah.
 
