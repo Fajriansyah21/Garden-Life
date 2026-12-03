@@ -1,3 +1,26 @@
+## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Penyesuaian Mutation Value Charged)
+- Selesai:
+  - Pemilik menetapkan Mutation Value Charged menjadi +6,0, menggantikan nilai +5,0 pada D-101/D-102.
+  - Nilai Spring final: Wet +1,5; Flooded +2,5; Hazy +2,5; Foggy +3,5; Shocked +4,0; Charged +6,0.
+  - D-103 ditambahkan secara append-only; D-101 dan D-102 tetap dipertahankan sebagai riwayat keputusan dan dasar model.
+  - GDD diperbarui ke v3.54; README dan PRD Spring diselaraskan.
+  - Tidak ada perubahan rumus harga, Variant Factor, peluang roll, evolusi Mutation, aturan cuaca, atau scope Vertical Slice selain nilai Charged.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/design/PRD_SPRING.md
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada.
+- Pertanyaan terbuka:
+  - Pembulatan akhir harga jual jika hasil rumus mengandung pecahan.
+  - Apakah skema Mutation Value berlaku juga untuk Mutation musim selain Spring.
+- Asumsi / risiko:
+  - Kenaikan Charged menjadi +6,0 meningkatkan nilai buah dengan Charged; dampak terhadap inflasi tetap perlu diperiksa saat audit ekonomi tanaman dan kombinasi Mutation/Variant.
+  - Tidak ada perubahan kode gameplay atau scope Vertical Slice.
+
+---
+
 ## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Finalisasi Mutation Value Spring)
 - Selesai:
   - Pemilik menyetujui model Mutation Value aditif dan rumus harga jual: Base Price × Variant Factor × Total Mutation Value (D-101).
