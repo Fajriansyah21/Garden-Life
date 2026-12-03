@@ -41,7 +41,7 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 ## 5. Thunderstorm dan perlindungan petir
 - Setiap plot melakukan roll sambaran 1% per tick; maksimal 5 sambaran per plot per episode.
 - Titik sambaran acak dalam plot, radius dampak 8 studs.
-- Buah pada tanaman terdampak mendapat Shocked 100%; setiap buah melakukan roll Charged 15% (D-094). Shocked menggambarkan dampak listrik langsung dari sambaran petir, sedangkan Charged menggambarkan buah yang menyimpan energi listrik (D-093). Jika roll Charged berhasil, Charged menggantikan Shocked; keduanya tidak dapat dimiliki bersamaan. Mutation Value: Shocked +4,0 dan Charged +5,0 (D-101).
+- Buah pada tanaman terdampak mendapat Shocked 100%; setiap buah melakukan roll Charged 15% (D-094). Shocked menggambarkan dampak listrik langsung dari sambaran petir, sedangkan Charged menggambarkan buah yang menyimpan energi listrik (D-093). Jika roll Charged berhasil, Charged menggantikan Shocked; keduanya tidak dapat dimiliki bersamaan. Mutation Value: Shocked +4,0 (D-101) dan Charged +6,0 (D-103).
 - Hasil kondisi tanaman per sambaran bersifat mutually exclusive: 60% tidak rusak, 25% Scorched, 15% mati.
 - WaterLevel bertambah +0,075/tick dan pertumbuhan tanaman menggunakan multiplier 0,80× selama Thunderstorm.
 - **Storm Catcher** (nama final Lightning Rod) radius 24 studs, peluang redirect 50%, maksimal 3 redirect berhasil per item.
@@ -51,7 +51,7 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 ## 6. Ekonomi dan item
 - Harga benih mengikuti D-052: Common 100, Uncommon 500, Rare 2.500, Epic 10.000, Legendary 50.000, Mystic 250.000 Life Coin.
 - Toko Spring First Release terbatas Common, Uncommon, dan Rare.
-- Mutation Value Spring sesuai D-101: Wet +1,5; Flooded +2,5; Hazy +2,5; Foggy +3,5; Shocked +4,0; Charged +5,0. Rumus harga buah: `Base Price × Variant Factor × Total Mutation Value`. Jika tidak ada Variant atau Mutation, faktor terkait bernilai 1,0. Variant Factor tetap mengikuti D-022: Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×.
+- Mutation Value Spring sesuai D-101, D-102, dan D-103: Wet +1,5; Flooded +2,5; Hazy +2,5; Foggy +3,5; Shocked +4,0; Charged +6,0. Rumus harga buah: `Base Price × Variant Factor × Total Mutation Value`. Jika tidak ada Variant atau Mutation, faktor terkait bernilai 1,0. Variant Factor tetap mengikuti D-022: Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×.
 - Harga Storm Catcher, Storm Shield, dan Scorch Balm belum final.
 - Season Pill mengikuti aturan lintas musim: 80% harga jual buah dewasa.
 
