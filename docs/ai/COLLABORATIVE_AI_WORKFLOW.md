@@ -42,6 +42,8 @@ The Obsidian audit reported CAE-ADR-001 through CAE-ADR-016 as recorded and the 
 
 ## 3. Roles and boundaries
 
+> Role assignment confirmed by Project Owner on 2026-12-03 and recorded in D-095. Codex replaces Claude as the sole active Engineer for Garden Life.
+
 | Participant | Primary responsibility | Allowed work in this workflow | Boundary |
 |---|---|---|---|
 | Project Owner | Product owner and final authority | Approve design, scope, access, merges, and release decisions | No agent may infer approval |
@@ -124,7 +126,8 @@ Direct Work-to-Obsidian access may be evaluated later only if the selected Work 
 |---|---|---|---|---|
 | Design proposal created | ChatGPT Website | Commit DRAFT spec or proposed documentation | GitHub | Owner approval required before READY |
 | Spec approved | Project Owner | Change status to READY and record approval | GitHub | Explicit owner action |
-| Implementation completed | Work or Codex | Commit code/docs and provide diff + test evidence | GitHub | Review/merge policy applies |
+| Repository/documentation task completed | ChatGPT Work | Commit permitted documentation changes and provide diff + validation evidence | GitHub | Review/merge policy applies |
+| Roblox implementation completed | Codex | Commit Luau/code changes and provide diff + test evidence | GitHub | Review/merge policy applies |
 | Canonical project change detected | GitHub | Hermes retrieves changed paths and revision metadata | Hermes intake | Automated retrieval allowed within permissions |
 | Knowledge update prepared | Hermes | Create/update summary with source links and revision | Obsidian | Hybrid Write policy; significant changes require owner approval |
 | Context requested | Any authorized agent | Retrieve only relevant notes and canonical source files | Agent context | On-demand retrieval |
@@ -156,7 +159,7 @@ Every Obsidian note derived from Garden Life repository content should include:
 1. Owner selects a design or implementation task.
 2. ChatGPT Website checks the current repository context and prepares the design output.
 3. The design output is committed as DRAFT. The owner reviews it and is the only party who changes a feature spec to READY.
-4. Work or Codex receives a task with the exact approved spec path, branch, and acceptance criteria.
+4. Codex receives Roblox implementation tasks with the exact approved spec path, branch, and acceptance criteria. ChatGPT Work receives separate repository/documentation tasks within its permissions.
 5. The assigned implementation owner works on an isolated branch or task scope where practical.
 6. The implementation owner reports changed files, commit/PR, tests run, test results, limitations, and unresolved questions.
 7. Hermes retrieves relevant task and project context from Obsidian on demand and updates the knowledge index under the write policy.
@@ -248,3 +251,4 @@ These items remain unresolved until explicitly approved:
 | Version | Date | Change | Reason |
 |---|---|---|---|
 | v0.1 | 2026-12-03 | Initial DRAFT of Garden Life multi-agent workflow and integration topology | Align ChatGPT Website, Work, Hermes, Codex, GitHub, and Obsidian |
+| v0.2 | 2026-12-03 | Confirm Codex as sole active Engineer, replacing Claude per D-095 | Record Project Owner role decision |
