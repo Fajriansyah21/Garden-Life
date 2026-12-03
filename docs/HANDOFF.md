@@ -1,3 +1,23 @@
+## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Kapasitas Tile Stage 1–4)
+- Selesai:
+  - Pemilik menyetujui D-100: ukuran Farm Tile dan Build Tile tetap 16×16 studs pada seluruh Stage 1–4.
+  - Kapasitas gabungan Farm Tile + Build Tile mengikuti luas geometris plot: Stage 1 = 25 (5×5), Stage 2 = 100 (10×10), Stage 3 = 225 (15×15), Stage 4 = 400 (20×20).
+  - Tidak ada batas tambahan di bawah kapasitas geometris; komposisi Farm Tile dan Build Tile fleksibel dan kapasitas adalah maksimum, bukan target pengisian.
+  - Grid dasar tetap 4×4 studs; setiap tile tetap 4×4 sel grid.
+  - GDD diperbarui ke v3.51; README, DECISIONS, dan FEAT-001 v1.5 diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/design/FEAT-001_build_mode.md
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Aturan validasi footprint objek yang melintasi batas dua tile atau sebagian berada di luar area tile yang sesuai.
+- Asumsi / risiko:
+  - Kapasitas posisi tile dihitung dari grid plot persegi yang sudah ditetapkan pada setiap Stage.
+  - Tidak ada perubahan kode gameplay atau scope Vertical Slice.
+
 ## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Ukuran dan Kapasitas Tile Stage 1)
 - Selesai:
   - Pemilik menyetujui ukuran Farm Tile dan Build Tile menjadi 16×16 studs, terdiri dari 4×4 sel grid dengan ukuran dasar 4×4 studs.
