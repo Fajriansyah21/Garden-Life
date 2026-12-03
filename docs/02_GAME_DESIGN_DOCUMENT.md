@@ -228,6 +228,16 @@ Prioritas di atas adalah rekomendasi awal untuk konsep, bukan persetujuan scope 
 - Objek yang sudah ditempatkan tetap pada posisi tetap saat plot diperluas.
 - Harga, syarat unlock, dan batas waktu upgrade **BELUM DIPUTUSKAN**.
 
+### Struktur pondasi dan scenery plot (D-096)
+- Keempat plot menggunakan **template pondasi yang identik**. Kesamaan ini mencakup ukuran dan bentuk pondasi, kontur serta elevasi lahan yang dapat dibangun, batas Build, entrance, titik spawn, posisi elemen lingkungan permanen, dan struktur ekspansi.
+- Variasi visual ant plot hanya boleh diterapkan pada **scenery kosmetik di luar batas Build**. Contoh: siluet bukit/tebing latar, pepohonan latar, air terjun atau aliran air dekoratif di kejauhan, dan vegetasi latar.
+- Scenery luar batas Build bersifat statis dan tidak dapat ditempatkan, dipindahkan, dihapus, atau diedit oleh pemain.
+- Scenery tidak memiliki collision atau interaksi yang memengaruhi penempatan objek, navigasi, farming, pertumbuhan, cuaca, Mutation, atau ekonomi. Implementasi visual wajib menjaga area Build dan jalur pemain tetap bebas dari konflik collision.
+- Perbedaan scenery tidak boleh memberikan keuntungan atau kerugian gameplay apa pun. Semua plot harus setara secara fungsional.
+- Layout dan koordinat objek pemain disimpan relatif terhadap template plot yang sama. Perpindahan plot atau pergantian sesi tidak boleh menggeser, menghapus, atau mengubah objek pemain.
+- Variasi scenery adalah kosmetik saja; tidak mengubah pondasi, batas Build, kontur/elevasi area yang dapat dibangun, entrance, spawn, atau transformasi ekspansi.
+- Detail jumlah variasi scenery, tema visual tiap plot, dan asetnya **BELUM DIPUTUSKAN**.
+
 ### Tile, dekorasi, bangunan, dan tanaman
 - Farm Tile dan Build Tile masing-masing menempati footprint 5×5 sel grid. Berdasarkan D-007, 1 sel = 4×4 studs sehingga footprint satu tile = 20×20 studs dan menggunakan **grid placement**.
 - Farm/Build Tile harus dibeli dan masuk inventori terlebih dahulu sebelum ditempatkan.
