@@ -1955,3 +1955,44 @@ Entri terbaru di paling atas.
   - Detail teknis origin grid, pivot asset, dan toleransi snapping tetap mengikuti perincian FEAT-001.
   - Aturan objek yang footprint-nya melintasi batas tile atau berada sebagian di luar area tile yang sesuai masih perlu dirinci.
 - D-100 tidak mengubah ukuran plot, aturan ekspansi, Starter Kit, hak Build, Hybrid Collision, atau scope Vertical Slice; tidak menaikkan spec menjadi READY.
+
+
+### D-101 · Sistem Mutation Value aditif dan evolusi Mutation Spring
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui untuk baseline balancing harga Mutation Spring
+- Menggantikan:
+  - Rumus dan model multiplier Mutation individual pada D-022 dan nilai multiplier Mutation Spring pada D-094.
+  - Ketentuan D-093 dan D-094 yang menyatakan Shocked dan Charged dapat dimiliki bersamaan. Identitas konsep Shocked dan Charged pada D-093 tetap berlaku.
+- Konteks: Pemilik memilih nilai Mutation aditif agar kontribusi tiap Mutation dijumlahkan sebelum diterapkan pada Base Price dan Variant. Mutation evolusi menggantikan Mutation asalnya.
+- Keputusan:
+  - Nilai ekonomi Mutation menggunakan **Mutation Value aditif**, bukan multiplier individual.
+  - Rumus harga jual: **Base Price × Variant Factor × Total Mutation Value**.
+  - Total Mutation Value adalah penjumlahan nilai seluruh Mutation yang tercatat pada buah.
+  - Jika buah tidak memiliki Mutation, faktor Mutation menggunakan nilai netral **1,0**.
+  - Jika buah tidak memiliki Variant, Variant Factor menggunakan nilai netral **1,0**. Jika memiliki Variant, gunakan faktor Variant sesuai D-022: Silver 1,5×, Gold 3,0×, Rainbow 4,0×, dan Seasonal/Cristal 5,0×.
+  - Nilai Mutation Spring yang disetujui:
+    | Mutation | Mutation Value |
+    |---|---:|
+    | Wet | +1,5 |
+    | Hazy | +2,5 |
+    | Flooded | +3,0 |
+    | Shocked | +4,0 |
+    | Charged | +5,0 |
+  - **Foggy** belum memiliki Mutation Value; nilainya tetap BELUM DIPUTUSKAN dan tidak boleh diasumsikan dari multiplier lama.
+  - Evolusi Mutation menggantikan Mutation asal, bukan menumpuknya: Wet → Flooded, Hazy → Foggy, dan Shocked → Charged. Setelah evolusi berhasil, Mutation asal dihapus dari daftar Mutation buah dan nilainya tidak lagi dihitung.
+  - Shocked diberikan 100% pada buah tanaman yang terkena sambaran petir. Setiap buah tersebut melakukan roll Charged 15%; jika berhasil, Charged menggantikan Shocked. Jika gagal, buah tetap Shocked.
+  - Mutation berbeda yang bukan pasangan evolusi tetap dapat dimiliki bersamaan sesuai aturan D-022 dan batas Mutation yang berlaku.
+  - Contoh: Base Price 100, Variant Gold (3,0×), dan buah memiliki Wet + Hazy menghasilkan 100 × 3 × (1,5 + 2,5) = 1.200.
+  - Contoh netral: Base Price 100 tanpa Variant dan tanpa Mutation menghasilkan 100 × 1 × 1 = 100.
+- Dampak:
+  - Harga buah harus menjumlahkan Mutation Value, bukan menjumlahkan multiplier Mutation lama.
+  - Evolusi Wet/Flooded, Hazy/Foggy, dan Shocked/Charged tidak boleh menghitung nilai Mutation asal setelah evolusi berhasil.
+  - D-022 tetap berlaku untuk pemisahan Variant dan Mutation, satu Variant per buah, keunikan Mutation, prioritas visual, dan faktor Variant; hanya model harga Mutation yang digantikan oleh D-101.
+  - D-094 tetap berlaku untuk peluang baseline per tick dan urutan roll Wet/Flooded serta Hazy/Foggy, kecuali ketentuan Shocked/Charged yang digantikan oleh aturan evolusi pada D-101.
+  - D-093 tetap berlaku untuk identitas visual/konsep Shocked dan Charged, tetapi aturan kepemilikan bersamaan digantikan oleh D-101.
+- Hal yang masih BELUM DIPUTUSKAN:
+  - Mutation Value Foggy.
+  - Pembulatan akhir harga jual jika hasil rumus mengandung pecahan.
+  - Apakah seluruh Mutation di musim selain Spring akan memakai skema Mutation Value yang sama dan berapa nilainya.
+- D-101 menetapkan baseline balancing harga dan aturan evolusi Shocked/Charged; tidak menaikkan spec menjadi READY dan tidak menetapkan scope Vertical Slice.
