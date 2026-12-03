@@ -229,8 +229,8 @@ Setiap model yang dapat ditempatkan wajib menyediakan metadata PlacementProfile 
 
 - [ ] Pemain dapat membuka Build Mode dan melihat kategori inventori.
 - [ ] Pemain dapat memilih objek dan melihat placement preview.
-- [ ] Farm Tile dan Build Tile mengikuti grid placement 5×5 sel dengan ukuran 4 studs per sel.
-- [ ] Footprint Farm Tile dan Build Tile adalah 20×20 studs.
+- [ ] Farm Tile dan Build Tile mengikuti grid placement 4×4 sel dengan ukuran 4 studs per sel.
+- [ ] Footprint Farm Tile dan Build Tile adalah 16×16 studs.
 - [ ] Stage 1 berukuran 80×80 studs dan dapat menampung 4×4 footprint tile secara geometris.
 - [ ] Tanaman mendukung free placement hanya di area Farm Tile.
 - [ ] Bangunan mendukung free placement hanya di area Build Tile.
