@@ -1831,3 +1831,19 @@ Entri terbaru di paling atas.
   - Angka peluang dan multiplier ini disetujui sebagai baseline resmi untuk pemodelan simulasi ekonomi dan audit source/sink.
 - Dampak: GDD diperbarui ke v3.45, PRD Spring, README, DECISIONS, dan HANDOFF diselaraskan.
 - D-094 tidak menaikkan spec menjadi READY dan tidak menetapkan scope Vertical Slice.
+
+
+### D-095 · Codex menggantikan Claude sebagai Engineer Garden Life
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Aktif
+- Konteks: Workflow awal Garden Life menetapkan ChatGPT sebagai Perancang dan Claude sebagai Engineer (D-001). Pemilik memilih Codex sebagai pengganti Claude untuk peran Engineer agar implementasi Roblox/Luau dilakukan melalui Codex dalam workflow kolaboratif baru.
+- Keputusan:
+  - Codex menjadi satu-satunya Engineer aktif untuk proyek Garden Life.
+  - Tanggung jawab Engineer meliputi implementasi Luau, debugging, refactoring, code review, pengujian teknis, dan laporan hambatan.
+  - Claude tidak lagi menjadi bagian dari workflow aktif Garden Life dan tidak memiliki penugasan implementasi dalam workflow ini.
+  - ChatGPT Website tetap bertanggung jawab atas desain game, GDD, balancing, feature spec, analisis, dan review desain; tidak menulis kode Luau final.
+  - ChatGPT Work bertanggung jawab atas analisis repository dan workflow dokumentasi/lintas file sesuai izin yang diberikan; bukan Engineer Roblox dan tidak menggantikan Codex.
+  - Pemilik proyek tetap menjadi otoritas akhir untuk persetujuan desain, status READY, scope, akses, merge, pengujian di Roblox Studio, dan rilis.
+  - D-095 menggantikan hanya penetapan peran Engineer Claude pada D-001 untuk workflow Garden Life. Bagian D-001 tentang GitHub sebagai sumber kebenaran dan keputusan lain yang tidak bertentangan tetap berlaku.
+- Dampak: README, workflow, instruksi ChatGPT Designer, dan instruksi Engineer diperbarui untuk menggunakan Codex. Instruksi Claude dipertahankan sebagai arsip historis dan ditandai tidak berlaku untuk workflow aktif Garden Life.
