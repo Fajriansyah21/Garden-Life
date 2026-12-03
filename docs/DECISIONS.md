@@ -1847,3 +1847,20 @@ Entri terbaru di paling atas.
   - Pemilik proyek tetap menjadi otoritas akhir untuk persetujuan desain, status READY, scope, akses, merge, pengujian di Roblox Studio, dan rilis.
   - D-095 menggantikan hanya penetapan peran Engineer Claude pada D-001 untuk workflow Garden Life. Bagian D-001 tentang GitHub sebagai sumber kebenaran dan keputusan lain yang tidak bertentangan tetap berlaku.
 - Dampak: README, workflow, instruksi ChatGPT Designer, dan instruksi Engineer diperbarui untuk menggunakan Codex. Instruksi Claude dipertahankan sebagai arsip historis dan ditandai tidak berlaku untuk workflow aktif Garden Life.
+
+
+### D-096 · Pondasi plot identik dan scenery kosmetik
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Garden Life menyediakan empat plot persisten. Pemilik menginginkan variasi pemandangan kecil antarplot, tetapi pondasi dan batas plot harus sama agar layout dekorasi pemain konsisten ketika berpindah plot dan untuk mengurangi risiko konflik placement/collision.
+- Keputusan:
+  - Seluruh plot wajib memakai template pondasi yang identik: ukuran/bentuk lahan, kontur dan elevasi area yang dapat dibangun, batas Build, entrance, titik spawn, posisi elemen lingkungan permanen, dan struktur ekspansi.
+  - Variasi antarplot hanya boleh berupa scenery kosmetik di luar batas Build.
+  - Scenery luar batas Build bersifat statis dan tidak dapat ditempatkan, dipindahkan, dihapus, atau diedit pemain.
+  - Scenery tidak boleh memiliki collision atau interaksi yang mengubah placement, navigasi, farming, pertumbuhan tanaman, cuaca, Mutation, atau ekonomi.
+  - Variasi scenery tidak boleh memberi keuntungan atau kerugian gameplay. Seluruh plot setara secara fungsional.
+  - Layout objek pemain harus tetap konsisten berdasarkan template plot yang sama; perpindahan plot atau pergantian sesi tidak boleh menggeser, menghapus, atau mengubah objek.
+  - Jumlah variasi, tema scenery tiap plot, dan aset visual belum diputuskan.
+- Dampak: GDD bagian Dunia/Map, README, dan Game prompt diselaraskan. Tidak mengubah ukuran plot, aturan ekspansi, atau hak Build yang sudah ada.
+- D-096 tidak menetapkan jumlah/tema scenery final, tidak mengubah scope Vertical Slice, dan tidak menaikkan spec menjadi READY.

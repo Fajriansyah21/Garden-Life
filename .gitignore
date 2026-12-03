@@ -1,0 +1,41 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+*.secret
+*.token
+*credentials*
+*api-key*
+*apikey*
+.secrets/
+
+# Large source recordings / reference videos
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# Roblox Studio temporary / local files
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxl.locked
+*.rbxlx.locked
+auto-saves/
+*.tmp
+*.temp
+*.bak
+*.log
+
+# Common tooling artifacts
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

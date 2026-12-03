@@ -44,6 +44,8 @@
   | 4 | 320 × 320 studs |
 
 - Setiap upgrade stage memperluas area **40 studs ke kiri, 40 studs ke kanan, 80 studs ke belakang, dan 0 studs ke depan**. Objek yang sudah ditempatkan tidak bergeser.
+- **Struktur pondasi, batas Build, kontur/elevasi lahan, entrance, spawn point, dan posisi elemen lingkungan permanen harus identik pada seluruh plot.**
+- Variasi ant plot hanya boleh berupa scenery kosmetik di luar batas Build. Scenery tidak dapat ditempatkan, dipindahkan, dihapus, atau diubah pemain dan tidak memberi keuntungan gameplay, farming, maupun ekonomi (D-096).
 
 ## Fondasi Build Mode
 
@@ -78,10 +80,10 @@ Greenhouse (kapasitas 18 tanaman), 4 musim, siklus cuaca, dan dua tier pupuk dit
 
 - Fase: **1 Konsep & GDD**.
 - Gameplay: belum ada implementasi.
-- GDD: v3.45 (2026-11-27).
+- GDD: v3.46 (2026-12-03).
 - Build Mode: `FEAT-001`, status `DRAFT`.
 - Tools & Perawatan Tanaman: `FEAT-002`, status `DRAFT` (v12).
-- Log keputusan: D-001 sampai D-094. Balancing ekonomi tanaman terbaru: Common D-065, Uncommon D-076, Rare D-077/D-080, Epic D-079/D-080, Legendary D-082, Mystic D-083. Kalender global dan siklus spawn buah dicatat pada D-085; sumber Mutation Wet, penghapusan jalur Flooded dari WaterLevel tinggi, dan aturan evolusi Wet yang digantikan Flooded dicatat pada D-086/D-087/D-088; identitas Foggy sebagai buah tertutup kabut tebal dicatat pada D-091 dan nama Mutation Hazy untuk cuaca Misty dicatat pada D-092; identitas Shocked sebagai dampak listrik langsung dan Charged sebagai energi tersimpan dicatat pada D-093; aturan urutan evaluasi roll Wet dan Flooded pada tick yang sama, peluang baseline per tick, serta multiplier Mutation Spring dan Variant dicatat pada D-094; titik epoch kalender ditetapkan sebelum launch. Roster reguler kini 21 tanaman setelah Starfruit ditambahkan melalui D-081. D-066 adalah riwayat provisional Uncommon dan telah digantikan D-076.
+- Log keputusan: D-001 sampai D-096. Balancing ekonomi tanaman terbaru: Common D-065, Uncommon D-076, Rare D-077/D-080, Epic D-079/D-080, Legendary D-082, Mystic D-083. Kalender global dan siklus spawn buah dicatat pada D-085; sumber Mutation Wet, penghapusan jalur Flooded dari WaterLevel tinggi, dan aturan evolusi Wet yang digantikan Flooded dicatat pada D-086/D-087/D-088; identitas Foggy sebagai buah tertutup kabut tebal dicatat pada D-091 dan nama Mutation Hazy untuk cuaca Misty dicatat pada D-092; identitas Shocked sebagai dampak listrik langsung dan Charged sebagai energi tersimpan dicatat pada D-093; aturan urutan evaluasi roll Wet dan Flooded pada tick yang sama, peluang baseline per tick, serta multiplier Mutation Spring dan Variant dicatat pada D-094; titik epoch kalender ditetapkan sebelum launch. Roster reguler kini 21 tanaman setelah Starfruit ditambahkan melalui D-081. D-066 adalah riwayat provisional Uncommon dan telah digantikan D-076.
 - Tidak ada spec yang berstatus `READY`; hanya pemilik yang dapat menyetujui status tersebut.
 
 ## Dokumen utama
@@ -113,6 +115,33 @@ Greenhouse (kapasitas 18 tanaman), 4 musim, siklus cuaca, dan dua tier pupuk dit
 **Aturan kerja:** ChatGPT Website hanya menyetel spec ke `DRAFT`. Pemilik mengubahnya ke `READY` setelah menyetujui. Codex mengimplementasikan spec yang `READY` dan tidak menebak aturan yang belum diputuskan. D-095 menggantikan penetapan Claude sebagai Engineer pada D-001.
 
 ## Struktur repo
+
+Struktur kerja dokumentasi dan perencanaan yang dituju:
+
+```
+Garden Life/
+├── .gitignore
+├── .env.example
+├── README.md
+├── AGENTS.md
+├── Game prompt.md
+├── Design docs/
+│   └── README.md
+├── Art prompts/
+│   └── README.md
+├── Audio plan/
+│   └── README.md
+├── Budgets/
+│   └── README.md
+├── Milestones/
+│   └── README.md
+└── Changelog/
+    └── README.md
+```
+
+Direktori teknis dan dokumentasi lama (`default.project.json`, `docs/`, `src/`, `assets/`, `maps/`, `tests/`, `tools/`) dipertahankan selama migrasi bertahap agar konfigurasi Roblox/Rojo dan tautan dokumen yang ada tidak rusak. `docs/` masih menjadi lokasi dokumen desain kanonis pada tahap ini.
+
+Struktur lama:
 
 ```
 Garden-Life/
