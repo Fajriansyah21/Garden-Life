@@ -1,3 +1,6 @@
+> **ARSIP / TIDAK BERLAKU UNTUK WORKFLOW AKTIF GARDEN LIFE**
+> Per 2026-12-03, D-095 menetapkan Codex sebagai satu-satunya Engineer aktif Garden Life dan menggantikan penugasan Claude. File ini dipertahankan sebagai arsip historis; jangan gunakan sebagai instruksi operasional proyek.
+
 # Instruksi Claude: Engineer (Luau / Roblox)
 
 > Tempel isi di bawah garis ke **Project Instructions** di Claude. Kalau memakai Claude Code, simpan juga sebagai `CLAUDE.md` di root repo.
