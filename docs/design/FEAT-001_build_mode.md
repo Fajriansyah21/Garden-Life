@@ -3,12 +3,12 @@
 | Field | Isi |
 |---|---|
 | Status | DRAFT |
-| Versi | v1.2 |
+| Versi | v1.3 |
 | Prioritas | Must |
 | Fase | 2 Vertical Slice (usulan; scope fase menunggu persetujuan pemilik) |
 | Penulis | ChatGPT |
 | Disetujui oleh | |
-| Bergantung pada | D-003, D-004, D-005, D-006, D-007 |
+| Bergantung pada | D-003, D-004, D-005, D-006, D-007, D-098 |
 | Perkiraan biaya | Belum dinilai Claude |
 
 ## 1. Tujuan pemain
@@ -28,14 +28,18 @@ Pemain dapat menata kebunnya dengan memasang, memindahkan, dan menyimpan tile, b
 1. Pemain memilih objek yang jumlahnya tersedia di inventori.
 2. Sistem membuat placement preview lokal. Preview tidak dianggap sebagai objek dunia yang tersimpan.
 3. Pemain menggerakkan preview dengan mouse atau input sentuh.
-4. Farm Tile dan Build Tile menggunakan grid placement 5×5 sel sesuai D-004. Berdasarkan D-007, setiap sel berukuran 4×4 studs, sehingga footprint satu tile adalah 20×20 studs.
-5. Dekorasi, bangunan, dan tanaman menggunakan free placement sesuai D-004.
-6. Snap to Grid merupakan opsi bagi objek free placement. Status ON/OFF dipertahankan selama sesi Build Mode; nilai default awal **ASUMSI: OFF** agar free placement terasa bebas. Saat ON, posisi snap menggunakan kelipatan 4 studs pada bidang horizontal, relatif terhadap origin grid plot yang ditetapkan server.
-7. Semua objek dapat diputar dalam interval 90° sesuai D-004. Rotasi preview tidak mengubah data inventori.
-8. Preview menampilkan status valid atau tidak valid. Pemain tidak dapat mengonfirmasi preview yang tidak valid.
-9. Saat Place ditekan, client mengirim permintaan penempatan. Server memvalidasi ulang hak Build, inventori, batas plot, metadata objek, dan collision.
-10. Jika validasi server berhasil, server membuat objek pada posisi dan rotasi yang disetujui, menyimpan perubahan layout, lalu mengurangi inventori sebanyak 1.
-11. Jika validasi gagal, tidak ada objek yang dibuat dan inventori tidak berubah.
+4. Farm Tile dan Build Tile menggunakan grid placement 5×5 sel sesuai D-004. Berdasarkan D-007, setiap sel berukuran 4×4 studs, sehingga footprint tile adalah 20×20 studs.
+5. Tanaman menggunakan free placement dan wajib berada di area Farm Tile. Posisi tanaman tidak diwajibkan mengikuti grid tile.
+6. Bangunan menggunakan free placement dan wajib berada di area Build Tile. Posisi bangunan tidak diwajibkan mengikuti grid tile.
+7. Dekorasi menggunakan free placement dan boleh ditempatkan di seluruh area plot tanpa membutuhkan tile.
+8. Satu Farm Tile dapat menampung banyak tanaman dan satu Build Tile dapat menampung banyak bangunan. Tile merupakan area penempatan berdasarkan kategori, bukan slot satu objek.
+9. Server memvalidasi kategori objek terhadap area tile yang sesuai. Validasi area kategori ini terpisah dari pemeriksaan Hybrid Collision.
+10. Snap to Grid merupakan opsi bagi objek free placement. Status ON/OFF dipertahankan selama sesi Build Mode; nilai default awal **ASUMSI: OFF** agar free placement terasa bebas. Saat ON, posisi snap menggunakan kelipatan 4 studs pada bidang horizontal, relatif terhadap origin grid plot yang ditetapkan server.
+11. Semua objek dapat diputar dalam interval 90° sesuai D-004. Rotasi preview tidak mengubah data inventori.
+12. Preview menampilkan status valid atau tidak valid. Pemain tidak dapat mengonfirmasi preview yang tidak valid.
+13. Saat Place ditekan, client mengirim permintaan penempatan. Server memvalidasi ulang hak Build, inventori, batas plot, metadata objek, kesesuaian area kategori, dan collision.
+14. Jika validasi server berhasil, server membuat objek pada posisi dan rotasi yang disetujui, menyimpan perubahan layout, lalu mengurangi inventori sebanyak 1.
+15. Jika validasi gagal, tidak ada objek yang dibuat dan inventori tidak berubah.
 
 ### 2.3 Profil tabrakan (Hybrid Collision, D-005)
 Setiap asset yang dapat ditempatkan wajib memiliki satu `PlacementProfile` dan bounding volume yang ditetapkan pada metadata asset.
@@ -47,7 +51,7 @@ Setiap asset yang dapat ditempatkan wajib memiliki satu `PlacementProfile` dan b
 | Detail | Tanaman, pot, lampu kecil, ornamen | Boleh overlap dengan Detail lain. Tidak boleh overlap dengan Solid. |
 
 1. Tabrakan dihitung menggunakan bounding volume asset setelah rotasi diterapkan.
-2. GroundTile hanya diuji terhadap GroundTile. Tile tetap merupakan permukaan dasar, bukan syarat untuk meletakkan objek lain.
+2. GroundTile hanya diuji terhadap GroundTile. Tile merupakan area penempatan berdasarkan kategori: tanaman hanya pada Farm Tile dan bangunan hanya pada Build Tile; dekorasi tidak membutuhkan tile. Validasi area kategori ini bukan pemeriksaan collision.
 3. Solid diuji terhadap Solid dan Detail.
 4. Detail diuji terhadap Solid; Detail tidak diuji terhadap Detail.
 5. Asset tanpa PlacementProfile atau bounding volume yang valid tidak dapat ditempatkan.
@@ -102,6 +106,9 @@ Setiap asset yang dapat ditempatkan wajib memiliki satu `PlacementProfile` dan b
 | Tile grid footprint | 5×5 | sel grid | Sesuai D-004; satu tile = 20×20 studs berdasarkan D-007 |
 | Grid cell size | 4×4 | studs | D-007; unit grid dasar pada bidang horizontal |
 | Tile world footprint | 20×20 | studs | 5 sel × 4 studs per sel |
+| Tanaman placement area | Farm Tile | kategori area | Free placement di dalam area Farm Tile |
+| Bangunan placement area | Build Tile | kategori area | Free placement di dalam area Build Tile |
+| Dekorasi placement area | Seluruh plot | kategori area | Free placement tanpa tile |
 | Snap interval | 4 | studs | Kelipatan unit grid; origin plot ditetapkan server |
 | Rotation step | 90 | derajat | D-004 |
 | Rotation states | 4 | orientasi | 0°, 90°, 180°, 270° |
@@ -119,6 +126,9 @@ Setiap asset yang dapat ditempatkan wajib memiliki satu `PlacementProfile` dan b
 
 - Inventori kosong: tombol Place dinonaktifkan dan UI menampilkan pesan "Item tidak tersedia".
 - Preview di luar plot: preview berstatus tidak valid dan Place dinonaktifkan.
+- Tanaman di luar area Farm Tile: server menolak placement dan inventori tidak berubah.
+- Bangunan di luar area Build Tile: server menolak placement dan inventori tidak berubah.
+- Dekorasi tidak memerlukan tile, tetapi tetap wajib berada di dalam batas plot.
 - Posisi tile tidak sejajar grid 4-stud: server menolak penempatan.
 - Tile dengan footprint bukan 20×20 studs atau metadata grid yang tidak sesuai D-007: asset tidak dapat ditempatkan sampai metadata diperbaiki.
 - Collision tidak valid: preview berstatus tidak valid; tidak ada perubahan data.
@@ -221,7 +231,11 @@ Setiap model yang dapat ditempatkan wajib menyediakan metadata PlacementProfile 
 - [ ] Farm Tile dan Build Tile mengikuti grid placement 5×5 sel dengan ukuran 4 studs per sel.
 - [ ] Footprint Farm Tile dan Build Tile adalah 20×20 studs.
 - [ ] Stage 1 berukuran 80×80 studs dan dapat menampung 4×4 footprint tile secara geometris.
-- [ ] Dekorasi, bangunan, dan tanaman mendukung free placement.
+- [ ] Tanaman mendukung free placement hanya di area Farm Tile.
+- [ ] Bangunan mendukung free placement hanya di area Build Tile.
+- [ ] Dekorasi mendukung free placement di seluruh area plot tanpa tile.
+- [ ] Satu Farm Tile dapat menampung banyak tanaman dan satu Build Tile dapat menampung banyak bangunan.
+- [ ] Validasi kategori area tile dijalankan terpisah dari Hybrid Collision.
 - [ ] Snap to Grid dapat diaktifkan dan dimatikan untuk objek free placement.
 - [ ] Objek dapat diputar dalam interval 90°.
 - [ ] GroundTile tidak dapat overlap dengan GroundTile lain.
@@ -251,3 +265,4 @@ Setiap model yang dapat ditempatkan wajib menyediakan metadata PlacementProfile 
 | v1 | 2026-11-15 | Draft awal Build Mode, Hybrid Placement, dan Hybrid Collision | Merinci keputusan D-003, D-004, dan D-005 |
 | v1.1 | 2026-11-15 | Menetapkan matriks izin Build multiplayer | Pemilik menyetujui D-006; memperjelas izin berdasarkan peran dan kepemilikan objek |
 | v1.2 | 2026-11-15 | Menetapkan ukuran grid dunia 4 studs dan footprint tile 20×20 studs | D-007 menyelaraskan grid tile dengan ukuran plot |
+| v1.3 | 2026-12-03 | Memperjelas tile sebagai area penempatan kategori: tanaman di Farm Tile, bangunan di Build Tile, dekorasi bebas di plot | D-098 mengoreksi bagian D-004 yang sebelumnya membebaskan tanaman/bangunan dari kebutuhan area tile |

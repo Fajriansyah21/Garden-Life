@@ -1886,3 +1886,22 @@ Entri terbaru di paling atas.
   - Prioritas perangkat untuk playtest (PC atau perangkat sentuh).
   - Metrik playtest dan baseline keberhasilan.
 - D-097 tidak menetapkan scope fitur First Release, tidak menambahkan mekanik baru, dan tidak menaikkan spec menjadi READY.
+
+
+### D-098 · Tile sebagai area penempatan berdasarkan kategori objek
+- Tanggal: 2026-12-03
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Memperjelas fungsi Farm Tile dan Build Tile. Keduanya merupakan item tile yang sudah ditetapkan sebelumnya, tetapi aturan lama D-004 keliru menyatakan bahwa tanaman dan bangunan tidak membutuhkan tile sebagai area penempatan.
+- Keputusan:
+  - Farm Tile dan Build Tile tetap merupakan dua item berbeda yang dibeli/diterima ke inventori sebelum ditempatkan, menggunakan grid placement dan ukuran sesuai D-003/D-007.
+  - **Tanaman wajib ditempatkan di area Farm Tile** dan menggunakan free placement di dalam area tersebut.
+  - **Bangunan wajib ditempatkan di area Build Tile** dan menggunakan free placement di dalam area tersebut.
+  - **Dekorasi dapat ditempatkan secara bebas di seluruh area plot** dengan free placement dan tidak membutuhkan Farm Tile atau Build Tile.
+  - Satu Farm Tile dapat menampung banyak tanaman; satu Build Tile dapat menampung banyak bangunan. Tile adalah area penempatan berdasarkan kategori, bukan slot satu objek.
+  - Grid placement berlaku untuk tile. Objek yang ditempatkan pada area tile tetap menggunakan free placement; Snap to Grid tetap merupakan bantuan opsional sesuai D-004.
+  - D-098 menggantikan bagian D-004 yang menyatakan bahwa tanaman dan bangunan tidak memerlukan tile sebagai area penempatan. Bagian D-004 lainnya tetap berlaku, termasuk grid placement tile, free placement objek, Snap to Grid opsional, dan rotasi 90°.
+  - Aturan Hybrid Collision pada D-005 tetap berlaku dan terpisah dari validasi bahwa objek berada pada area tile yang sesuai.
+- Dampak: README, GDD, FEAT-001, dan HANDOFF diselaraskan. GDD diperbarui ke v3.48. FEAT-001 tetap DRAFT.
+- Hal yang belum diputuskan: aturan rinci untuk objek yang footprint-nya melintasi batas dua tile atau berada sebagian di luar area tile yang sesuai perlu dirinci pada FEAT-001 sebelum spec disetujui.
+- D-098 tidak mengubah ukuran tile/grid, hak Build, aturan collision D-005, scope Vertical Slice, dan tidak menaikkan spec menjadi READY.
