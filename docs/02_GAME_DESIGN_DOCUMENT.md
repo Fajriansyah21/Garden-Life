@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.47 · **Terakhir diubah:** 2026-12-03
+**Versi:** 3.48 · **Terakhir diubah:** 2026-12-03
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -241,10 +241,13 @@ Prioritas di atas adalah rekomendasi awal untuk konsep, bukan persetujuan scope 
 ### Tile, dekorasi, bangunan, dan tanaman
 - Farm Tile dan Build Tile masing-masing menempati footprint 5×5 sel grid. Berdasarkan D-007, 1 sel = 4×4 studs sehingga footprint satu tile = 20×20 studs dan menggunakan **grid placement**.
 - Farm/Build Tile harus dibeli dan masuk inventori terlebih dahulu sebelum ditempatkan.
-- Dekorasi, bangunan, dan tanaman menggunakan **free placement**; penempatannya tidak diwajibkan mengikuti grid tile dan tidak membutuhkan tile sebagai alas/slot.
+- **Tanaman:** menggunakan free placement dan wajib ditempatkan di area Farm Tile. Tanaman tidak mengikuti grid tile; posisinya bebas selama berada di area Farm Tile yang sesuai.
+- **Bangunan:** menggunakan free placement dan wajib ditempatkan di area Build Tile. Bangunan tidak mengikuti grid tile; posisinya bebas selama berada di area Build Tile yang sesuai.
+- **Dekorasi:** menggunakan free placement dan dapat ditempatkan di mana saja di dalam area plot, tanpa membutuhkan Farm Tile maupun Build Tile.
+- Satu Farm Tile dapat menampung banyak tanaman dan satu Build Tile dapat menampung banyak bangunan. Tile merupakan area penempatan berdasarkan kategori, bukan slot untuk satu objek.
 - Pemain dapat mengaktifkan atau menonaktifkan **Snap to Grid** sebagai bantuan opsional untuk penempatan objek free placement.
 - Rotasi objek menggunakan interval **90°** sebagai aturan awal.
-- Aturan tabrakan menggunakan **Hybrid Collision**: tile tidak boleh overlap dengan tile lain tetapi tidak memblokir objek di atasnya; bangunan/objek Solid tidak boleh overlap dengan Solid atau Detail; tanaman/dekorasi Detail boleh overlap dengan Detail lain tetapi tidak dengan Solid.
+- Persyaratan berada di area tile yang sesuai adalah validasi kategori penempatan dan terpisah dari aturan tabrakan. Aturan tabrakan menggunakan **Hybrid Collision**: tile tidak boleh overlap dengan tile lain tetapi tidak memblokir objek di atasnya; bangunan/objek Solid tidak boleh overlap dengan Solid atau Detail; tanaman/dekorasi Detail boleh overlap dengan Detail lain tetapi tidak dengan Solid.
 - Setiap asset yang dapat ditempatkan wajib memiliki profil tabrakan dan bounding volume.
 - Batas area penempatan, batas jumlah objek, pemindahan, penyimpanan, serta perilaku objek saat ekspansi plot masih memerlukan detail lanjutan.
 
