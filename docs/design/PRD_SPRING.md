@@ -31,8 +31,8 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 ## 4. Shared Weather & Mutation
 - Cloudy, Drizzle, Rainy, Windy, dan Misty mengikuti angka final pada dokumen Shared Weather Specification (D-061).
 - Wet dapat diperoleh dari semua cuaca basah, dan hanya dari cuaca (D-086). Sumber basah Spring: Drizzle, Rainy, Misty, dan Thunderstorm. Aktivitas pemain, alat penyiraman, dan WaterLevel tinggi tidak menghasilkan Wet. Peluang baseline Wet disetujui 2,5% per tick pada buah eligible (D-094).
-- Cuaca Misty dapat menghasilkan Mutation Hazy dengan peluang baseline 3,0% per tick (D-094), yang menggambarkan buah diselimuti haze/kabut tipis (D-092). Hazy dapat berevolusi menjadi Foggy dengan peluang baseline 1,0% per tick (D-094); Foggy menggambarkan buah yang tertutup kabut tebal (D-091). Evolusi menggantikan Hazy, bukan menumpuk dengannya. Mutation Value: Hazy +2,5; Mutation Value Foggy BELUM DIPUTUSKAN (D-101).
-- Rainy: evaluasi roll Wet dan evolusi Flooded pada tick yang sama dipisahkan: roll Wet untuk buah tanpa Wet/Flooded; roll Flooded hanya untuk buah yang sudah berstatus Wet sebelum tick berjalan; Wet yang baru didapat tidak berevolusi pada tick yang sama (D-094). Peluang baseline evolusi Flooded adalah 1,0% per tick selama Rainy (D-094). Flooded menggantikan Wet; Wet tidak lagi tercatat setelah evolusi berhasil (D-088). Mutation Value: Wet +1,5; Flooded +3,0 (D-101).
+- Cuaca Misty dapat menghasilkan Mutation Hazy dengan peluang baseline 3,0% per tick (D-094), yang menggambarkan buah diselimuti haze/kabut tipis (D-092). Hazy dapat berevolusi menjadi Foggy dengan peluang baseline 1,0% per tick (D-094); Foggy menggambarkan buah yang tertutup kabut tebal (D-091). Evolusi menggantikan Hazy, bukan menumpuk dengannya. Mutation Value: Hazy +2,5; Foggy +3,5 (D-101/D-102).
+- Rainy: evaluasi roll Wet dan evolusi Flooded pada tick yang sama dipisahkan: roll Wet untuk buah tanpa Wet/Flooded; roll Flooded hanya untuk buah yang sudah berstatus Wet sebelum tick berjalan; Wet yang baru didapat tidak berevolusi pada tick yang sama (D-094). Peluang baseline evolusi Flooded adalah 1,0% per tick selama Rainy (D-094). Flooded menggantikan Wet; Wet tidak lagi tercatat setelah evolusi berhasil (D-088). Mutation Value: Wet +1,5; Flooded +2,5 (D-101/D-102).
 - Flooded dari WaterLevel tinggi dihapus. Flooded hanya diperoleh melalui evolusi Wet → Flooded selama Rainy (D-087).
 - WaterLevel disimpan dengan presisi 0,001, rentang 0,000-5,000.
 - Mutation cuaca hanya roll pada plot yang ditempati. Greenhouse tidak menerima Mutation cuaca.
@@ -51,7 +51,7 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 ## 6. Ekonomi dan item
 - Harga benih mengikuti D-052: Common 100, Uncommon 500, Rare 2.500, Epic 10.000, Legendary 50.000, Mystic 250.000 Life Coin.
 - Toko Spring First Release terbatas Common, Uncommon, dan Rare.
-- Mutation Value Spring sesuai D-101: Wet +1,5; Flooded +3,0; Hazy +2,5; Shocked +4,0; Charged +5,0. Mutation Value Foggy BELUM DIPUTUSKAN. Rumus harga buah: `Base Price × Variant Factor × Total Mutation Value`. Jika tidak ada Variant atau Mutation, faktor terkait bernilai 1,0. Variant Factor tetap mengikuti D-022: Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×.
+- Mutation Value Spring sesuai D-101: Wet +1,5; Flooded +2,5; Hazy +2,5; Foggy +3,5; Shocked +4,0; Charged +5,0. Rumus harga buah: `Base Price × Variant Factor × Total Mutation Value`. Jika tidak ada Variant atau Mutation, faktor terkait bernilai 1,0. Variant Factor tetap mengikuti D-022: Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×.
 - Harga Storm Catcher, Storm Shield, dan Scorch Balm belum final.
 - Season Pill mengikuti aturan lintas musim: 80% harga jual buah dewasa.
 
