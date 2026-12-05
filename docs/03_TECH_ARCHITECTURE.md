@@ -21,7 +21,7 @@
 | `src/server/` | `ServerScriptService.Server` |
 | `src/client/` | `StarterPlayer.StarterPlayerScripts.Client` |
 
-## 4. Modul rencana (diisi/direvisi Claude saat mengerjakan FEAT)
+## 4. Modul rencana (diisi/direvisi Codex saat mengerjakan FEAT)
 
 | Modul | Lokasi | Tanggung jawab |
 |---|---|---|
@@ -47,7 +47,7 @@
 - Simpan berkala (mis. tiap 60-120 dtk) dan saat keluar; retry dengan backoff bila DataStore gagal.
 - Cegah dua server menulis profil yang sama (session lock).
 
-Skema awal (diperbarui oleh Claude sesuai spec):
+Skema awal (diperbarui oleh Codex sesuai spec):
 
 ```lua
 {
