@@ -344,7 +344,7 @@ Risiko berikut adalah identifikasi awal, bukan klaim bahwa masalah telah terjadi
 | Roadmap utama | docs/ROADMAP.md | Peta fase, sistem, dependensi, risiko | DRAFT v0.4 |
 | GDD | docs/02_GAME_DESIGN_DOCUMENT.md | Visi dan aturan tingkat tinggi | v3.58 |
 | Decision Log | docs/DECISIONS.md | Keputusan pemilik yang disetujui | D-001–D-108 |
-| Player Journey | docs/design/PLAYER_JOURNEY.md | Pengalaman pemain dari awal hingga progres lanjut | DRAFT v0.5 |
+| Player Journey | docs/design/PLAYER_JOURNEY.md | Pengalaman pemain dari awal hingga progres lanjut | DRAFT v0.6 |
 | PRD Spring | docs/design/PRD_SPRING.md | Kebutuhan musim Spring | DRAFT; belum disetujui untuk scope First Release |
 | Collaborative AI Workflow | docs/ai/COLLABORATIVE_AI_WORKFLOW.md | Peran agen dan alur GitHub/Obsidian | APPROVED v0.3 |
 | Economy Ledger | docs/design/ECONOMY_LEDGER.md | Semua source, sink, dan aliran Life Coin | Belum dibuat |
