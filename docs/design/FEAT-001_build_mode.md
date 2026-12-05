@@ -3,13 +3,13 @@
 | Field | Isi |
 |---|---|
 | Status | DRAFT |
-| Versi | v1.5 |
+| Versi | v1.6 |
 | Prioritas | Must |
 | Fase | 2 Vertical Slice (usulan; scope fase menunggu persetujuan pemilik) |
 | Penulis | ChatGPT |
 | Disetujui oleh | |
 | Bergantung pada | D-003, D-004, D-005, D-006, D-007, D-098, D-099, D-100 |
-| Perkiraan biaya | Belum dinilai Claude |
+| Perkiraan biaya | Belum dinilai Codex |
 
 ## 1. Tujuan pemain
 
@@ -275,3 +275,4 @@ Setiap model yang dapat ditempatkan wajib menyediakan metadata PlacementProfile 
 | v1.3 | 2026-12-03 | Memperjelas tile sebagai area penempatan kategori: tanaman di Farm Tile, bangunan di Build Tile, dekorasi bebas di plot | D-098 mengoreksi bagian D-004 yang sebelumnya membebaskan tanaman/bangunan dari kebutuhan area tile |
 | v1.4 | 2026-12-03 | Mengubah footprint tile menjadi 16×16 studs (4×4 sel) dan menetapkan kapasitas Stage 1 sebanyak 25 tile gabungan | D-099 menggantikan ukuran tile 20×20 studs dan menetapkan susunan 5×5 pada plot 80×80 studs |
 | v1.5 | 2026-12-03 | Menetapkan kapasitas gabungan Stage 1–4 menjadi 25/100/225/400 dengan ukuran tile tetap 16×16 studs | D-100 menetapkan kapasitas berdasarkan luas geometris plot tanpa batas tambahan |
+| v1.6 | 2026-12-05 | Mengganti label penilai biaya dari Claude menjadi Codex | Menyelaraskan spec dengan penetapan Codex sebagai Engineer aktif |
