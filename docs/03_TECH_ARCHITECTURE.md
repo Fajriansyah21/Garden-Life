@@ -1,6 +1,6 @@
 # 03 · Arsitektur Teknis
 
-**Pemilik:** Claude (Engineer) · **Versi:** 0.1
+**Pemilik:** Codex (Engineer) · **Versi:** 0.2 · **Terakhir diperbarui:** 2026-12-05
 
 ## 1. Prinsip
 - **Server-authoritative:** server memegang kebenaran (uang, inventori, status tanaman). Client hanya meminta dan menampilkan.
