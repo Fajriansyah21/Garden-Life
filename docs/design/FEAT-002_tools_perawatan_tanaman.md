@@ -163,7 +163,7 @@ Pemain dapat merawat, memindahkan, menghapus, memperbanyak, dan memanen tanaman 
 | Penambahan WaterLevel Watering Can | 0,50 | level/penggunaan | Setiap penggunaan; clamp maksimum 5,00 |
 | Penambahan WaterLevel Sprinkler | 0,15 | level/tick | Satu tick setiap 30 detik; clamp maksimum 5,00 |
 | Pengeringan alami WaterLevel | Cuaca panas atau musim Summer | pemicu | Besar pengurangan dan interval masih BELUM DIPUTUSKAN |
-| Rentang air ideal tanaman | Per jenis tanaman dalam level 0-3 | level | Level 4/5 selalu overwater/flooded; D-017 |
+| Rentang air ideal tanaman | Per jenis tanaman; rentang numerik final per tanaman | level | Status Overwater mengikuti toleransi spesifik tiap tanaman (D-107) |
 | Durasi Overwater | Tanpa timer | — | Status tidak menyebabkan kematian (D-104, D-107) |
 | Pemulihan Overwater | WaterLevel kembali ke rentang toleransi tanaman | kondisi | D-107; tanpa timer kematian |
 | Pengulangan Overwater | Jika WaterLevel kembali melewati rentang toleransi | aturan | Status dapat aktif kembali; tidak ada akumulasi timer |
@@ -376,6 +376,6 @@ Seluruh asset berstatus placeholder sampai masuk pipeline asset.
 | v11 | 2026-11-15 | Menetapkan batas satu mutasi banjir berhasil per buah dan menyimpan statusnya secara persisten | Menindaklanjuti D-021 agar mutasi tidak dapat bertumpuk pada buah yang sama karena paparan banjir berkepanjangan |
 | v12 | 2026-11-15 | Mengubah representasi internal WaterLevel menjadi integer 0-5000 dengan presisi 0,001; UI tetap 2 desimal; menurunkan peluang Flooded WaterLevel menjadi 2,5% pada kedua rentang paparan | Menindaklanjuti D-033 dan D-035 tanpa mengubah status DRAFT |
 | v13 | 2026-12-05 | Mencatat rekonsiliasi D-104/D-105 dan arah status tanaman tanpa kematian; menambahkan nama Wilted | Menindaklanjuti arah desain pemilik |
-| v14 | 2026-12-05 | Menambahkan aturan aktif Overheat (D-106) dan Overwater (D-107); menandai aturan legacy sebagai nonaktif | Menindaklanjuti persetujuan efek, pemicu, stacking, dan pemulihan status |
+
 | v15 | 2026-12-05 | Menghapus instruksi operasional timer/kematian dan Flooded kondisi; menyelaraskan penalti status dengan D-108 | Menghilangkan instruksi lama yang bertentangan dengan keputusan tanpa kematian |
 | v14 | 2026-12-05 | Menambahkan aturan aktif Overheat (D-106) dan Overwater (D-107); menandai aturan lama kedua status sebagai legacy nonaktif | Menindaklanjuti persetujuan efek, pemicu, stacking, dan pemulihan status |
