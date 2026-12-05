@@ -1,3 +1,28 @@
+## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Arah Baru Status Tanaman)
+- Selesai:
+  - Pemilik menyetujui arah baru sistem kondisi tanaman melalui D-104.
+  - Tanaman tidak dapat mati akibat kondisi lingkungan; status Normal dan Rest dipertahankan.
+  - Klasifikasi Sun, Hot, Cool, Air, dan Water tetap ada dan hanya memberi efek positif/negatif, bukan kematian.
+  - Status kondisi Flooded dan Dead dihapus; Frosted digabung ke jalur Frozen dan tidak lagi menjadi status terpisah.
+  - Layu, Frozen, dan Uprooted memerlukan nama baru.
+  - Overheat, Overwatered, Frozen (nama sementara), Blocked, Scorched, dan Windblown masuk daftar audit efek.
+  - D-104 ditambahkan secara append-only. Tidak ada keputusan lama yang dihapus.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/design/FEAT-002_tools_perawatan_tanaman.md
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Nama baru untuk Layu, Frozen, dan Uprooted.
+  - Efek final Overheat, Overwatered, status dingin gabungan, Blocked, Scorched, dan Windblown.
+  - Aturan final Rest serta interaksi klasifikasi Sun/Hot/Cool/Air/Water.
+- Asumsi yang perlu dicek:
+  - D-104 menetapkan arah sistem, bukan angka tuning atau efek final status.
+  - Mutation Flooded pada buah tetap berlaku; yang dihapus hanya status kondisi tanaman Flooded.
+  - Efek lama yang masih tertulis pada FEAT-002 adalah materi legacy yang harus direkonsiliasi, bukan instruksi implementasi aktif.
+
 ## 2026-12-03 · ChatGPT Website -> Pemilik / Codex (Penyesuaian Mutation Value Charged)
 - Selesai:
   - Pemilik menetapkan Mutation Value Charged menjadi +6,0, menggantikan nilai +5,0 pada D-101/D-102.
