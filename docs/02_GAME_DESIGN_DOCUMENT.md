@@ -1,9 +1,19 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.54 · **Terakhir diubah:** 2026-12-03
+**Versi:** 3.55 · **Terakhir diubah:** 2026-12-05
 
-> Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
+ > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
+
+### Arah sistem kondisi tanaman (D-104)
+- Tanaman tidak dapat mati akibat status, cuaca, musim, atau kondisi lingkungan. Status Dead dan seluruh jalur kematian tanaman dihapus.
+- Status Normal dan Rest dipertahankan.
+- Klasifikasi Sun, Hot, Cool, Air, dan Water tetap digunakan, tetapi hanya memberi efek positif/negatif pada tanaman.
+- Status kondisi Flooded dihapus. Mutation Flooded pada buah tetap berlaku.
+- Frosted digabungkan ke jalur Frozen dan dihapus sebagai status terpisah; nama status dingin final belum diputuskan.
+- Layu, Frozen, dan Uprooted memerlukan nama baru.
+- Overheat, Overwatered, status dingin gabungan, Blocked, Scorched, dan Windblown memerlukan audit efek sebelum aturan final ditetapkan.
+- Rincian efek, pemicu, durasi, pemulihan, dan UI masih BELUM DIPUTUSKAN.
 
 ## 1. Visi
 
