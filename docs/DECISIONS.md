@@ -1,3 +1,40 @@
+### D-107 · Efek status Overwater
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Status Overwatered perlu disederhanakan namanya dan diaudit ulang sebagai bagian dari sistem kondisi tanaman tanpa kematian berdasarkan D-104.
+- Keputusan:
+  - Nama status **Overwatered** diganti menjadi **Overwater**.
+  - Saat tanaman berada dalam status Overwater, pertumbuhan menjadi **0,75×**, produksi buah menjadi **0,75×**, dan ukuran buah baru tetap **1,00×**.
+  - Status Overwater pulih ketika WaterLevel kembali ke dalam rentang toleransi air tanaman yang bersangkutan.
+  - Tidak ada timer kematian dan tanaman tidak dapat mati akibat Overwater.
+  - Ambang WaterLevel spesifik setiap tanaman tetap mengikuti toleransi air tanaman; keputusan ini tidak menetapkan satu ambang universal baru.
+- Dampak:
+  - GDD dan FEAT-002 menggunakan Overwater sebagai nama status aktif.
+  - Aturan lama Overwatered/Flooded yang memuat timer kematian dan status Dead menjadi materi legacy, bukan aturan aktif.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+
+### D-106 · Efek dan pemicu status Overheat
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Efek Overheat perlu diselaraskan dengan D-104 agar memberi konsekuensi pada tanaman tanpa jalur kematian.
+- Keputusan:
+  - Status **Overheat** mengurangi modifier pertumbuhan menjadi **0,50×**, produksi buah menjadi **0,50×**, dan ukuran buah baru menjadi **0,75×**.
+  - Jika modifier Heatwave dan Overheat memengaruhi atribut yang sama, gunakan **penalti terberat** (modifier dengan nilai paling rendah); modifier tidak dikalikan.
+  - Tanaman **Heat-sensitive** memperoleh Overheat setelah **5 menit berturut-turut** terpapar Heatwave.
+  - Tanaman **Extremely Heat-sensitive** memperoleh Overheat setelah **3 menit berturut-turut** terpapar Heatwave.
+  - Timer paparan hanya berjalan selama tanaman berada dalam kondisi paparan Heatwave yang memenuhi syarat. Timer direset ke **0** ketika Heatwave berakhir atau tanaman keluar dari kondisi paparan yang memenuhi syarat. Paparan terputus tidak dapat dijumlahkan.
+  - Recovery alami membutuhkan **30 menit** dalam cuaca sejuk atau hujan. Berakhirnya Heatwave saja tidak langsung menghapus Overheat.
+  - **Cooling Balm** menghapus Overheat secara instan.
+  - Overheat tidak memiliki peluang atau jalur kematian; tanaman tidak dapat mati akibat status ini.
+- Batas interpretasi:
+  - Aturan penalti terberat berlaku pada atribut yang sama dan tidak mengalikan modifier.
+  - Produksi buah tidak memiliki modifier numerik Heatwave yang ditetapkan dalam keputusan ini; saat Overheat aktif, modifier produksi buah adalah 0,50×.
+- Dampak:
+  - GDD dan FEAT-002 mencatat aturan Overheat baru; angka kematian lama menjadi legacy dan tidak aktif.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+
 ### D-105 · Nama pengganti status Layu adalah Wilted
 - Tanggal: 2026-12-05
 - Diputuskan oleh: Pemilik proyek
