@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Status | DRAFT |
-| Versi | v12 |
+| Versi | v13 |
 | Prioritas | Should |
 | Fase | 1 Konsep & GDD, kandidat Vertical Slice setelah scope disetujui |
 | Penulis | ChatGPT |
@@ -11,7 +11,17 @@
 | Bergantung pada | Sistem tanaman, pertumbuhan, inventori, dan penyimpanan plot |
 | Perkiraan biaya | M (ASUMSI; Claude perlu mengonfirmasi) |
 
-> Spec ini merangkum aturan Tools yang telah dikonfirmasi. Parameter yang belum diputuskan tetap ditandai BELUM DIPUTUSKAN; spec masih DRAFT.
+> Spec ini merangkum aturan Tools yang telah dikonfirmasi. Parameter yang belum diputuskan tetap ditandai BELUM DIPUTUSKAN; spec masih DRAFT. D-104 menetapkan arah baru: tanaman tidak dapat mati akibat kondisi lingkungan. Seluruh aturan kematian, timer kematian, dan status Dead yang masih muncul di bawah merupakan materi legacy yang tidak aktif dan wajib direvisi sebelum spec dapat disetujui.
+
+> **Catatan rekonsiliasi D-104:** Status kondisi tanaman Flooded dihapus, tetapi Mutation Flooded pada buah tetap berlaku. Status Frosted digabung ke jalur Frozen dan tidak lagi berdiri sendiri. Efek Overheat, Overwatered, Frozen (nama sementara), Blocked, Scorched, dan Windblown menunggu audit. Nama pengganti Layu, Frozen, dan Uprooted belum ditetapkan. Jangan implementasikan aturan legacy yang bertentangan dengan D-104.
+
+### Aturan payung kondisi tanaman (D-104)
+1. Tanaman tidak dapat berubah menjadi Dead atau dihapus akibat cuaca, musim, status, atau kegagalan perawatan.
+2. Status Normal dan Rest dipertahankan.
+3. Klasifikasi Sun, Hot, Cool, Air, dan Water hanya menghasilkan efek positif/negatif pada tanaman, bukan kematian.
+4. Status kondisi Flooded tidak digunakan. Flooded sebagai Mutation buah tetap menjadi sistem terpisah.
+5. Frosted tidak menjadi status terpisah; efek dingin akan ditata ulang melalui satu status gabungan yang saat ini masih bernama Frozen.
+6. Seluruh angka efek dan aturan pemulihan status yang diaudit tetap BELUM DIPUTUSKAN sampai disepakati pemilik.
 
 ## 1. Tujuan pemain
 
