@@ -1,9 +1,10 @@
 # PLAYER JOURNEY · Garden Life
 
 **Status:** DRAFT  
-**Versi:** 0.5  
+**Versi:** 0.6  
+**Terakhir diperbarui:** 2026-12-05  
 **Tanggal:** 2026-11-15  
-**Terkait:** D-008, D-009, D-010, D-023, D-024, D-025, D-026, D-027, D-032; GDD v2.2  
+**Terkait:** D-008, D-009, D-010, D-023, D-024, D-025, D-026, D-027, D-032; GDD v3.58  
 **Tujuan dokumen:** Menggambarkan perjalanan pengalaman pemain dari pertama kali masuk hingga memiliki kebun yang berkembang dan identitas personal.
 
 > Dokumen ini adalah rancangan pengalaman pemain, bukan spesifikasi implementasi atau persetujuan scope rilis. Aturan, fitur, angka, dan sistem yang belum diputuskan tetap ditandai sebagai usulan atau BELUM DIPUTUSKAN. Status dokumen hanya dapat diubah menjadi READY oleh pemilik proyek.
@@ -343,7 +344,7 @@ Hindari membuat pemain kembali karena takut tanaman, item, atau progresnya hilan
 | Dampak core loop | Menjaga dekorasi sebagai loop utama dan farming sebagai loop pendukung |
 | Dampak ekonomi | Tidak menetapkan source/sink baru. Tahap Early dan Growing membutuhkan sistem toko, koleksi, dan ekonomi yang seimbang agar pilihan dekorasi tetap dapat dijangkau |
 | Risiko | Scope melebar, koleksi menciptakan grind, tutorial terlalu padat, dan fitur sosial menambah kompleksitas |
-| Biaya implementasi | Belum dinilai; Player Journey adalah artefak desain. Estimasi teknis fitur ditentukan Claude pada masing-masing spec |
+| Biaya implementasi | Belum dinilai; Player Journey adalah artefak desain. Estimasi teknis fitur dikonfirmasi Codex pada masing-masing spec |
 | Metrik sukses | Akan ditentukan dalam playtest setelah target pemain, onboarding, dan scope Vertical Slice disepakati |
 
 ### Metrik yang perlu dipertimbangkan pada tahap playtest
@@ -394,6 +395,7 @@ Jangan menetapkan target angka sebelum ada baseline playtest.
 | Versi | Tanggal | Perubahan | Status |
 |---|---|---|---|
 | v0.5 | 2026-11-15 | Memperjelas panel pilihan aktivitas, tombol Skip Tutorial, serta restart manual dari Pengaturan mulai tahap Inventory berdasarkan D-032 | DRAFT |
+| v0.6 | 2026-12-05 | Memperbarui referensi GDD ke v3.58 dan estimasi teknis ke peran Codex | DRAFT |
 | v0.4 | 2026-11-15 | Memperjelas perilaku prompt Inventory berdasarkan D-027: tetap tersedia secara halus sampai Inventory dibuka, tanpa mengejar pemain atau pulse berulang | DRAFT |
 | v0.3 | 2026-11-15 | Menambahkan Arrival & First Impression berdasarkan D-026: kontrol langsung aktif, tanpa cinematic/NPC, dan pesan sambutan non-blocking selama 3 detik sebelum prompt Inventory | DRAFT |
 | v0.2 | 2026-11-15 | Memperinci alur First Visit berdasarkan D-025: Inventory dibuka pemain, pengenalan tiga kelompok Starter Kit, pilihan bertani/dekorasi, dan tindakan kreatif pertama | DRAFT |
