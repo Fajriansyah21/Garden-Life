@@ -13,6 +13,8 @@
 
 > Spec ini merangkum aturan Tools yang telah dikonfirmasi. Parameter yang belum diputuskan tetap ditandai BELUM DIPUTUSKAN; spec masih DRAFT. D-104 menetapkan arah baru: tanaman tidak dapat mati akibat kondisi lingkungan. Seluruh aturan kematian, timer kematian, dan status Dead yang masih muncul di bawah merupakan materi legacy yang tidak aktif dan wajib direvisi sebelum spec dapat disetujui.
 
+> **Catatan rekonsiliasi D-104/D-105:** Status Layu berganti nama menjadi **Wilted** (D-105). Hanya nama yang ditetapkan; efek, pemicu, durasi, pemulihan, dan UI masih menunggu pembahasan.
+>
 > **Catatan rekonsiliasi D-104:** Status kondisi tanaman Flooded dihapus, tetapi Mutation Flooded pada buah tetap berlaku. Status Frosted digabung ke jalur Frozen dan tidak lagi berdiri sendiri. Efek Overheat, Overwatered, Frozen (nama sementara), Blocked, Scorched, dan Windblown menunggu audit. Nama pengganti Layu, Frozen, dan Uprooted belum ditetapkan. Jangan implementasikan aturan legacy yang bertentangan dengan D-104.
 
 ### Aturan payung kondisi tanaman (D-104)
