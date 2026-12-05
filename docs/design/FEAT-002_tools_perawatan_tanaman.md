@@ -274,7 +274,7 @@ Catatan: `FloodMutationApplied` harus melekat pada identitas buah dan tersimpan 
 - Saat tanaman mencapai WaterLevel >=4,00, tampilkan Billboard Alert tepat di atas tanaman. Alert harus menunjukkan status terlalu basah/banjir dan urgensi penyelamatan; tetap terbaca di PC dan perangkat sentuh, tidak menutupi seluruh tanaman.
 - Saat Soil Aerator dipilih, tampilkan preview zona lingkaran dan tanaman yang akan terkena pengeringan.
 - Saat zona aktif, tampilkan indikator durasi tersisa dan efek visual pengeringan yang mudah dikenali.
-- Jika tanaman masih Overwatered setelah satu atau beberapa tick, UI menjelaskan bahwa proses pengeringan masih berlangsung.
+- Jika tanaman berada di luar rentang toleransi, UI menandai Overwater sebagai status non-terminal; rincian indikator dan pesan pemulihan masih perlu disetujui.
 - UI tidak menampilkan ancaman kematian atau countdown. Tampilkan Overwater sebagai kondisi non-terminal; rancangan indikator dan pesan pemulihan masih perlu diputuskan.
 - Saat Sprinkler ditempatkan, tampilkan preview lingkaran jangkauan dan konfirmasi posisi.
 - Sprinkler aktif menampilkan indikator durasi tersisa yang mudah dibaca.
@@ -376,6 +376,5 @@ Seluruh asset berstatus placeholder sampai masuk pipeline asset.
 | v11 | 2026-11-15 | Menetapkan batas satu mutasi banjir berhasil per buah dan menyimpan statusnya secara persisten | Menindaklanjuti D-021 agar mutasi tidak dapat bertumpuk pada buah yang sama karena paparan banjir berkepanjangan |
 | v12 | 2026-11-15 | Mengubah representasi internal WaterLevel menjadi integer 0-5000 dengan presisi 0,001; UI tetap 2 desimal; menurunkan peluang Flooded WaterLevel menjadi 2,5% pada kedua rentang paparan | Menindaklanjuti D-033 dan D-035 tanpa mengubah status DRAFT |
 | v13 | 2026-12-05 | Mencatat rekonsiliasi D-104/D-105 dan arah status tanaman tanpa kematian; menambahkan nama Wilted | Menindaklanjuti arah desain pemilik |
-
-| v15 | 2026-12-05 | Menghapus instruksi operasional timer/kematian dan Flooded kondisi; menyelaraskan penalti status dengan D-108 | Menghilangkan instruksi lama yang bertentangan dengan keputusan tanpa kematian |
 | v14 | 2026-12-05 | Menambahkan aturan aktif Overheat (D-106) dan Overwater (D-107); menandai aturan lama kedua status sebagai legacy nonaktif | Menindaklanjuti persetujuan efek, pemicu, stacking, dan pemulihan status |
+| v15 | 2026-12-05 | Menghapus instruksi operasional timer/kematian dan Flooded kondisi; menyelaraskan penalti status dengan D-108 | Menghilangkan instruksi lama yang bertentangan dengan keputusan tanpa kematian |
