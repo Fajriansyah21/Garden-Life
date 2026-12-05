@@ -1,3 +1,23 @@
+## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Nama Status Wilted)
+- Selesai:
+  - Pemilik memilih **Wilted** sebagai nama pengganti status Layu.
+  - D-105 ditambahkan secara append-only pada branch PR #5.
+  - Wilted hanya menetapkan nama status; pemicu, efek, durasi, pemulihan, dan UI belum ditentukan.
+  - Wilted mengikuti D-104: tidak ada kematian tanaman akibat kondisi.
+- File diubah:
+  - docs/DECISIONS.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - README.md
+  - docs/design/FEAT-002_tools_perawatan_tanaman.md
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Efek, pemicu, durasi, pemulihan, dan UI Wilted.
+  - Nama pengganti Frozen dan Uprooted.
+  - Audit efek status lain sesuai urutan pembahasan.
+- Asumsi yang perlu dicek:
+  - Wilted menggantikan label Layu saja; tidak mengesahkan kembali mekanisme Layu lama atau mekanisme kematian.
+
 ## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Arah Baru Status Tanaman)
 - Selesai:
   - Pemilik menyetujui arah baru sistem kondisi tanaman melalui D-104.
