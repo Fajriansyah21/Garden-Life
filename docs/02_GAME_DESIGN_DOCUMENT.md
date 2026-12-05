@@ -3,7 +3,7 @@
 **Pemilik:** ChatGPT (Perancang) · **Penyetuju:** Pemilik proyek
 **Versi:** 3.55 · **Terakhir diubah:** 2026-12-05
 
- > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
+> Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
 ### Arah sistem kondisi tanaman (D-104)
 - Tanaman tidak dapat mati akibat status, cuaca, musim, atau kondisi lingkungan. Status Dead dan seluruh jalur kematian tanaman dihapus.
