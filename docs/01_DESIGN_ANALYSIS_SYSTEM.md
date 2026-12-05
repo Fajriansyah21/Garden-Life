@@ -1,6 +1,6 @@
 # 01 · Sistem Desain & Analisis
 
-Panduan bagi Perancang (ChatGPT) untuk menganalisis dan menimbang setiap keputusan desain. Dipakai juga oleh Claude untuk memahami *kenapa* sebuah angka dipilih.
+Panduan bagi ChatGPT Website untuk menganalisis dan menimbang keputusan desain; Codex menggunakannya sebagai konteks saat mengimplementasikan spec yang disetujui.
 
 ## 1. Kerangka analisis satu fitur
 
@@ -14,7 +14,7 @@ Setiap fitur dianalisis dengan 8 pertanyaan ini sebelum berstatus `READY`:
 | 4 | **Dampak core loop** | Memperkuat, memperpanjang, atau mengganggu loop utama? |
 | 5 | **Dampak ekonomi** | Sumber uang baru? Penguras (sink) baru? Selisihnya? |
 | 6 | **Risiko** | Exploit, inflasi, grind berlebihan, lag, kompleksitas UI |
-| 7 | **Biaya implementasi** | S / M / L (perkiraan Claude, dikonfirmasi saat HANDOFF) |
+| 7 | **Biaya implementasi** | S / M / L (perkiraan Codex, dikonfirmasi saat HANDOFF) |
 | 8 | **Metrik sukses** | Angka yang bisa diukur setelah playtest |
 
 Prioritas fitur memakai **MoSCoW** (Must / Should / Could / Won't) dikalikan skor **Dampak ÷ Biaya**.
