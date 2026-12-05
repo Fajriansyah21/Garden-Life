@@ -1,3 +1,27 @@
+## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Efek Overheat dan Overwater)
+- Selesai:
+  - Pemilik menyetujui D-106: Overheat memberi modifier pertumbuhan 0,50×, produksi buah 0,50×, dan ukuran buah baru 0,75×.
+  - Stacking Heatwave dan Overheat pada atribut sama memakai penalti terberat, bukan perkalian.
+  - Pemicu Overheat: Heat-sensitive 5 menit dan Extremely Heat-sensitive 3 menit paparan Heatwave berturut-turut.
+  - Timer paparan direset ke 0 ketika Heatwave berakhir atau tanaman keluar dari kondisi paparan yang memenuhi syarat; paparan terputus tidak dijumlahkan.
+  - Recovery Overheat alami 30 menit dalam cuaca sejuk atau hujan; Cooling Balm menghapusnya secara instan. Tidak ada kematian tanaman.
+  - Pemilik menyetujui D-107: nama Overwatered diganti menjadi Overwater; modifier pertumbuhan 0,75×, produksi buah 0,75×, ukuran buah baru 1,00×; pulih ketika WaterLevel kembali ke rentang toleransi tanaman. Tidak ada kematian tanaman.
+  - D-106 dan D-107 ditambahkan secara append-only; GDD, README, dan FEAT-002 diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/design/FEAT-002_tools_perawatan_tanaman.md
+  - docs/HANDOFF.md
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Efek dan pemicu status dingin gabungan, Blocked, Scorched, dan Windblown.
+  - Pemulihan item untuk Overwater belum ditetapkan.
+  - UI final Overheat dan Overwater belum dirinci.
+- Asumsi yang perlu dicek:
+  - Modifier Overwater menggunakan rentang toleransi air spesifik tiap tanaman yang telah ada; D-107 tidak menetapkan ambang universal.
+  - Angka dan timer kematian lama di bagian legacy FEAT-002 tidak aktif dan harus direkonsiliasi sebelum spec disetujui.
+
 ## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Nama Status Wilted)
 - Selesai:
   - Pemilik memilih **Wilted** sebagai nama pengganti status Layu.
