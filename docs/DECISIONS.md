@@ -1,3 +1,34 @@
+### D-104 · Arah baru sistem kondisi tanaman tanpa kematian
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui sebagai arah desain; detail efek status masih memerlukan audit.
+- Konteks: Sistem kondisi tanaman sebelumnya memiliki beberapa jalur kematian akibat ketidakcocokan musim, panas, kelebihan air, dan suhu dingin. Pemilik mengarahkan ulang sistem agar perawatan tanaman tetap memberi konsekuensi tanpa menghilangkan tanaman secara permanen.
+- Keputusan:
+  - Tanaman **tidak dapat mati** akibat status, cuaca, musim, atau kondisi lingkungan. Seluruh mekanisme yang mengubah tanaman menjadi status Dead dan menghapus tanaman karena kegagalan perawatan tidak lagi menjadi aturan aktif.
+  - Status **Normal** dipertahankan.
+  - Status **Rest** dipertahankan. Rest tetap menjadi status tanaman ketika musim tidak sesuai; rincian durasi dan efek lanjutannya harus mengikuti aturan Rest yang akan ditinjau tersendiri.
+  - Klasifikasi kebutuhan lingkungan tanaman **Sun, Hot, Cool, Air, dan Water** tetap digunakan. Klasifikasi tersebut tidak menyebabkan kematian; pengaruhnya hanya berupa efek positif atau negatif terhadap tanaman. Angka dan bentuk efek tiap klasifikasi belum ditetapkan ulang oleh keputusan ini.
+  - Status **Flooded** sebagai status kondisi tanaman dihapus. Keputusan ini tidak menghapus Mutation buah bernama Flooded atau aturan evolusi Mutation Wet → Flooded.
+  - Status **Dead** dihapus dari sistem kondisi tanaman.
+  - Status **Frosted** dihapus sebagai status terpisah dan digabungkan ke dalam jalur status dingin yang saat ini bernama Frozen. Nama pengganti Frozen belum diputuskan.
+  - Status **Layu** belum dihapus, tetapi nama penggantinya harus dicari sebelum status dan efek final ditetapkan.
+  - Status **Overheat, Overwatered, Frozen, Blocked, Scorched, dan Windblown** dipertahankan sebagai kandidat untuk audit efek. Keputusan ini tidak mengesahkan efek lama yang belum diaudit.
+  - Status **Uprooted** tetap menjadi kandidat status, tetapi nama penggantinya harus dicari.
+  - Efek, durasi, pemicu, pemulihan, interaksi antarstatus, dan dampak pada pertumbuhan/produksi untuk status yang diaudit belum ditetapkan ulang.
+- Batas interpretasi:
+  - Penghapusan status Flooded di sini hanya berlaku untuk status kondisi tanaman akibat WaterLevel 5,00. Mutation Flooded pada buah tetap berlaku.
+  - Penggabungan Frosted ke Frozen berarti tidak ada dua status dingin yang terpisah; nama final dan aturan gabungannya menunggu hasil pembahasan.
+  - Status yang disebut untuk audit tidak otomatis memiliki efek lama yang masih aktif. Detailnya harus disepakati sebelum spec implementasi diperbarui.
+- Dampak:
+  - Sistem perawatan diarahkan pada konsekuensi non-terminal: perlambatan/peningkatan pertumbuhan atau produksi, perubahan kondisi, dan pemulihan, bukan kematian tanaman.
+  - GDD dan seluruh spec terkait harus direkonsiliasi agar tidak lagi menginstruksikan penghapusan tanaman karena status lingkungan.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+- Hal yang masih terbuka:
+  - Nama pengganti Layu, Frozen, dan Uprooted.
+  - Efek Overheat, Overwatered, status dingin gabungan, Blocked, Scorched, dan Windblown.
+  - Aturan final Rest dan interaksinya dengan klasifikasi Sun/Hot/Cool/Air/Water.
+  - Aturan pemulihan, prioritas jika beberapa status aktif bersamaan, serta indikator UI untuk setiap status.
+
 ### D-092 · Nama Mutation cuaca Misty adalah Hazy
 - Tanggal: 2026-11-23
 - Diputuskan oleh: Pemilik proyek
