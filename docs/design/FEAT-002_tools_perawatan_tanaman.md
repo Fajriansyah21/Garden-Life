@@ -11,7 +11,7 @@
 | Bergantung pada | Sistem tanaman, pertumbuhan, inventori, dan penyimpanan plot |
 | Perkiraan biaya | M (ASUMSI; Claude perlu mengonfirmasi) |
 
- > Spec ini merangkum aturan Tools yang telah dikonfirmasi. Parameter yang belum diputuskan tetap ditandai BELUM DIPUTUSKAN; spec masih DRAFT. D-104 menetapkan bahwa tanaman tidak dapat mati akibat kondisi lingkungan. Aturan kematian, timer kematian, dan status Dead yang masih muncul pada bagian legacy di bawah tidak aktif dan wajib direvisi sebelum spec dapat disetujui.
+> Spec ini merangkum aturan Tools yang telah dikonfirmasi. Parameter yang belum diputuskan tetap ditandai BELUM DIPUTUSKAN; spec masih DRAFT. D-104 menetapkan bahwa tanaman tidak dapat mati akibat kondisi lingkungan. Aturan kematian, timer kematian, dan status Dead yang masih muncul pada bagian legacy di bawah tidak aktif dan wajib direvisi sebelum spec dapat disetujui.
 
 > **Catatan rekonsiliasi D-104/D-105:** Status Layu berganti nama menjadi **Wilted** (D-105). Hanya nama yang ditetapkan; efek, pemicu, durasi, pemulihan, dan UI masih menunggu pembahasan.
 >
@@ -23,7 +23,7 @@
 3. Klasifikasi Sun, Hot, Cool, Air, dan Water hanya menghasilkan efek positif/negatif pada tanaman, bukan kematian.
 4. Status kondisi Flooded tidak digunakan. Flooded sebagai Mutation buah tetap menjadi sistem terpisah.
 5. Frosted tidak menjadi status terpisah; efek dingin akan ditata ulang melalui satu status gabungan yang saat ini masih bernama Frozen.
-6. Seluruh angka efek dan aturan pemulihan status yang diaudit tetap BELUM DIPUTUSKAN sampai disepakati pemilik.
+6. Efek dan aturan pemulihan untuk status lain yang masih diaudit tetap BELUM DIPUTUSKAN sampai disepakati pemilik; Overheat dan Overwater mengikuti aturan aktif D-106/D-107.
 
 ### Aturan status tanaman yang telah dikonfirmasi (D-106, D-107)
 Bagian ini menjadi sumber aturan aktif untuk Overheat dan Overwater. Aturan lama yang masih tertulis pada bagian historis/legacy tidak boleh digunakan untuk implementasi jika bertentangan dengan tabel ini.
