@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Status | DRAFT |
+| Status | APPROVED |
 | Version | v0.3 |
 | Date | 2026-12-03 |
 | Owner | Project Owner |
 | Prepared by | ChatGPT (Planning) |
 | Scope | Workflow and integration architecture for ChatGPT Website, ChatGPT Work, Hermes, Codex, GitHub, and Obsidian |
-| Approval | Not approved for implementation |
+| Approval | Approved by Project Owner on 2026-12-05 |
 
 > This document is a project-specific proposal. It does not silently replace existing decisions in `docs/DECISIONS.md`, the Collaborative AI Ecosystem ADR register, or the Master Architecture Blueprint v1.5 in Obsidian. Existing systems must remain operational while integration is introduced incrementally.
 
