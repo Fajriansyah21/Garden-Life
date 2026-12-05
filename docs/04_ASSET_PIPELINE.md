@@ -3,7 +3,7 @@
 **Pemilik:** Kamu · Semua pihak boleh mengusulkan.
 
 ## 1. Masalah yang dipecahkan
-Asset Roblox (model, gambar, suara) hidup di Roblox dengan **asset ID**, bukan sebagai file yang otomatis terbaca AI. Maka repo menyimpan **daftar (manifest)** berisi ID, nama, dan kegunaannya, supaya ChatGPT dan Claude merujuk asset yang sama.
+Asset Roblox (model, gambar, suara) hidup di Roblox dengan **asset ID**, bukan sebagai file yang otomatis terbaca AI. Maka repo menyimpan **daftar (manifest)** berisi ID, nama, dan kegunaannya, supaya ChatGPT Website dan Codex merujuk asset yang sama.
 
 ## 2. Aturan penamaan
 
