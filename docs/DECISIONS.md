@@ -1,3 +1,17 @@
+### D-108 · Kebijakan status tanaman dengan konsekuensi non-terminal
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: D-104 menghapus kematian tanaman. Pemilik menetapkan bahwa status tanaman tetap memberi konsekuensi perawatan melalui efek atau penalti non-terminal.
+- Keputusan:
+  - Tanaman tidak dapat mati atau dihapus akibat status, cuaca, musim, atau kondisi lingkungan.
+  - Setiap status kondisi tanaman yang memberi dampak merugikan atau memerlukan penanganan harus memiliki efek/penalti non-terminal yang ditetapkan secara eksplisit.
+  - Nilai, pemicu, durasi, stacking, dan pemulihan untuk status yang belum diatur tetap BELUM DIPUTUSKAN. Jangan menyimpulkan atau memakai angka lama yang sudah dinyatakan legacy.
+  - Efek Overheat dan Overwater yang sudah disetujui tetap mengikuti D-106 dan D-107. Status lain menunggu audit dan keputusan masing-masing.
+- Dampak:
+  - GDD, PRD Spring, dan FEAT-002 harus menghapus instruksi aktif yang menyebabkan kematian serta menandai penalti status yang belum ditetapkan sebagai terbuka.
+  - Tidak ada spec yang dinaikkan menjadi READY.
+
 ### D-107 · Efek status Overwater
 - Tanggal: 2026-12-05
 - Diputuskan oleh: Pemilik proyek
