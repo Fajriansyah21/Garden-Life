@@ -1,11 +1,11 @@
 # 02 · Game Design Document (GDD)
 
-**Pemilik:** ChatGPT (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.57 · **Terakhir diubah:** 2026-12-05
+**Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
+**Versi:** 3.58 · **Terakhir diubah:** 2026-12-05
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
-### Arah sistem kondisi tanaman (D-104)
+### Arah sistem kondisi tanaman (D-104, D-108)
 - Tanaman tidak dapat mati akibat status, cuaca, musim, atau kondisi lingkungan. Status Dead dan seluruh jalur kematian tanaman dihapus.
 - Status Normal dan Rest dipertahankan.
 - Klasifikasi Sun, Hot, Cool, Air, dan Water tetap digunakan, tetapi hanya memberi efek positif/negatif pada tanaman.
@@ -96,10 +96,10 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - Flooded menggambarkan buah yang tergenang atau terlalu basah dan hanya dapat diperoleh melalui evolusi Wet → Flooded selama Rainy. Jalur roll Flooded dari WaterLevel tinggi pada D-035 dihapus oleh D-087; WaterLevel tinggi tidak memberikan Mutation Flooded. Satu buah hanya dapat memperoleh Flooded satu kali (D-088).
 - **Windy** adalah angin sepoi-sepoi. Selama episode berlangsung, WaterLevel tanaman yang terkena efek berkurang 0,005 setiap 2 tick (60 detik), dengan batas minimum 0,000. Kecepatan seluruh proses pertumbuhan tanaman dan pertumbuhan buah menjadi 1,5x dari kecepatan normal 1,0x. Bonus berlaku untuk semua tanaman tanpa pengecualian klasifikasi sinar matahari. Windy tidak menghasilkan Mutation (D-036).
 - **Misty** menerapkan kenaikan WaterLevel +0,25 satu kali pada awal episode, mengikuti Cloudy. Misty diklasifikasikan sebagai cuaca basah dan dapat menghasilkan Wet sesuai D-086. Seluruh tanaman tumbuh pada multiplier 0,85×, mengikuti Shared Weather v1. Misty tidak memberikan bonus pertumbuhan. Setiap buah yang belum memiliki Hazy melakukan roll Mutation Hazy dengan peluang baseline 3,0% per tick (D-094). Hazy menggambarkan buah yang diselimuti haze/kabut tipis (D-092). Buah yang sudah memiliki Hazy dapat melakukan roll evolusi menuju Foggy dengan peluang baseline 1,0% per tick (D-094). **Foggy** menggambarkan buah yang tertutup kabut tebal (D-091). Karena roll evolusi Foggy baru dimulai setelah Hazy diperoleh, jumlah roll aktual dapat kurang dari jumlah tick episode. Jika evolusi berhasil, Foggy menggantikan Hazy dan Hazy tidak lagi tercatat pada buah, mengikuti aturan evolusi yang telah berlaku.
-- **Thunderstorm** adalah cuaca basah berisiko tinggi dengan sambaran petir yang jarang terjadi; buah eligible juga dapat memperoleh Wet sesuai D-086. Setiap plot melakukan roll sambaran **1% per tick** selama 20 tick / 10 menit; maksimal 5 kejadian per plot per episode. Titik sambaran acak di dalam plot memiliki area dampak lingkaran radius **8 studs**. Tanaman dalam area dampak terkena Mutation Shocked pada seluruh buahnya (100%) dan setiap buah melakukan roll Charged 15% (D-094). **Shocked** menggambarkan dampak listrik langsung pada buah dari sambaran petir, sedangkan **Charged** menggambarkan buah yang menyimpan energi listrik (D-093). Shocked diberikan 100% pada buah tanaman yang terkena sambaran; setiap buah melakukan roll Charged 15%. Jika berhasil, Charged menggantikan Shocked; keduanya tidak dapat dimiliki bersamaan. Mutation Value: Shocked +4,0 dan Charged +6,0 (D-101). Hasil kondisi tanaman setelah tersambar bersifat saling eksklusif: 60% tidak rusak, 25% gosong, atau 15% mati. Tanaman gosong masih dapat dirawat tetapi menerima penalti yang belum dirinci; tanaman mati dapat dibuang, diolah menjadi pupuk, atau di-revive dengan Robux (detail belum ditetapkan).
+- **Thunderstorm** adalah cuaca basah dengan sambaran petir; buah eligible juga dapat memperoleh Wet sesuai D-086. Setiap plot melakukan roll sambaran **1% per tick** selama 20 tick / 10 menit; maksimal 5 kejadian per plot per episode. Titik sambaran acak di dalam plot memiliki area dampak lingkaran radius **8 studs**. Buah pada tanaman yang terkena sambaran menerima Shocked (100%) dan masing-masing melakukan roll Charged 15% (D-094). **Shocked** menggambarkan dampak listrik langsung, sedangkan **Charged** menggambarkan energi listrik tersimpan (D-093); nilai Mutation mengikuti D-101/D-103. Tanaman tidak dapat mati akibat sambaran. Peluang hasil kondisi tanaman non-terminal, penalti Scorched, dan interaksi perlindungan petir belum ditetapkan ulang setelah D-104/D-108; angka 60%/25%/15% dan alur pembuangan, kompos, atau revive tidak aktif.
 - Selama Thunderstorm, WaterLevel bertambah **0,075 per tick** dan seluruh tanaman tumbuh pada multiplier **0,80×**, sama seperti Rainy. Thunderstorm tidak mempercepat pertumbuhan
-- **Scorched (D-039, D-040):** Tanaman gosong ditampilkan berwarna hitam seperti hangus terbakar. Selama status Scorched aktif, jumlah buah setiap panen menjadi 50% dari hasil normal dan dibulatkan ke bawah (`floor(jumlah_buah_normal × 0,5)`). Tanaman yang normalnya menghasilkan 1 buah menghasilkan 0 buah saat Scorched. Status ini tidak memiliki batas waktu dan tidak pulih otomatis. Satu item **Scorch Balm** memulihkan satu tanaman Scorched; Scorch Balm hanya menghapus status Scorched tanpa mengubah atau mereset umur, ukuran, maupun progres pertumbuhan tanaman. Setelah pulih, tanaman kembali menghasilkan buah dalam jumlah normal. Cara memperoleh Scorch Balm, harga, batas stack inventori, dan detail UI masih BELUM DIPUTUSKAN.
-- **Storm Catcher** (nama baru Lightning Rod menurut D-050) memiliki area lingkaran radius **24 studs** dan peluang 50% untuk mengalihkan sambaran yang jatuh di dalam area. Satu Storm Catcher menahan maksimal 3 sambaran yang berhasil dialihkan. **Storm Shield** (nama baru Thunderstorm Relief menurut D-050) memiliki area lingkaran radius **20 studs** dan mengurangi peluang gosong serta mati masing-masing 5 poin persentase per stack aktif. Maksimal 3 stack; durabilitas setiap item 3 sambaran yang dilindungi secara independen. Setiap sambaran mengurangi durabilitas semua Storm Shield yang area lingkarannya mencakup titik sambaran sebesar 1; jika sambaran berada dalam dua area, kedua item kehilangan 1 durabilitas. Item yang tidak mencakup titik sambaran tidak berkurang. Pengurangan risiko dihitung dari jumlah Storm Shield aktif yang melindungi tanaman (D-038).
+- **Scorched:** Status kondisi ini masih menjadi kandidat audit (D-104). Efek/penalti, pemicu, durasi, pemulihan, dan UI belum ditetapkan ulang. Aturan lama pengurangan yield 50% dan Scorch Balm tidak aktif sampai disetujui kembali. Scorched tidak dapat menyebabkan tanaman mati.
+- **Storm Catcher** (nama baru Lightning Rod menurut D-050) memiliki area lingkaran radius **24 studs**, peluang redirect 50%, dan menahan maksimal 3 sambaran yang berhasil dialihkan. **Storm Shield** memiliki area lingkaran radius **20 studs**, maksimal 3 stack, dan durabilitas 3 sambaran per item. Karena hasil status tanaman kini non-terminal, efek Storm Shield terhadap peluang/penalti Scorched dan status lain harus diaudit ulang; pengurangan risiko 5 poin persentase yang lama tidak aktif sampai direvisi. Durabilitas berkurang 1 untuk tiap sambaran yang jatuh di area item.
 - WaterLevel disimpan dengan presisi internal 0,001 (integer 0-5000), sedangkan UI menampilkan 2 angka desimal. Penambahan Rainy +0,075 tidak dibulatkan per tick; 20 tick menghasilkan total +1,500 sebelum clamp maksimum 5,000 (D-033).
 - Setiap cuaca selain Sunny berlangsung selama 20 tick (600 detik/10 menit). Sunny berlangsung 40 tick / 20 menit. Satu tick berdurasi 30 detik (D-031, D-048).
 - Urutan roll Wet/Flooded dan Hazy/Foggy serta peluang baseline per tick tetap mengikuti D-094. Model harga Mutation Spring telah digantikan oleh Mutation Value aditif pada D-101: Wet +1,5; Hazy +2,5; Flooded +2,5; Shocked +4,0; Charged +6,0. Mutation Value Foggy +3,5 (D-102). Nilai Charged +6,0 ditetapkan melalui D-103. Variant Factor tetap mengikuti D-022: Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×. Tampilan visual spesifik serta penerapan modifier cuaca pada tanaman yang baru ditanam ketika episode sedang berjalan masih BELUM DIPUTUSKAN.
@@ -126,10 +126,10 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - **Tornado Summer (D-045):** Penghitung Tornado berlaku untuk satu server, dengan batas minimal 1 dan maksimal 5 Tornado per musim Summer. Tornado baru eligible mulai progres musim 50%. Sistem memeriksa peluang pada progres 50%, 60%, 70%, 80%, dan 85%; empat kesempatan pertama masing-masing memiliki peluang 10% untuk memulai rantai. Pada kesempatan kelima, peluang tetap 10% jika server sudah mengalami setidaknya satu Tornado. Jika belum ada Tornado sama sekali, rantai dijamin dimulai. Rantai harus berurutan Heatwave → Summer Shower → Muggy → Tornado. Jika cuaca lain menyela sebelum Muggy selesai pada kesempatan biasa, rantai dibatalkan dan kesempatan tidak dikembalikan. Jika kesempatan kelima menjadi jaminan minimum, rangkaian pemicu dilindungi dari interupsi cuaca lain. Satu rantai hanya menghasilkan satu Tornado; setelah Tornado kelima dimulai, pemicu dinonaktifkan sampai Summer berikutnya. Penghitung direset pada awal Summer baru.
 - **Heatwave (D-046):** WaterLevel seluruh tanaman di seluruh plot berkurang bertahap selama Heatwave, tidak boleh turun di bawah 0,000, dan penguapan berhenti ketika episode berakhir. Nilai pengurangan per tick masih BELUM DIPUTUSKAN dan harus mempertimbangkan toleransi air masing-masing tanaman.
 - Klasifikasi panas tanaman terdiri dari Heat-loving, Heat-neutral, Heat-sensitive, dan Extremely Heat-sensitive. Heat-loving mendapat bonus pertumbuhan; Heat-neutral tidak mendapat bonus atau penalti; Heat-sensitive mengalami pertumbuhan lebih lambat, produksi buah lebih lama, dan ukuran buah lebih kecil. Extremely Heat-sensitive merupakan kelompok terpisah yang sangat rentan terhadap panas. Besaran seluruh modifier masih BELUM DIPUTUSKAN.
-- Tanaman Heat-sensitive dan Extremely Heat-sensitive memperoleh status **Overheat** setelah terpapar cuaca panas selama 3 menit berturut-turut. Risiko kematian diperiksa ketika Overheat mulai diberikan. Heat-sensitive memiliki peluang kematian di bawah 50%; nilai tepatnya belum ditentukan. Extremely Heat-sensitive dapat mati akibat panas, tetapi peluang tepatnya juga belum ditentukan.
+- **Overheat (D-106):** Heat-sensitive memperoleh status setelah 5 menit paparan Heatwave berturut-turut; Extremely Heat-sensitive setelah 3 menit. Timer direset jika paparan terputus atau Heatwave berakhir. Efeknya: pertumbuhan 0,50×, produksi buah 0,50×, ukuran buah baru 0,75×; pemulihan alami 30 menit dalam cuaca sejuk/hujan atau instan dengan Cooling Balm. Tanaman tidak mati.
 - Overheat membutuhkan 30 menit waktu pemulihan dalam kondisi yang memungkinkan pemulihan, yaitu lingkungan/cuaca tidak lagi panas atau hujan. Status tidak langsung hilang saat Heatwave berakhir. Item Ice Cooler direncanakan dapat menghapus Overheat; detail item dibahas terpisah.
 - Mutation **Sunburnt** dan **Blazing** merupakan Mutation berbeda dan dapat dimiliki bersamaan pada buah yang sama. Dengan asumsi 20 tick per episode (mengikuti durasi standar non-Sunny D-031), target peluang kumulatif setelah 20 roll independen adalah 45% untuk Sunburnt dan 10% untuk Blazing. Peluang per tick hasil hitung masing-masing **2,945%** dan **0,5254%** per buah. Mutation yang sama tidak dicatat dua kali pada buah yang sama sesuai D-022.
-- Durasi Heatwave final, pengurangan WaterLevel per tick, modifier pertumbuhan/ukuran, peluang kematian tepat, multiplier dan tampilan Mutation, serta aturan tanaman/buah yang muncul di tengah episode masih BELUM DIPUTUSKAN.
+- Durasi Heatwave final, pengurangan WaterLevel per tick, efek status selain Overheat, multiplier/tampilan Mutation, dan aturan tanaman/buah yang muncul di tengah episode masih BELUM DIPUTUSKAN. Tidak ada peluang kematian.
 - Roster lengkap, distribusi cuaca selain peluang pemicu Tornado, durasi Summer dan cuaca, serta efek gameplay Summer masih BELUM DIPUTUSKAN.
 - Dampak Summer terhadap WaterLevel, pertumbuhan, buah, Mutation, kondisi tanaman, dan ekonomi masih BELUM DIPUTUSKAN.
 - Empat musim termasuk target First Release sesuai D-047; implementasi tetap mengikuti dependensi Master Release Plan dan tidak ada spec yang otomatis menjadi READY
@@ -150,7 +150,7 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - Sunny dan Windy tidak memberi Mutation khusus. Mutation Frost bernama Chill dan Mutation Leaffall bernama Fall; tier dan chance masih terbuka.
 
 ### Rest dan kompos Autumn (D-056, D-063)
-- Status berhenti tumbuh bernama Rest, bukan Dormant. Rest membekukan pertumbuhan dan bukan kematian.
+- Status berhenti tumbuh bernama Rest, bukan Dormant. Rest membekukan pertumbuhan sementara dan tidak menyebabkan kematian.
 - Usulan D-063 (menunggu persetujuan): Greenhouse mencegah tanaman masuk Rest akibat ketidakcocokan musim, tetapi tidak menghapus Rest yang sudah aktif. Tanaman yang sudah Rest pulih melalui Season Pill atau ketika musim kembali cocok.
 - Tier Ceiling kompos: daun/Common maksimal Basic; Uncommon/Rare maksimal Medium; Epic+ maksimal Super.
 - Garden Rake mengumpulkan daun ke satu titik. Leaf Basket sekali pakai mengambil daun dalam radius ke inventory.
@@ -160,16 +160,16 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - Tornado adalah event khusus endpoint rantai Heatwave → Summer Shower → Muggy → Tornado (D-045). Setelah Tornado selesai, cuaca beralih ke Sunny/Cloudy 50/50. Heatwave biasa dapat muncul di luar rantai dengan frekuensi rendah.
 - Summer Shower (+0,05 WaterLevel/tick, tumbuh 1,0×) memberi Mutation Verdant (Rare, 2%) dan dapat menghasilkan Wet karena diklasifikasikan sebagai cuaca basah; peluang Wet final belum ditetapkan (D-086). Summer Shower juga memulai pemulihan Overheat 30 menit.
 - Muggy (WaterLevel 0,00, tumbuh 0,85×) memberi Mutation Lush (Uncommon, 1,5%) dan menjeda pemulihan Overheat.
-- Tornado mendatangi plot aktif dengan radius 14 studs, menurunkan WaterLevel -1,000 instan satu kali, dan memberi roll 1× saat terkena: Whirlwind (Rare, 35%) dan Tempest (Epic, 8%). Tanaman muda/menengah berisiko Uprooted (ditanam ulang dengan Trowel); tanaman menengah/dewasa berisiko Windblown (pulih otomatis). Tornado tidak membunuh tanaman langsung.
-- Heatwave menguapkan WaterLevel -0,01/tick; modifier laju tumbuh 1,25× / 1,0× / 0,75× / 0,50×; Overheat muncul setelah 3 menit paparan dengan risiko kematian 20% (sensitive) dan 40% (extremely sensitive). Mutation Sunburnt (Uncommon, ~45%) dan Blazing (Rare, ~10%). Item pemulihan instan bernama Cooling Balm.
+- Tornado mendatangi plot aktif dengan radius 14 studs, menurunkan WaterLevel -1,000 instan satu kali, dan memberi roll 1× saat terkena: Whirlwind (Rare, 35%) dan Tempest (Epic, 8%). Uprooted dan Windblown tetap kandidat status non-terminal; pemicu, penalti, pemulihan, dan UI perlu diaudit. Tornado tidak dapat membunuh tanaman.
+- Heatwave menguapkan WaterLevel -0,01/tick dan modifier klasifikasi panas yang tercatat tetap mengikuti aturan non-terminal yang berlaku. Overheat mengikuti pemicu/efek D-106 (5 menit Heat-sensitive, 3 menit Extremely Heat-sensitive); tidak ada risiko kematian. Mutation Sunburnt/Blazing masih memerlukan audit multiplier dan penampilan.
 
 ### Transisi musim, perlindungan tanaman, dan pupuk (D-047, D-049)
 - Satu musim berlangsung 30 hari in-game: 720 tick/hari, satu tick 30 detik, atau 6 jam real-time per hari dan 180 jam per musim.
 - Soft Transition berlangsung hari 28-30. Tanaman yang tidak cocok dengan musim memasuki Rest pada hari pertama musim baru. Rest berlangsung 7 hari in-game aktif; timer hanya berjalan saat plot ditempati, dan pertumbuhan freeze.
-- Setelah masa Rest: Tolerant tumbuh 0,7× dengan yield 80%; Sensitive tumbuh 0,4× dengan yield 50%; Strict masuk status Layu selama 1 hari in-game aktif. Tanaman Strict yang tidak dirawat akan mati; opsi mati mengikuti D-038.
+- Setelah masa Rest: aturan kelompok Tolerant/Sensitive/Strict dan status **Wilted** masih memerlukan audit efek. Status Wilted mengikuti kebijakan D-108: konsekuensinya non-terminal; tanaman tidak mati karena tidak dirawat.
 - Bloom Tea (nama baru Herbal Tea menurut D-050) merawat satu tanaman Layu akibat musim selama 30 menit online dan membutuhkan satu penyiraman, lalu tanaman kembali ke Rest selama 7 hari in-game aktif. Season Pill membuat satu tanaman kompatibel dengan musim aktif hingga musim berakhir; efek hilang saat tanaman dicabut/dibuang.
 - Greenhouse First Release berkapasitas 18 tanaman, mencegah tanaman masuk Rest akibat ketidakcocokan musim dan melindungi dari Mutation cuaca, tetapi tidak menghapus Rest yang sudah aktif. Greenhouse tidak menghentikan kebutuhan air atau risiko Overwatered
-- Pupuk First Release memiliki dua tier: Basic Fertilizer (+0,2× selama 120 tick) dan Premium Fertilizer (+0,5× selama 240 tick). Timer/efek freeze saat plot kosong; satu tanaman hanya dapat memiliki satu pupuk aktif. Pupuk dapat dipakai bersama Season Pill, cuaca, dan Greenhouse, tetapi tidak pada Rest, Layu, atau Mati.
+- Pupuk First Release ditargetkan memiliki dua tier, tetapi efek, durasi, stacking, dan aturan pemakaian pada Rest/Wilted masih menunggu spec yang disetujui. Tidak ada status tanaman Dead.
 - Pupuk tidak mengubah WaterLevel, Mutation, Variant, kualitas buah, atau kondisi tanaman. Batas 15 berlaku pada jumlah Mutation unik per buah, bukan pertumbuhan.
 
 ### Tools & perawatan tanaman
@@ -178,8 +178,8 @@ Tools yang telah dirancang dicatat dalam [FEAT-002 Tools & Perawatan Tanaman](de
 - Shovel dan Trowel adalah alat permanen. Shovel menghapus tanaman; Trowel memindahkan tanaman tanpa mereset progres pertumbuhannya.
 - Watering Can adalah consumable. Satu penggunaan menyiram semua tanaman di dalam area berbentuk lingkaran.
 - Efek penyiraman dapat bertambah melalui penggunaan berulang, tetapi dibatasi oleh nilai maksimum (D-011).
-- Setiap tanaman memiliki toleransi air. Kadar air yang melampaui toleransi menyebabkan status Overwatered, tetapi tanaman masih dapat pulih jika kadar air kembali ke batas aman sebelum durasi kematian tercapai (D-012, D-013). Kadar air dan bonus pertumbuhan adalah dua nilai terpisah.
-- Soil Aerator adalah consumable dengan area lingkaran yang mempercepat pengeringan kadar air secara bertahap. Satu aktivasi membentuk zona selama 2,5 menit (150 detik); setiap tick 30 detik mengurangi WaterLevel sebesar 0,50 pada tanaman di dalam radius. WaterLevel memakai rentang 0,00-5,00 dengan presisi internal 0,001 (integer 0-5000), sementara UI menampilkan 2 angka desimal; level 4 = Tanah terlalu basah dan level 5 = Tanah kebanjiran (D-018, D-033). Watering Can menambah 0,50 per penggunaan; Sprinkler menambah 0,15 per tick selama 10 menit. Tanaman yang berada pada WaterLevel >=4,00 selama 15 menit terus-menerus mati; Billboard Alert muncul di atas tanaman.
+- Status **Overwater** mengikuti D-107: pertumbuhan 0,75×, produksi buah 0,75×, ukuran buah baru 1,00×; pulih saat WaterLevel kembali ke rentang toleransi tanaman. Tidak ada timer atau kematian. Kadar air dan bonus pertumbuhan tetap merupakan dua nilai terpisah.
+- Soil Aerator adalah consumable dengan area lingkaran yang mempercepat pengeringan kadar air secara bertahap. Satu aktivasi membentuk zona 2,5 menit; setiap tick 30 detik mengurangi WaterLevel 0,50 pada tanaman di dalam radius. WaterLevel tetap 0,00–5,00 dengan presisi internal 0,001; UI menampilkan 2 desimal. Watering Can menambah 0,50 per penggunaan; Sprinkler menambah 0,15 per tick selama 10 menit. Status Overwater ditentukan oleh rentang toleransi tiap tanaman (D-107), pulih ketika kembali ke rentang tersebut, dan tidak memiliki timer kematian.
 - Sprinkler adalah perangkat consumable yang ditempatkan pada plot. Area jangkauannya berbentuk lingkaran; selama durasi aktif, perangkat menyiram otomatis, mempercepat pertumbuhan, dan meningkatkan ukuran buah. Setelah durasi berakhir, perangkat dikonsumsi dan menghilang.
 - Seed Extractor mengorbankan satu tanaman untuk menghasilkan benih.
 - Harvest Basket menghabiskan satu penggunaan untuk mengambil seluruh buah siap panen pada satu tanaman. Panen manual satu per satu tetap tersedia.
@@ -202,7 +202,7 @@ Pengalaman 5 menit pertama harus mengutamakan pemain bisa memahami plot, menempa
 |---|---|---|---|
 | Plot & kepemilikan | 4 plot persisten per server; kepemilikan Original Owner dan Active Owner dibedakan | M | Belum dibuat |
 | Kolaborasi plot | Pemilik mengundang pemain; kapasitas awal 2 dan dapat ditingkatkan menjadi 3 pemain | M | Belum dibuat |
-| Dekorasi & pembangunan | Farm/Build Tiles memakai grid 5×5; dekorasi, bangunan, dan tanaman memakai free placement dengan opsi Snap to Grid | M | Belum dibuat |
+| Dekorasi & pembangunan | Tile 4×4 sel (16×16 studs); tanaman pada Farm Tile, bangunan pada Build Tile, dekorasi bebas | M | FEAT-001 (DRAFT v1.6) |
 | Ekspansi plot | Plot berkembang melalui 4 stage ukuran yang telah ditetapkan | M | Belum dibuat |
 | Tanaman & farming | Aktivitas menanam, merawat, dan memanen secara santai | S | Belum dibuat |
 | Tools & perawatan tanaman | Watering Can, Sprinkler, Soil Aerator, Shovel, Trowel, Seed Extractor, Harvest Basket, Plant Sprayer, dan Pupuk | S | FEAT-002 (DRAFT) |
@@ -322,7 +322,7 @@ Roster tanaman reguler saat ini terdiri dari 21 tanaman setelah Starfruit ditamb
 
 #### Audit integrasi Common dan koreksi D-071 (D-074)
 
-- **Rest** hanya akibat musim tidak cocok. Cold sensitive terkena dingin selama 5 menit masuk **Frozen**, bukan Rest. Frozen menghentikan tumbuh/produksi, membutuhkan Heater, dan memiliki timer kematian.
+- **Rest** hanya akibat musim tidak cocok. Aturan status dingin gabungan yang sementara bernama Frozen, efeknya, dan item Heater masih memerlukan audit. Status dingin tidak membunuh tanaman; nama final Frozen belum ditetapkan.
 - Water love: Overwatered di atas 120% WaterLevel max. Strawberry: 4.800; Lettuce: 3.600. Carrot/Daisy mengikuti threshold normal (1.000/2.000).
 - Urutan: Growth = Base × Weather × Environmental; Size = Base × Sun × Heat × Cold × Air × Bloom (cap 2,0×); Yield = Base × Heat × Air × Overwatered. Ukuran dan jumlah instance batch dikunci saat spawn; modifier jumlah dievaluasi pada spawn (D-085), sedangkan penalti yang secara eksplisit berlaku saat panen diterapkan saat panen. Yield dibulatkan ke bawah, minimum 1.
 
@@ -345,7 +345,7 @@ Di Greenhouse efek Air love dimatikan total.
 | **Normal** | Tumbuh 1,0× | Tumbuh 0,50× |
 | **Water sensitive** | Tumbuh 1,0× | Tumbuh 0,50×, ukuran 0,80× |
 
-Status Overwatered: Jika tidak segera dikeringkan, tanaman mati (durasi kematian lebih singkat untuk Water sensitive).
+Status Overwater: pertumbuhan dan produksi buah 0,75×; ukuran buah baru 1,00×; pulih ketika WaterLevel kembali ke rentang toleransi tanaman (D-107). Tidak ada kematian.
 
 #### Efek gameplay klasifikasi Dingin (D-071)
 
@@ -353,7 +353,7 @@ Status Overwatered: Jika tidak segera dikeringkan, tanaman mati (durasi kematian
 |---|---|---|
 | **Cold love** | Tumbuh 1,25×, ukuran/yield 1,10× | Kebal |
 | **Normal** | Tumbuh 1,0×, ukuran/yield 1,0× | Normal |
-| **Cold sensitive** | Tumbuh 0,50×, ukuran 0,75× | Ya (setelah 5 menit), risiko Rest/Mati |
+| **Cold sensitive** | Tumbuh 0,50×, ukuran 0,75× | Efek status dingin non-terminal masih diaudit; tidak menyebabkan kematian |
 
 Status Rest dipicu paparan dingin. Pulih via Season Pill, Greenhouse, atau musim cocok.
 
@@ -363,8 +363,8 @@ Status Rest dipicu paparan dingin. Pulih via Season Pill, Greenhouse, atau musim
 |---|---|---|
 | **Heat love** | Tumbuh 1,25×, ukuran/yield 1,10× | Kebal |
 | **Normal** | Tumbuh 1,0×, ukuran/yield 1,0× | Normal |
-| **Heat sensitive** | Tumbuh 0,75×, ukuran 0,90× | Ya (setelah 5 menit), risiko mati 20% |
-| **Extremely heat sensitive** | Tumbuh 0,50×, ukuran 0,75× | Ya (setelah 3 menit), risiko mati 40% |
+| **Heat sensitive** | Tumbuh 0,75×, ukuran 0,90× | Overheat setelah 5 menit Heatwave berturut-turut (D-106); tidak menyebabkan kematian |
+| **Extremely heat sensitive** | Tumbuh 0,50×, ukuran 0,75× | Overheat setelah 3 menit Heatwave berturut-turut (D-106); tidak menyebabkan kematian |
 
 Status Overheat khusus dari Heatwave. Variant Heat memberi Heatstrike, bukan Overheat.
 
