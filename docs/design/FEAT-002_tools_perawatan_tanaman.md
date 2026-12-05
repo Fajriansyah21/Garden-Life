@@ -3,7 +3,7 @@
 | Field | Isi |
 |---|---|
 | Status | DRAFT |
-| Versi | v12 |
+| Versi | v14 |
 | Prioritas | Should |
 | Fase | 1 Konsep & GDD, kandidat Vertical Slice setelah scope disetujui |
 | Penulis | ChatGPT |
@@ -11,7 +11,48 @@
 | Bergantung pada | Sistem tanaman, pertumbuhan, inventori, dan penyimpanan plot |
 | Perkiraan biaya | M (ASUMSI; Claude perlu mengonfirmasi) |
 
-> Spec ini merangkum aturan Tools yang telah dikonfirmasi. Parameter yang belum diputuskan tetap ditandai BELUM DIPUTUSKAN; spec masih DRAFT.
+> Spec ini merangkum aturan Tools yang telah dikonfirmasi. Parameter yang belum diputuskan tetap ditandai BELUM DIPUTUSKAN; spec masih DRAFT. D-104 menetapkan bahwa tanaman tidak dapat mati akibat kondisi lingkungan. Aturan kematian, timer kematian, dan status Dead yang masih muncul pada bagian legacy di bawah tidak aktif dan wajib direvisi sebelum spec dapat disetujui.
+
+> **Catatan rekonsiliasi D-104/D-105:** Status Layu berganti nama menjadi **Wilted** (D-105). Hanya nama yang ditetapkan; efek, pemicu, durasi, pemulihan, dan UI masih menunggu pembahasan.
+>
+> **Catatan rekonsiliasi D-104/D-106/D-107:** Status kondisi tanaman Flooded dihapus, tetapi Mutation Flooded pada buah tetap berlaku. Status Frosted digabung ke jalur Frozen dan tidak lagi berdiri sendiri. Overheat telah ditetapkan melalui D-106 dan Overwater melalui D-107; aturan legacy untuk kedua status di bagian bawah tidak aktif. Efek Frozen (nama sementara), Blocked, Scorched, dan Windblown masih menunggu audit. Nama pengganti Frozen dan Uprooted belum ditetapkan. Jangan implementasikan aturan legacy yang bertentangan dengan keputusan terbaru.
+
+### Aturan payung kondisi tanaman (D-104)
+1. Tanaman tidak dapat berubah menjadi Dead atau dihapus akibat cuaca, musim, status, atau kegagalan perawatan.
+2. Status Normal dan Rest dipertahankan.
+3. Klasifikasi Sun, Hot, Cool, Air, dan Water hanya menghasilkan efek positif/negatif pada tanaman, bukan kematian.
+4. Status kondisi Flooded tidak digunakan. Flooded sebagai Mutation buah tetap menjadi sistem terpisah.
+5. Frosted tidak menjadi status terpisah; efek dingin akan ditata ulang melalui satu status gabungan yang saat ini masih bernama Frozen.
+6. Efek dan aturan pemulihan untuk status lain yang masih diaudit tetap BELUM DIPUTUSKAN sampai disepakati pemilik; Overheat dan Overwater mengikuti aturan aktif D-106/D-107.
+
+### Aturan status tanaman yang telah dikonfirmasi (D-106, D-107)
+Bagian ini menjadi sumber aturan aktif untuk Overheat dan Overwater. Aturan lama yang masih tertulis pada bagian historis/legacy tidak boleh digunakan untuk implementasi jika bertentangan dengan tabel ini.
+
+| Parameter | Overheat | Overwater |
+|---|---:|---:|
+| Modifier pertumbuhan | 0,50× | 0,75× |
+| Modifier produksi buah | 0,50× | 0,75× |
+| Modifier ukuran buah baru | 0,75× | 1,00× |
+| Pemicu | Heatwave berturut-turut | WaterLevel melewati rentang toleransi tanaman |
+| Pemulihan alami | 30 menit dalam cuaca sejuk atau hujan | WaterLevel kembali ke rentang toleransi tanaman |
+| Pemulihan item | Cooling Balm, instan | BELUM DIPUTUSKAN |
+| Risiko kematian | Tidak ada | Tidak ada |
+
+**Overheat**
+1. Heat-sensitive memperoleh Overheat setelah 5 menit berturut-turut terpapar Heatwave.
+2. Extremely Heat-sensitive memperoleh Overheat setelah 3 menit berturut-turut terpapar Heatwave.
+3. Timer paparan direset ke 0 ketika Heatwave berakhir atau tanaman keluar dari kondisi paparan yang memenuhi syarat. Durasi paparan yang terputus tidak dijumlahkan.
+4. Recovery alami membutuhkan 30 menit dalam cuaca sejuk atau hujan. Berakhirnya Heatwave tidak langsung menghapus status.
+5. Cooling Balm menghapus Overheat secara instan.
+6. Jika modifier Heatwave dan Overheat memengaruhi atribut yang sama, gunakan penalti terberat (modifier terendah), bukan perkalian.
+7. Tidak ada peluang kematian atau timer kematian.
+
+**Overwater**
+1. Nama status Overwatered diganti menjadi Overwater.
+2. Saat aktif, pertumbuhan menjadi 0,75×, produksi buah 0,75×, dan ukuran buah baru 1,00×.
+3. Status pulih ketika WaterLevel kembali ke rentang toleransi air tanaman yang bersangkutan.
+4. Ambang WaterLevel mengikuti toleransi masing-masing tanaman; tidak ada ambang universal baru dari D-107.
+5. Tidak ada peluang kematian atau timer kematian.
 
 ## 1. Tujuan pemain
 
@@ -334,3 +375,5 @@ Seluruh asset berstatus placeholder sampai masuk pipeline asset.
 | v10 | 2026-11-15 | Menurunkan peluang mutasi banjir WaterLevel 5 dari 15% menjadi 5% per buah per menit | Menindaklanjuti D-020 agar peluang kumulatif selama jendela kematian 15 menit lebih terkendali |
 | v11 | 2026-11-15 | Menetapkan batas satu mutasi banjir berhasil per buah dan menyimpan statusnya secara persisten | Menindaklanjuti D-021 agar mutasi tidak dapat bertumpuk pada buah yang sama karena paparan banjir berkepanjangan |
 | v12 | 2026-11-15 | Mengubah representasi internal WaterLevel menjadi integer 0-5000 dengan presisi 0,001; UI tetap 2 desimal; menurunkan peluang Flooded WaterLevel menjadi 2,5% pada kedua rentang paparan | Menindaklanjuti D-033 dan D-035 tanpa mengubah status DRAFT |
+| v13 | 2026-12-05 | Mencatat rekonsiliasi D-104/D-105 dan arah status tanaman tanpa kematian; menambahkan nama Wilted | Menindaklanjuti arah desain pemilik |
+| v14 | 2026-12-05 | Menambahkan aturan aktif Overheat (D-106) dan Overwater (D-107); menandai aturan lama kedua status sebagai legacy nonaktif | Menindaklanjuti persetujuan efek, pemicu, stacking, dan pemulihan status |

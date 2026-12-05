@@ -1,3 +1,85 @@
+### D-107 · Efek status Overwater
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Status Overwatered perlu disederhanakan namanya dan diaudit ulang sebagai bagian dari sistem kondisi tanaman tanpa kematian berdasarkan D-104.
+- Keputusan:
+  - Nama status **Overwatered** diganti menjadi **Overwater**.
+  - Saat tanaman berada dalam status Overwater, pertumbuhan menjadi **0,75×**, produksi buah menjadi **0,75×**, dan ukuran buah baru tetap **1,00×**.
+  - Status Overwater pulih ketika WaterLevel kembali ke dalam rentang toleransi air tanaman yang bersangkutan.
+  - Tidak ada timer kematian dan tanaman tidak dapat mati akibat Overwater.
+  - Ambang WaterLevel spesifik setiap tanaman tetap mengikuti toleransi air tanaman; keputusan ini tidak menetapkan satu ambang universal baru.
+- Dampak:
+  - GDD dan FEAT-002 menggunakan Overwater sebagai nama status aktif.
+  - Aturan lama Overwatered/Flooded yang memuat timer kematian dan status Dead menjadi materi legacy, bukan aturan aktif.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+
+### D-106 · Efek dan pemicu status Overheat
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Efek Overheat perlu diselaraskan dengan D-104 agar memberi konsekuensi pada tanaman tanpa jalur kematian.
+- Keputusan:
+  - Status **Overheat** mengurangi modifier pertumbuhan menjadi **0,50×**, produksi buah menjadi **0,50×**, dan ukuran buah baru menjadi **0,75×**.
+  - Jika modifier Heatwave dan Overheat memengaruhi atribut yang sama, gunakan **penalti terberat** (modifier dengan nilai paling rendah); modifier tidak dikalikan.
+  - Tanaman **Heat-sensitive** memperoleh Overheat setelah **5 menit berturut-turut** terpapar Heatwave.
+  - Tanaman **Extremely Heat-sensitive** memperoleh Overheat setelah **3 menit berturut-turut** terpapar Heatwave.
+  - Timer paparan hanya berjalan selama tanaman berada dalam kondisi paparan Heatwave yang memenuhi syarat. Timer direset ke **0** ketika Heatwave berakhir atau tanaman keluar dari kondisi paparan yang memenuhi syarat. Paparan terputus tidak dapat dijumlahkan.
+  - Recovery alami membutuhkan **30 menit** dalam cuaca sejuk atau hujan. Berakhirnya Heatwave saja tidak langsung menghapus Overheat.
+  - **Cooling Balm** menghapus Overheat secara instan.
+  - Overheat tidak memiliki peluang atau jalur kematian; tanaman tidak dapat mati akibat status ini.
+- Batas interpretasi:
+  - Aturan penalti terberat berlaku pada atribut yang sama dan tidak mengalikan modifier.
+  - Produksi buah tidak memiliki modifier numerik Heatwave yang ditetapkan dalam keputusan ini; saat Overheat aktif, modifier produksi buah adalah 0,50×.
+- Dampak:
+  - GDD dan FEAT-002 mencatat aturan Overheat baru; angka kematian lama menjadi legacy dan tidak aktif.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+
+### D-105 · Nama pengganti status Layu adalah Wilted
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Status Layu dipertahankan dalam sistem kondisi tanaman tanpa kematian berdasarkan D-104, tetapi nama statusnya perlu disesuaikan.
+- Keputusan:
+  - Nama status **Layu** diganti menjadi **Wilted**.
+  - Wilted adalah nama status kondisi tanaman, bukan Mutation buah.
+  - Perubahan ini hanya menetapkan nama. Pemicu, efek, durasi, pemulihan, dan UI Wilted belum ditetapkan ulang dan tetap menunggu pembahasan desain berikutnya.
+  - Wilted mengikuti arah D-104: tanaman tidak dapat mati akibat status atau kondisi lingkungan.
+- Dampak:
+  - GDD, README, dan dokumen terkait menggunakan Wilted sebagai nama pengganti Layu.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+
+### D-104 · Arah baru sistem kondisi tanaman tanpa kematian
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui sebagai arah desain; detail efek status masih memerlukan audit.
+- Konteks: Sistem kondisi tanaman sebelumnya memiliki beberapa jalur kematian akibat ketidakcocokan musim, panas, kelebihan air, dan suhu dingin. Pemilik mengarahkan ulang sistem agar perawatan tanaman tetap memberi konsekuensi tanpa menghilangkan tanaman secara permanen.
+- Keputusan:
+  - Tanaman **tidak dapat mati** akibat status, cuaca, musim, atau kondisi lingkungan. Seluruh mekanisme yang mengubah tanaman menjadi status Dead dan menghapus tanaman karena kegagalan perawatan tidak lagi menjadi aturan aktif.
+  - Status **Normal** dipertahankan.
+  - Status **Rest** dipertahankan. Rest tetap menjadi status tanaman ketika musim tidak sesuai; rincian durasi dan efek lanjutannya harus mengikuti aturan Rest yang akan ditinjau tersendiri.
+  - Klasifikasi kebutuhan lingkungan tanaman **Sun, Hot, Cool, Air, dan Water** tetap digunakan. Klasifikasi tersebut tidak menyebabkan kematian; pengaruhnya hanya berupa efek positif atau negatif terhadap tanaman. Angka dan bentuk efek tiap klasifikasi belum ditetapkan ulang oleh keputusan ini.
+  - Status **Flooded** sebagai status kondisi tanaman dihapus. Keputusan ini tidak menghapus Mutation buah bernama Flooded atau aturan evolusi Mutation Wet → Flooded.
+  - Status **Dead** dihapus dari sistem kondisi tanaman.
+  - Status **Frosted** dihapus sebagai status terpisah dan digabungkan ke dalam jalur status dingin yang saat ini bernama Frozen. Nama pengganti Frozen belum diputuskan.
+  - Status **Layu** belum dihapus, tetapi nama penggantinya harus dicari sebelum status dan efek final ditetapkan.
+  - Status **Overheat, Overwatered, Frozen, Blocked, Scorched, dan Windblown** dipertahankan sebagai kandidat untuk audit efek. Keputusan ini tidak mengesahkan efek lama yang belum diaudit.
+  - Status **Uprooted** tetap menjadi kandidat status, tetapi nama penggantinya harus dicari.
+  - Efek, durasi, pemicu, pemulihan, interaksi antarstatus, dan dampak pada pertumbuhan/produksi untuk status yang diaudit belum ditetapkan ulang.
+- Batas interpretasi:
+  - Penghapusan status Flooded di sini hanya berlaku untuk status kondisi tanaman akibat WaterLevel 5,00. Mutation Flooded pada buah tetap berlaku.
+  - Penggabungan Frosted ke Frozen berarti tidak ada dua status dingin yang terpisah; nama final dan aturan gabungannya menunggu hasil pembahasan.
+  - Status yang disebut untuk audit tidak otomatis memiliki efek lama yang masih aktif. Detailnya harus disepakati sebelum spec implementasi diperbarui.
+- Dampak:
+  - Sistem perawatan diarahkan pada konsekuensi non-terminal: perlambatan/peningkatan pertumbuhan atau produksi, perubahan kondisi, dan pemulihan, bukan kematian tanaman.
+  - GDD dan seluruh spec terkait harus direkonsiliasi agar tidak lagi menginstruksikan penghapusan tanaman karena status lingkungan.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+- Hal yang masih terbuka:
+  - Nama pengganti Layu, Frozen, dan Uprooted.
+  - Efek Overheat, Overwatered, status dingin gabungan, Blocked, Scorched, dan Windblown.
+  - Aturan final Rest dan interaksinya dengan klasifikasi Sun/Hot/Cool/Air/Water.
+  - Aturan pemulihan, prioritas jika beberapa status aktif bersamaan, serta indikator UI untuk setiap status.
+
 ### D-092 · Nama Mutation cuaca Misty adalah Hazy
 - Tanggal: 2026-11-23
 - Diputuskan oleh: Pemilik proyek
