@@ -1,3 +1,21 @@
+## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Rekonsiliasi status tanaman dan dokumen aktif)
+- Selesai:
+  - Mencatat D-108: tanaman tidak dapat mati akibat status, cuaca, musim, atau kondisi lingkungan; status merugikan harus memiliki efek/penalti non-terminal yang ditetapkan eksplisit.
+  - GDD diperbarui ke v3.58. Aturan kematian pada Thunderstorm, Heatwave, overwatering, status dingin, dan masa Rest dihapus dari aturan aktif; penalti yang belum disetujui tetap BELUM DIPUTUSKAN.
+  - PRD Spring diberi status DRAFT dan ditandai belum disetujui sebagai scope First Release. Hasil petir tidak dapat membunuh; peluang/status non-terminal dan efek Storm Shield menunggu audit.
+  - FEAT-002 diperbarui ke v15: instruksi aktif timer kematian, status Dead, status kondisi Flooded, dan roll Mutation Flooded dari WaterLevel dihapus. Riwayat revisi lama dipertahankan sebagai sejarah.
+  - README diselaraskan ke GDD v3.58, FEAT-002 v15, dan keputusan D-108.
+  - Roadmap diperbarui ke v0.4 dengan snapshot proyek per 2026-12-05, status desain 30 sistem, dan daftar artefak/status terkini.
+  - Referensi Engineer aktif diperbarui dari Claude ke Codex pada arsitektur teknis, template spec, sistem analisis, pipeline asset, Player Journey, dan Roadmap.
+  - FEAT-001 tetap DRAFT v1.6; estimasi biaya Codex belum dinilai.
+- Spec READY untuk dikerjakan: Tidak ada. FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka untuk pemilik:
+  - Efek/penalti, pemicu, durasi, stacking, dan pemulihan status Wilted, Frozen, Blocked, Scorched, Windblown, serta status lain yang belum diaudit.
+  - Peluang hasil non-terminal sambaran petir dan efek perlindungan Storm Shield.
+  - Penalti dan nilai tuning yang belum diputuskan harus ditetapkan per status sebelum spec dinaikkan menjadi READY.
+- Asumsi yang perlu dicek:
+  - Tidak ada angka penalti atau peluang baru yang ditetapkan dalam rekonsiliasi ini; angka lama yang sudah ditandai tidak aktif tidak digunakan sebagai nilai pengganti.
+
 ## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Efek Overheat dan Overwater)
 - Selesai:
   - Pemilik menyetujui D-106: Overheat memberi modifier pertumbuhan 0,50×, produksi buah 0,50×, dan ukuran buah baru 0,75×.
