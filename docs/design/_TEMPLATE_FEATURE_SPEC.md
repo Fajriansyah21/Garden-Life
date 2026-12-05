@@ -6,10 +6,10 @@
 | Versi | v1 |
 | Prioritas | Must / Should / Could |
 | Fase | 2 Vertical Slice / 3 Produksi / ... |
-| Penulis | ChatGPT |
+| Penulis | ChatGPT Website |
 | Disetujui oleh | (kosong sampai pemilik setuju) |
 | Bergantung pada | FEAT-... |
-| Perkiraan biaya | S / M / L (dikonfirmasi Claude) |
+| Perkiraan biaya | S / M / L (dikonfirmasi Codex) |
 
 ## 1. Tujuan pemain
 Apa yang dirasakan atau dilakukan pemain, dalam 1-2 kalimat.
@@ -20,7 +20,7 @@ Tulis sebagai daftar bernomor. Pakai angka dan satuan konkret.
 2. ...
 
 ## 3. Data & angka tuning
-Semua angka di tabel. Claude akan memindahkannya ke `src/shared/`.
+Semua angka di tabel. Codex akan memindahkannya ke `src/shared/`.
 
 | Parameter | Nilai | Satuan | Catatan |
 |---|---|---|---|
