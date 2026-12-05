@@ -1,3 +1,17 @@
+### D-105 · Nama pengganti status Layu adalah Wilted
+- Tanggal: 2026-12-05
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Status Layu dipertahankan dalam sistem kondisi tanaman tanpa kematian berdasarkan D-104, tetapi nama statusnya perlu disesuaikan.
+- Keputusan:
+  - Nama status **Layu** diganti menjadi **Wilted**.
+  - Wilted adalah nama status kondisi tanaman, bukan Mutation buah.
+  - Perubahan ini hanya menetapkan nama. Pemicu, efek, durasi, pemulihan, dan UI Wilted belum ditetapkan ulang dan tetap menunggu pembahasan desain berikutnya.
+  - Wilted mengikuti arah D-104: tanaman tidak dapat mati akibat status atau kondisi lingkungan.
+- Dampak:
+  - GDD, README, dan dokumen terkait menggunakan Wilted sebagai nama pengganti Layu.
+  - FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+
 ### D-104 · Arah baru sistem kondisi tanaman tanpa kematian
 - Tanggal: 2026-12-05
 - Diputuskan oleh: Pemilik proyek
