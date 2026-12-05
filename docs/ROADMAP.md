@@ -1,8 +1,9 @@
 # ROADMAP · Garden Life
 
 **Status dokumen:** DRAFT untuk ditinjau pemilik  
-**Versi:** 0.3  
+**Versi:** 0.4  
 **Tanggal dibuat:** 2026-11-15  
+**Terakhir diperbarui:** 2026-12-05  
 **Pemilik keputusan:** Pemilik proyek  
 **Penyusun:** ChatGPT (Game Designer)
 
@@ -17,7 +18,7 @@ Roadmap digunakan untuk:
 2. Memastikan seluruh sistem penting Garden Life teridentifikasi sebelum produksi.
 3. Menunjukkan urutan dan dependensi antarsistem.
 4. Memisahkan visi jangka panjang dari scope rilis pertama dan Vertical Slice.
-5. Menjadi checklist kemajuan yang konsisten untuk pemilik, ChatGPT, dan Claude.
+5. Menjadi checklist kemajuan yang konsisten untuk pemilik, ChatGPT Website, dan Codex.
 6. Mencegah fitur baru masuk ke produksi tanpa prioritas, analisis, spec, dan persetujuan.
 
 ## 2. Prinsip pengelolaan Roadmap
@@ -29,22 +30,25 @@ Roadmap digunakan untuk:
 - Status spec mengikuti docs/00_WORKFLOW.md: DRAFT -> READY -> IN_PROGRESS -> IMPLEMENTED -> VERIFIED. Hanya pemilik yang mengubah DRAFT menjadi READY.
 - Roadmap boleh memuat ide masa depan, tetapi ide tersebut tidak otomatis menjadi scope.
 - Fitur di luar fase aktif tidak boleh dikerjakan sebelum disetujui pemilik.
-- Setiap fitur harus dianalisis terhadap core loop, ekonomi, risiko, biaya implementasi (dikonfirmasi Claude), dan metrik sukses sesuai docs/01_DESIGN_ANALYSIS_SYSTEM.md.
+- Setiap fitur harus dianalisis terhadap core loop, ekonomi, risiko, biaya implementasi (dikonfirmasi Codex), dan metrik sukses sesuai docs/01_DESIGN_ANALYSIS_SYSTEM.md.
 - Semua sistem harus mempertimbangkan PC dan perangkat sentuh, server-authoritative, persistence, keamanan, serta performa sesuai relevansinya.
 
-## 3. Status proyek saat Roadmap dibuat
+## 3. Status proyek per 2026-12-05
 
 | Elemen | Status |
 |---|---|
-| Fase | Fase 0 Discovery, menuju Fase 1 Konsep & GDD |
-| GDD | v1.6 |
-| Gameplay | Belum ada implementasi |
-| FEAT-001 Build Mode | DRAFT |
-| FEAT-002 Tools & Perawatan Tanaman | DRAFT, v11 |
-| Keputusan desain | D-001 sampai D-024 |
+| Fase | Fase 1 Konsep & GDD |
+| GDD | v3.58 |
+| Gameplay | Belum ada implementasi (sesuai status README; belum diverifikasi lewat playtest) |
+| FEAT-001 Build Mode | DRAFT, v1.6 |
+| FEAT-002 Tools & Perawatan Tanaman | DRAFT, v15 |
+| Keputusan desain terbaru | D-108 |
 | Spec READY | Belum ada |
 | Vertical Slice | Scope belum ditetapkan |
+| Workflow AI kolaboratif | APPROVED, v0.3 |
 | Tanggal rilis | Belum ditetapkan |
+
+Status di atas adalah ringkasan dokumentasi pada tanggal pembaruan, bukan persetujuan scope atau bukti implementasi.
 
 ## 4. Roadmap fase proyek
 
@@ -127,7 +131,7 @@ Pekerjaan pendukung:
 Pekerjaan:
 - [ ] Mengembangkan fitur berdasarkan prioritas dan dependensi.
 - [ ] Setiap fitur memiliki spec DRAFT yang ditinjau dan disetujui pemilik.
-- [ ] Claude mengimplementasikan hanya spec READY.
+- [ ] Codex mengimplementasikan hanya spec READY.
 - [ ] Setiap implementasi memiliki checklist tes.
 - [ ] Pemilik melakukan verifikasi dan hanya fitur lolos yang menjadi VERIFIED.
 - [ ] Integrasi antarsistem dan migrasi data diuji.
@@ -191,38 +195,38 @@ Pekerjaan:
 
 ## 5. Master System Checklist
 
-Daftar ini adalah inventaris area desain, bukan daftar fitur yang otomatis wajib masuk rilis pertama. Status awal selain yang sudah memiliki dokumen dicatat sebagai NOT_STARTED atau EXPLORING.
+Daftar ini adalah inventaris kemajuan desain per 2026-12-05, bukan daftar scope rilis atau status implementasi. Status diperbarui dari dokumen GDD, keputusan, dan feature spec saat ini; NOT_STARTED berarti belum ada rancangan sistem yang cukup untuk ditinjau.
 
-| ID | Area sistem | Cakupan yang perlu dirancang | Status awal |
+| ID | Area sistem | Cakupan yang perlu dirancang | Status desain per 2026-12-05 |
 |---|---|---|---|
 | SYS-01 | Identitas & pengalaman | Target pemain, referensi, player journey, panjang sesi, fantasi pemain | EXPLORING |
-| SYS-02 | Onboarding | Tutorial, pengenalan plot, Starter Kit, panduan awal, skip/return flow | NOT_STARTED |
-| SYS-03 | World & Map | Dunia utama, area publik, navigasi, lingkungan, interaksi map | NOT_STARTED |
+| SYS-02 | Onboarding | Tutorial, pengenalan plot, Starter Kit, panduan awal, skip/return flow | DRAFT |
+| SYS-03 | World & Map | Dunia utama, area publik, navigasi, lingkungan, interaksi map | EXPLORING |
 | SYS-04 | Plot | Kepemilikan, kapasitas, assignment, ekspansi, persistensi, transfer Active Owner | EXPLORING |
 | SYS-05 | Build Mode | Placement, preview, rotasi, collision, move, store, batas objek, validasi | DRAFT |
-| SYS-06 | Dekorasi & bangunan | Kategori, koleksi, rarity, variasi, sumber perolehan, batas placement | NOT_STARTED |
+| SYS-06 | Dekorasi & bangunan | Kategori, koleksi, rarity, variasi, sumber perolehan, batas placement | DRAFT |
 | SYS-07 | Farming loop | Farm Tile, penanaman, pertumbuhan, panen, interaksi tanaman | EXPLORING |
-| SYS-08 | Data tanaman & benih | Daftar tanaman, seed, level unlock, waktu tumbuh, yield, musim, data tanaman | NOT_STARTED |
-| SYS-09 | Perawatan tanaman | WaterLevel, toleransi, Overwatered, pengeringan, kebutuhan air | DRAFT |
+| SYS-08 | Data tanaman & benih | Daftar tanaman, seed, level unlock, waktu tumbuh, yield, musim, data tanaman | EXPLORING |
+| SYS-09 | Perawatan tanaman | WaterLevel, toleransi, Overwater, pengeringan, kebutuhan air | DRAFT |
 | SYS-10 | Tools | Fungsi, konsumsi, cooldown, radius, target, upgrade, interaksi | DRAFT |
 | SYS-11 | Buah & hasil panen | Tahap buah, ukuran, kualitas, jumlah, Base Price, penyimpanan dan penjualan | EXPLORING |
 | SYS-12 | Variant | Variant yang tersedia, rarity, kondisi, peluang, tampilan, multiplier | EXPLORING |
-| SYS-13 | Mutation | Jenis, multiplier, peluang, kondisi, efek, stacking dan visual | EXPLORING |
+| SYS-13 | Mutation | Jenis, nilai, peluang, kondisi, efek, stacking dan visual | EXPLORING |
 | SYS-14 | Musim | Kalender dunia, durasi, transisi, perubahan map, aktivitas musiman | EXPLORING |
 | SYS-15 | Cuaca | Jenis cuaca, pola, peluang, dampak lingkungan dan tanaman | EXPLORING |
 | SYS-16 | Tanaman langka | Spawn di plot/map, kondisi khusus, batas spawn, musim, benih dan persistensi | EXPLORING |
-| SYS-17 | Ekonomi | Life Coin, source/sink, harga, transaksi, balancing dan anti-inflasi | NOT_STARTED |
+| SYS-17 | Ekonomi | Life Coin, source/sink, harga, transaksi, balancing dan anti-inflasi | EXPLORING |
 | SYS-18 | Toko | Kategori barang, stok, unlock, rotasi stok bila ada, transaksi dan UI | NOT_STARTED |
-| SYS-19 | Progres | Level, XP, unlock, milestone, upgrade plot dan pacing | NOT_STARTED |
-| SYS-20 | Inventori | Kategori item, kapasitas, stack, penyimpanan, pemindahan, overflow | NOT_STARTED |
+| SYS-19 | Progres | Level, XP, unlock, milestone, upgrade plot dan pacing | EXPLORING |
+| SYS-20 | Inventori | Kategori item, kapasitas, stack, penyimpanan, pemindahan, overflow | EXPLORING |
 | SYS-21 | Multiplayer & izin | Invite, peran, hak akses, konflik edit, disconnect dan transfer kendali | EXPLORING |
 | SYS-22 | Shared Savings | Pembuatan, akses, deposit, penarikan, spending limit, audit transaksi | EXPLORING |
-| SYS-23 | Sosial | Kunjungan, interaksi, kolaborasi, aktivitas bersama dan moderasi | NOT_STARTED |
+| SYS-23 | Sosial | Kunjungan, interaksi, kolaborasi, aktivitas bersama dan moderasi | EXPLORING |
 | SYS-24 | UI/UX | HUD, menu, inventory, shop, notifikasi, build UI, mobile/touch | EXPLORING |
-| SYS-25 | Audio & presentasi visual | Animasi, VFX, SFX, ambience, musik, feedback interaksi | NOT_STARTED |
+| SYS-25 | Audio & presentasi visual | Animasi, VFX, SFX, ambience, musik, feedback interaksi | EXPLORING |
 | SYS-26 | Data & keamanan | DataStore, save/load, session lock, schema migration, server validation, exploit prevention | EXPLORING |
 | SYS-27 | Performa & skalabilitas | Batas instance, update tanaman, server load, streaming, perangkat rendah | NOT_STARTED |
-| SYS-28 | Monetisasi | Game Pass, Developer Product, fairness free-to-play, batas pay-to-win | NOT_STARTED |
+| SYS-28 | Monetisasi | Game Pass, Developer Product, fairness free-to-play, batas pay-to-win | EXPLORING |
 | SYS-29 | Analytics | Event analytics, retensi, sesi, penggunaan fitur, ekonomi, privasi | NOT_STARTED |
 | SYS-30 | Live-ops | Event, update, konten baru, feedback, cadence dan evaluasi | NOT_STARTED |
 
@@ -333,22 +337,24 @@ Risiko berikut adalah identifikasi awal, bukan klaim bahwa masalah telah terjadi
 | R-09 | Onboarding terlalu padat | Pemain baru bingung dan keluar | Player journey, tutorial bertahap, playtest |
 | R-10 | Fitur offline menimbulkan tekanan | Pemain merasa wajib login untuk menyelamatkan progres | Hindari penalti offline yang tidak sejalan dengan pilar cozy |
 
-## 10. Dokumen dan artefak yang perlu dibuat
+## 10. Dokumen dan artefak
 
-| Artefak | Lokasi yang disarankan | Tujuan | Status |
+| Artefak | Lokasi yang disarankan | Tujuan | Status per 2026-12-05 |
 |---|---|---|---|
-| Roadmap utama | docs/ROADMAP.md | Peta fase, sistem, dependensi, risiko | DRAFT |
-| GDD | docs/02_GAME_DESIGN_DOCUMENT.md | Visi dan aturan tingkat tinggi | v1.5 |
-| Decision Log | docs/DECISIONS.md | Keputusan pemilik yang disetujui | D-001–D-022 |
-| Player Journey | docs/design/PLAYER_JOURNEY.md | Pengalaman pemain dari awal hingga progres lanjut | DRAFT v0.1 |
+| Roadmap utama | docs/ROADMAP.md | Peta fase, sistem, dependensi, risiko | DRAFT v0.4 |
+| GDD | docs/02_GAME_DESIGN_DOCUMENT.md | Visi dan aturan tingkat tinggi | v3.58 |
+| Decision Log | docs/DECISIONS.md | Keputusan pemilik yang disetujui | D-001–D-108 |
+| Player Journey | docs/design/PLAYER_JOURNEY.md | Pengalaman pemain dari awal hingga progres lanjut | DRAFT v0.5 |
+| PRD Spring | docs/design/PRD_SPRING.md | Kebutuhan musim Spring | DRAFT; belum disetujui untuk scope First Release |
+| Collaborative AI Workflow | docs/ai/COLLABORATIVE_AI_WORKFLOW.md | Peran agen dan alur GitHub/Obsidian | APPROVED v0.3 |
 | Economy Ledger | docs/design/ECONOMY_LEDGER.md | Semua source, sink, dan aliran Life Coin | Belum dibuat |
 | Vertical Slice Scope | docs/design/VERTICAL_SLICE_SCOPE.md | Batas fitur dan acceptance criteria Vertical Slice | Belum dibuat |
 | Risk Register | Bagian 9 dokumen ini; dapat dipisah nanti | Risiko dan mitigasi | DRAFT |
-| Feature Specs | docs/design/FEAT-XXX_*.md | Aturan implementasi per fitur | FEAT-001/002 DRAFT |
+| Feature Specs | docs/design/FEAT-XXX_*.md | Aturan implementasi per fitur | FEAT-001 DRAFT v1.6; FEAT-002 DRAFT v15 |
 | Asset Manifest | assets/ASSET_MANIFEST.md | ID, lisensi, dan status asset | Belum dibuat |
 | Test checklist | tests/FEAT-XXX_checklist.md | Verifikasi tiap fitur | Belum dibuat |
 
-Lokasi dan pemisahan dokumen dapat disesuaikan pemilik. Jangan membuat dokumen tambahan hanya untuk memecah isi tanpa manfaat yang jelas.
+Lokasi dan pemisahan dokumen dapat disesuaikan pemilik. Status DRAFT tidak memberi izin implementasi; hanya pemilik yang dapat menyetujui spec ke READY.
 
 ## 11. Pertanyaan terbuka untuk pemilik
 
@@ -376,5 +382,6 @@ Pertanyaan berikut harus dibahas sebelum Roadmap dianggap final. Tidak ada jawab
 | Versi | Tanggal | Perubahan | Status |
 |---|---|---|---|
 | v0.3 | 2026-11-15 | Menambahkan artefak Player Journey DRAFT v0.1 dan mencatat empat tahap pengalaman berdasarkan D-024 | DRAFT |
+| v0.4 | 2026-12-05 | Memperbarui snapshot status proyek, GDD/spec/keputusan, status 30 sistem, dan pemilik implementasi ke Codex | DRAFT |
 | v0.2 | 2026-11-15 | Mencatat visi Cozy Garden Life Simulator (D-023), cakupan Roadmap hingga jangka panjang, dan status pertanyaan cakupan Roadmap | DRAFT |
 | v0.1 | 2026-11-15 | Draft awal fase proyek, 30 area sistem, dependensi, checklist lintas sistem, risiko, dan pertanyaan terbuka | DRAFT |
