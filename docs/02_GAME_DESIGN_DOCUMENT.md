@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.56 · **Terakhir diubah:** 2026-12-05
+**Versi:** 3.57 · **Terakhir diubah:** 2026-12-05
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -12,8 +12,26 @@
 - Status kondisi Flooded dihapus. Mutation Flooded pada buah tetap berlaku.
 - Frosted digabungkan ke jalur Frozen dan dihapus sebagai status terpisah; nama status dingin final belum diputuskan.
 - Status Layu telah berganti nama menjadi **Wilted** (D-105); efek dan pemicu Wilted masih menunggu pembahasan. Frozen dan Uprooted masih memerlukan nama baru.
-- Overheat, Overwatered, status dingin gabungan, Blocked, Scorched, dan Windblown memerlukan audit efek sebelum aturan final ditetapkan.
-- Rincian efek, pemicu, durasi, pemulihan, dan UI masih BELUM DIPUTUSKAN.
+- **Overheat** telah ditetapkan melalui D-106: pertumbuhan 0,50×, produksi buah 0,50×, ukuran buah baru 0,75×; pemicu Heat-sensitive 5 menit dan Extremely Heat-sensitive 3 menit paparan Heatwave berturut-turut; timer direset saat paparan terputus atau Heatwave berakhir; recovery 30 menit dalam cuaca sejuk/hujan atau instan dengan Cooling Balm. Stacking menggunakan penalti terberat, bukan perkalian.
+- **Overwater** (nama pengganti Overwatered) telah ditetapkan melalui D-107: pertumbuhan 0,75×, produksi buah 0,75×, ukuran buah baru 1,00×; pulih saat WaterLevel kembali ke rentang toleransi tanaman. Tidak ada timer kematian.
+- Status dingin gabungan, Blocked, Scorched, dan Windblown masih memerlukan audit efek. Rincian efek, pemicu, durasi, pemulihan, dan UI status tersebut masih BELUM DIPUTUSKAN.
+
+### Aturan status Overheat dan Overwater (D-106, D-107)
+| Parameter | Overheat | Overwater |
+|---|---:|---:|
+| Modifier pertumbuhan | 0,50× | 0,75× |
+| Modifier produksi buah | 0,50× | 0,75× |
+| Modifier ukuran buah baru | 0,75× | 1,00× |
+| Pemicu | Heatwave berturut-turut sesuai klasifikasi | WaterLevel melewati rentang toleransi tanaman |
+| Pemulihan alami | 30 menit dalam cuaca sejuk atau hujan | WaterLevel kembali ke rentang toleransi tanaman |
+| Pemulihan item | Cooling Balm, instan | Belum ditetapkan |
+| Kematian tanaman | Tidak ada | Tidak ada |
+
+- Overheat: Heat-sensitive membutuhkan 5 menit paparan Heatwave berturut-turut; Extremely Heat-sensitive membutuhkan 3 menit. Timer direset ke 0 ketika Heatwave berakhir atau tanaman keluar dari kondisi paparan yang memenuhi syarat. Paparan terputus tidak dijumlahkan.
+- Modifier Heatwave dan Overheat pada atribut yang sama tidak dikalikan. Gunakan penalti terberat (modifier terendah).
+- Overwater: gunakan rentang toleransi air per tanaman yang sudah ditetapkan pada sistem tanaman; D-107 tidak membuat ambang universal baru.
+- Ukuran buah baru pada Overwater tidak menerima penalti atau bonus dari status ini (1,00×).
+- Angka lama terkait peluang kematian, timer kematian, status Dead, dan pemulihan dengan syarat sebelum timer kematian berakhir tidak lagi aktif berdasarkan D-104/D-106/D-107.
 
 ## 1. Visi
 
