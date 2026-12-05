@@ -1,4 +1,6 @@
-# PRD: Musim Spring (Garden Life - First Release)
+# PRD: Musim Spring (Kandidat First Release Garden Life)
+> **Status:** DRAFT — belum disetujui sebagai scope First Release atau instruksi implementasi. Efek penalti status tanaman yang belum diputuskan harus menunggu keputusan pemilik (D-104/D-108).
+
 
 ## 1. Tujuan
 Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir dengan identitas visual **Fresh Nature** serta pola cuaca **Balanced**.
@@ -19,7 +21,7 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 | Windy | 12 | 10 menit | -0,005 WaterLevel tiap 2 tick; pertumbuhan 1,5× |
 | Rainy | 10 | 10 menit | +0,075 WaterLevel/tick; pertumbuhan 0,80×; Wet dan evolusi Flooded |
 | Misty | 8 | 10 menit | +0,25 WaterLevel sekali; pertumbuhan 0,85×; Wet, Hazy/Foggy |
-| Thunderstorm | 6 | 10 menit | Wet, petir, Shocked/Charged, risiko Scorched atau tanaman mati |
+| Thunderstorm | 6 | 10 menit | Wet, petir, Shocked/Charged; dampak status tanaman non-terminal menunggu audit D-104/D-108 |
 
 - Bobot adalah tabel balancing D-048 dan berjumlah 100.
 - Cuaca yang baru selesai tidak boleh langsung berulang.
@@ -42,11 +44,11 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 - Setiap plot melakukan roll sambaran 1% per tick; maksimal 5 sambaran per plot per episode.
 - Titik sambaran acak dalam plot, radius dampak 8 studs.
 - Buah pada tanaman terdampak mendapat Shocked 100%; setiap buah melakukan roll Charged 15% (D-094). Shocked menggambarkan dampak listrik langsung dari sambaran petir, sedangkan Charged menggambarkan buah yang menyimpan energi listrik (D-093). Jika roll Charged berhasil, Charged menggantikan Shocked; keduanya tidak dapat dimiliki bersamaan. Mutation Value: Shocked +4,0 (D-101) dan Charged +6,0 (D-103).
-- Hasil kondisi tanaman per sambaran bersifat mutually exclusive: 60% tidak rusak, 25% Scorched, 15% mati.
+- Tanaman tidak dapat mati akibat sambaran petir (D-104/D-108). Peluang hasil status non-terminal dan penalti tiap status belum ditetapkan ulang; distribusi 60%/25%/15% lama tidak aktif.
 - WaterLevel bertambah +0,075/tick dan pertumbuhan tanaman menggunakan multiplier 0,80× selama Thunderstorm.
 - **Storm Catcher** (nama final Lightning Rod) radius 24 studs, peluang redirect 50%, maksimal 3 redirect berhasil per item.
-- **Storm Shield** (nama final Thunderstorm Relief) radius 20 studs. Setiap item mengurangi peluang Scorched dan mati masing-masing 5 poin persentase; maksimal 3 item aktif. Durabilitas 3 sambaran per item.
-- **Scorch Balm** menghapus status Scorched pada satu tanaman. Tanaman mati mengikuti alur cabut, buang/kompos, atau revive Robux yang ditetapkan sistem plant-death.
+- **Storm Shield** (nama final Thunderstorm Relief) radius 20 studs, maksimal 3 item aktif, durabilitas 3 sambaran per item. Efek pengurangan peluang Scorched dan kematian sebesar 5 poin persentase tidak aktif; efek perlindungan terhadap penalti status non-terminal perlu ditetapkan ulang.
+- Scorched masih menunggu audit sebagai status non-terminal (D-104). Efek/penalti, pemicu, pemulihan, dan Scorch Balm belum ditetapkan ulang; tidak ada alur cabut karena tanaman mati, kompos tanaman mati, atau revive Robux.
 
 ## 6. Ekonomi dan item
 - Harga benih mengikuti D-052: Common 100, Uncommon 500, Rare 2.500, Epic 10.000, Legendary 50.000, Mystic 250.000 Life Coin.
@@ -63,3 +65,8 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 5. Storm Catcher, Storm Shield, dan Scorch Balm mengikuti aturan perlindungan yang ditetapkan.
 6. Plot kosong tidak menerima efek tanaman atau roll Mutation catch-up.
 7. Tidak ada spec yang dinaikkan menjadi READY.
+
+## Status dan batas implementasi
+- Tidak ada tanaman mati atau dihapus akibat status, cuaca, musim, atau kondisi lingkungan (D-104/D-108).
+- Status Overheat dan Overwater memakai aturan aktif D-106/D-107. Status lain yang belum memiliki penalti non-terminal terdefinisi tidak boleh diimplementasikan dengan menebak angka atau memakai aturan lama.
+- Status PRD ini tetap DRAFT sampai pemilik menyetujui scope dan semua kriteria/parameter yang diperlukan.
