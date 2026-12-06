@@ -1398,7 +1398,7 @@ Entri terbaru di paling atas.
 ### D-054 · Kalender, cuaca, dan toleransi dingin Autumn
 - Tanggal: 2026-11-22
 - Diputuskan oleh: Pemilik proyek
-- Status: Aktif untuk rancangan konsep; masuk target First Release
+- Status: Sebagian digantikan oleh D-112 untuk roster cuaca, Frost, dan Mutation Autumn; durasi 30 hari serta sistem Leaf Accumulation tetap berlaku
 - Konteks: Autumn membutuhkan identitas Cozy Harvest, gameplay Harvest & Cleanup, serta persiapan bertahap menuju Winter tanpa membuat roster cuaca monoton.
 - Keputusan:
   - Durasi Autumn adalah **30 hari in-game**.
@@ -2225,3 +2225,50 @@ Entri terbaru di paling atas.
   - D-111 menetapkan hubungan evolusi Tempest dan operasi penggantian Whirlwind. Peluang baseline dan sumber Tornado tidak berubah. Dua interpretasi operasional yang ditandai ASUMSI di atas belum boleh dianggap sebagai aturan implementasi final sebelum dikonfirmasi.
   - GDD, Mutation Database, PRD Summer, README, dan HANDOFF diselaraskan.
   - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+
+
+
+### D-112 · Revisi roster cuaca dan Mutation Autumn
+- Tanggal: 2026-12-06
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui sebagai arah desain; detail yang belum memiliki angka tetap BELUM DIPUTUSKAN
+- Menggantikan: Bagian roster cuaca, Frost akhir musim, dan Mutation Autumn pada D-054. D-054 tetap berlaku untuk durasi Autumn dan sistem Leaf Accumulation yang tidak diubah.
+- Konteks: Pemilik merombak roster Autumn untuk menghilangkan Frost sebagai cuaca Autumn dan memberi identitas baru melalui Golden Hour serta Rainbow.
+- Keputusan:
+  - Durasi Autumn tetap **30 hari in-game**.
+  - Roster cuaca Autumn yang berlaku sebagai arah desain baru:
+
+    | Cuaca | Mutation | Peluang baseline |
+    |---|---|---:|
+    | Sunny | Tidak ada | - |
+    | Cloudy | Tidak ada | - |
+    | Windy | Tidak ada | - |
+    | Rainy | Wet | BELUM DIPUTUSKAN untuk Autumn |
+    | Rainy | Flooded | BELUM DIPUTUSKAN |
+    | Leaffall | Fall | **0,5%/tick** |
+    | Golden Hour | Shiny | BELUM DIPUTUSKAN |
+    | Rainbow | Prismatic | BELUM DIPUTUSKAN |
+
+  - **Drizzle, Misty, dan Frost dihapus dari roster Autumn.** Drizzle dan Misty tetap dapat digunakan sebagai definisi shared weather untuk musim lain; penghapusan ini hanya berlaku pada roster Autumn.
+  - Event Frost hari 25–27, peluang Frost 10% per pemilihan cuaca, durasi Frost 10 menit, dan jalur Mutation Chill dari Frost tidak lagi menjadi bagian desain Autumn.
+  - Golden Hour menjadi sumber Mutation Shiny; Rainbow menjadi sumber Mutation Prismatic. Peluang, rarity, Mutation Value, efek gameplay, visual identity, dan detail evaluasi keduanya belum ditetapkan.
+  - Fall dari Leaffall memiliki peluang baseline **0,5% per buah eligible per tick**. Rarity dan Mutation Value Fall belum ditetapkan dalam revisi ini.
+  - Bobot pemilihan cuaca dan durasi episode untuk seluruh roster Autumn baru belum ditetapkan. Bobot lama D-054 tidak boleh dipakai karena roster telah berubah; durasi lama tidak otomatis diwariskan kepada Golden Hour dan Rainbow.
+  - Peluang Wet dan Flooded pada Rainy Autumn tetap BELUM DIPUTUSKAN. Aturan shared/global Wet dan tabel Shared Weather yang lebih lama harus direkonsiliasi secara eksplisit; jangan menurunkan angka Autumn dari tabel lama secara otomatis. Flooded 2,5% pada tabel Shared Weather lama juga tidak otomatis menjadi peluang Autumn.
+  - Identitas Mutation Prismatic harus dibedakan dari Variant Rainbow yang sudah ada pada D-022/D-101. Prismatic tidak boleh diperlakukan sebagai Variant atau memakai Variant Factor Rainbow tanpa keputusan baru.
+  - Durasi Autumn 30 hari dan sistem Leaf Accumulation/cleanup dari D-054 tetap berlaku sejauh tidak bertentangan dengan keputusan lebih baru. Penghapusan Frost tidak menghapus klasifikasi toleransi dingin global yang masih relevan untuk Winter (D-071).
+  - Chill tidak lagi menjadi Mutation Autumn. Keputusan ini tidak menghapus kemungkinan penggunaan Mutation bernama Chill di musim lain; sumber dan status lintas musim harus diaudit sebelum dipakai kembali.
+- Dampak:
+  - GDD dan PRD Autumn harus menggunakan roster baru dan tidak boleh lagi menampilkan Drizzle, Misty, atau Frost sebagai cuaca Autumn.
+  - Dokumen Autumn tidak boleh menggunakan Frosted sebagai status aktif Autumn. Status Frosted terpisah sudah digabungkan ke jalur Frozen sesuai D-104; tidak dibuat ulang melalui D-112.
+  - Shared Weather tetap menjadi referensi mekanik lintas musim, bukan daftar cuaca yang wajib muncul pada setiap musim.
+  - Mutation Database mencatat Shiny, Prismatic, dan Fall sebagai roster Autumn dengan status parameter yang belum lengkap.
+  - Tidak ada perubahan pada sistem daun, Garden Rake, Leaf Basket, atau Leafy Compost Bin selain penghapusan sumber bahan dari tanaman mati yang sudah tidak valid berdasarkan D-104.
+  - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+- Hal yang belum diputuskan:
+  - Bobot cuaca Autumn baru dan durasi setiap episode.
+  - Peluang Wet dan Flooded pada Rainy Autumn.
+  - Peluang Shiny pada Golden Hour dan Prismatic pada Rainbow.
+  - Rarity, Mutation Value, efek gameplay, visual identity, serta cadence/eligibility khusus Shiny dan Prismatic.
+  - Perbedaan visual dan mekanis Prismatic dari Variant Rainbow.
+  - Rarity dan Mutation Value Fall.
