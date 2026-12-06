@@ -2215,7 +2215,7 @@ Entri terbaru di paling atas.
   - **Tempest adalah evolusi dari Whirlwind**.
   - Saat evolusi berhasil, Tempest **menggantikan Whirlwind** pada instance buah yang sama. Whirlwind dihapus dari daftar Mutation buah dan Mutation Value Whirlwind tidak lagi dihitung; hanya Mutation Value Tempest **+6,0** yang berlaku.
   - Peluang evolusi tetap **8% per buah per dampak Tornado**.
-  - Evaluasi Tempest hanya berlaku jika buah sudah memiliki Whirlwind **sebelum dampak Tornado yang sedang dievaluasi**. Buah yang baru memperoleh Whirlwind dari dampak Tornado yang sama tidak langsung melakukan roll Tempest pada dampak tersebut; buah baru eligible pada dampak Tornado berikutnya.
+  - **ASUMSI operasional yang perlu dikonfirmasi:** evaluasi Tempest hanya dilakukan jika buah sudah memiliki Whirlwind sebelum dampak Tornado yang sedang dievaluasi. Buah yang baru memperoleh Whirlwind dari dampak yang sama tidak langsung melakukan roll Tempest pada dampak tersebut.
   - Whirlwind tetap diperoleh dari dampak Tornado dengan peluang **35% per buah per dampak** jika buah belum memiliki Whirlwind maupun Tempest.
   - Buah yang sudah memiliki Tempest tidak dapat memperoleh kembali Whirlwind; evolusi tidak dapat berjalan mundur.
   - Karena Tempest menggantikan Whirlwind, Whirlwind dan Tempest tidak dapat dihitung bersamaan pada satu buah. Contoh kombinasi +10,0 pada D-110 tidak berlaku untuk pasangan ini dan secara khusus digantikan oleh D-111.
