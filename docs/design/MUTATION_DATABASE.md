@@ -1,0 +1,168 @@
+# Mutation Database · Fondasi Universal
+
+**Status dokumen:** DRAFT  
+**Cakupan:** Aturan universal Mutation untuk Spring, Summer, Autumn, dan Winter  
+**Terakhir diperiksa:** 2026-12-06
+
+> Dokumen ini mengonsolidasikan aturan Mutation yang sudah tercatat di GDD dan DECISIONS. Dokumen ini adalah referensi terpusat, bukan keputusan baru dan bukan pengganti DECISIONS. Jika terdapat konflik, keputusan terbaru yang disetujui di `docs/DECISIONS.md` menjadi acuan; bagian yang belum diputuskan tidak boleh ditebak.
+
+---
+
+## 1. Tujuan
+
+Mutation Database menjadi tempat rujukan tunggal untuk membaca struktur dan aturan Mutation lintas musim. Database memisahkan:
+
+1. aturan universal yang berlaku untuk semua musim;
+2. aturan per Mutation, seperti sumber, peluang, evolusi, dan nilai ekonomi;
+3. informasi yang masih berupa baseline, asumsi, atau belum diputuskan.
+
+Dokumen ini menyelesaikan fondasi universal terlebih dahulu. Roster lengkap dan balancing setiap musim akan diisi serta diaudit pada tahap berikutnya.
+
+## 2. Aturan universal Mutation
+
+| ID | Aturan | Ketentuan aktif | Sumber / status |
+|---|---|---|---|
+| MDB-U01 | Batas Mutation | Satu buah dapat memiliki maksimal **15 Mutation unik**. | GDD dan PRD musim; aturan aktif yang tercatat |
+| MDB-U02 | Keunikan Mutation | Satu jenis Mutation hanya dapat tercatat satu kali pada buah yang sama. Perolehan ulang Mutation yang sudah dimiliki tidak membuat duplikat atau stack tambahan. | D-022 |
+| MDB-U03 | Kepemilikan per buah | Mutation melekat pada **instance buah**, bukan pada tanaman atau seluruh batch. Setiap buah dalam batch memiliki daftar Mutation masing-masing. | D-084 |
+| MDB-U04 | Awal eligibilitas alami | Buah mulai eligible untuk roll Mutation alami ketika instance buah spawn pada tanaman. Tidak ada roll alami sebelum buah spawn. | D-084, diperjelas D-085 |
+| MDB-U05 | Masa eligibilitas alami | Buah tetap eligible selama masih berada pada tanaman, termasuk ketika buah masih tumbuh dan belum matang/siap dipanen. | D-084 |
+| MDB-U06 | Akhir eligibilitas alami | Setelah buah dipanen atau dihapus dari tanaman, buah berhenti menerima roll Mutation alami. Mutation yang sudah dimiliki tetap melekat pada buah hasil panen. | D-084 |
+| MDB-U07 | Batch baru | Setiap batch menghasilkan instance buah baru. Buah batch baru memulai eligibilitas dan riwayat Mutation sendiri; tidak mewarisi Mutation dari batch sebelumnya. | D-084 |
+| MDB-U08 | Evolusi | Evolusi Mutation menggantikan Mutation asal. Setelah evolusi berhasil, Mutation asal dihapus dari daftar buah dan nilai ekonominya tidak lagi dihitung. | D-088, D-101, D-102, D-103 |
+| MDB-U09 | Variant terpisah | Variant dan Mutation merupakan dua sistem atribut yang terpisah. Satu buah dapat memiliki Variant dan Mutation sekaligus. Variant tidak dihitung ke batas 15 Mutation. | D-022 |
+| MDB-U10 | Batas Variant | Satu buah hanya dapat memiliki satu Variant. Variant yang telah diperoleh bersifat permanen dan tidak dapat ditimpa atau ditumpuk dengan Variant lain. | D-022 |
+| MDB-U11 | Kekebalan Greenhouse | Buah/tanaman di Greenhouse tidak menerima Mutation yang bersumber dari cuaca. Aturan ini tidak otomatis berarti Greenhouse kebal terhadap semua metode pemberian Mutation non-cuaca. | D-084; PRD musim |
+| MDB-U12 | Plot kosong | Saat plot tidak ditempati, efek tanaman dan roll Mutation alami pada tanaman di plot tersebut freeze. Tidak ada roll susulan/catch-up ketika plot kembali ditempati. | D-084 dan aturan plot aktif pada D-094/PRD |
+| MDB-U13 | Sumber Mutation | Mutation dapat berasal dari cuaca, musim, metode khusus, atau item seperti Plant Sprayer jika mekanismenya ditetapkan untuk Mutation tersebut. Sumber dan syarat harus dicatat per Mutation. | D-022 |
+| MDB-U14 | Pemisahan ekonomi | Aturan perolehan Mutation tidak menentukan nilai ekonominya. Mutation Value dan rumus harga mengikuti keputusan ekonomi yang berlaku, bukan diturunkan otomatis dari peluang. | D-101–D-103 untuk model Spring |
+
+### Catatan batas dan kasus yang belum diputuskan
+
+Aturan universal di atas tidak menetapkan perilaku berikut. Jangan mengisi dengan asumsi saat implementasi:
+
+- Apakah buah yang sudah memiliki 15 Mutation dapat menerima Mutation baru melalui perolehan biasa.
+- Apakah evolusi tetap boleh terjadi ketika buah sudah mencapai batas 15 Mutation. Secara struktur evolusi menggantikan Mutation asal, tetapi perilaku validasi saat batas tercapai belum dinyatakan eksplisit.
+- Apa yang terjadi jika hasil evolusi adalah Mutation yang sudah dimiliki buah.
+- Apa yang terjadi jika Mutation asal evolusi tidak lagi ada pada buah saat trigger dievaluasi.
+- Apakah metode pemberian Mutation non-cuaca tertentu dapat bekerja di Greenhouse.
+- Apakah ada pengecualian batas 15 Mutation untuk pemberian langsung atau event khusus.
+
+Khusus evolusi yang menggantikan satu Mutation asal, jumlah slot secara konseptual tidak bertambah. Namun, penanganan kasus batas dan duplikasi target tetap perlu ditetapkan sebelum menjadi aturan implementasi.
+
+## 3. Jenis mekanisme perolehan Mutation
+
+Setiap entri Mutation wajib mencatat mekanisme perolehannya. Istilah berikut menjelaskan **kapan dan bagaimana evaluasi dilakukan**, bukan tingkat rarity atau nilai ekonominya.
+
+| Jenis | Definisi | Waktu evaluasi | Hasil |
+|---|---|---|---|
+| `Continuous Roll` | Peluang acak diperiksa berulang selama kondisi sumber aktif dan buah masih eligible. | Setiap tick atau interval yang dinyatakan secara eksplisit pada entri Mutation. | Mutation diberikan jika roll berhasil dan seluruh syarat terpenuhi. |
+| `Event Trigger` | Peluang acak diperiksa sebagai respons terhadap satu kejadian tertentu. | Satu kali untuk setiap kejadian yang memenuhi syarat, bukan otomatis setiap tick. | Mutation diberikan jika roll event berhasil dan syarat terpenuhi. |
+| `Guaranteed Grant` | Mutation diberikan tanpa roll acak ketika kondisi pemicu terpenuhi. | Pada saat kondisi atau kejadian yang ditetapkan terjadi. | Mutation diberikan dengan peluang 100%; bukan peluang berulang. |
+| `Evolution` | Mutation yang sudah dimiliki buah berubah menjadi Mutation tujuan dan Mutation asal dihapus. | Mengikuti trigger yang ditetapkan untuk evolusi tersebut; dapat berupa evaluasi per tick atau per event. | Mutation tujuan menggantikan Mutation asal, bukan menambah satu Mutation baru. |
+
+### 3.1 Dua dimensi yang wajib dibedakan
+
+Agar data tidak ambigu, setiap entri harus membedakan:
+
+- **Acquisition Type:** salah satu dari empat jenis pada tabel di atas.
+- **Evaluation Cadence / Trigger:** kapan pemeriksaan dilakukan, misalnya setiap tick Rainy, sekali ketika petir mengenai tanaman, atau langsung ketika kondisi khusus terpenuhi.
+
+Untuk `Evolution`, jenis perolehan menjelaskan operasi perubahan atribut. Cadence tetap harus ditulis secara terpisah. Contohnya, evolusi Wet → Flooded adalah `Evolution` dengan evaluasi `Continuous Roll` setiap tick Rainy, dan hanya berlaku jika buah sudah memiliki Wet sebelum tick berjalan.
+
+### 3.2 Aturan pencatatan peluang
+
+1. Peluang harus selalu menyertakan satuan evaluasi: per buah per tick, per buah per event, atau 100% saat trigger.
+2. Peluang per tick tidak boleh ditulis seolah-olah setara dengan peluang per event.
+3. Peluang kumulatif harus menyebut jumlah evaluasi dan asumsi independensi roll.
+4. Jika suatu Mutation diberikan secara pasti, catat sebagai `Guaranteed Grant` dengan chance 100% saat trigger, bukan sebagai peluang 100% per tick.
+5. Jika angka atau cadence belum ditetapkan, tulis **BELUM DIPUTUSKAN**. Jangan mengonversi angka dari PRD lama tanpa memeriksa keputusan yang lebih baru.
+
+## 4. Urutan evaluasi dan validasi umum
+
+Urutan berikut adalah kerangka pencatatan, bukan pseudocode implementasi final:
+
+1. Pastikan sumber cuaca/event/metode khusus sedang berlaku.
+2. Pastikan buah memenuhi syarat sumber dan masih eligible jika mekanismenya alami.
+3. Periksa apakah buah sudah memiliki Mutation yang sama.
+4. Jika mekanismenya evolusi, pastikan Mutation asal tersedia pada buah.
+5. Evaluasi peluang sesuai cadence yang ditetapkan.
+6. Jika berhasil, tambahkan Mutation baru atau ganti Mutation asal sesuai jenis mekanismenya.
+7. Terapkan batas Mutation dan aturan khusus yang telah ditetapkan untuk entri tersebut.
+
+Urutan khusus yang sudah diputuskan harus tetap diikuti. Contohnya, pada Rainy, status Wet diperiksa pada awal tick. Buah yang sudah memiliki Wet sebelum tick melakukan roll evolusi Flooded; buah yang baru mendapatkan Wet pada tick tersebut tidak boleh langsung melakukan roll Flooded pada tick yang sama (D-094).
+
+Dokumen ini tidak membuat aturan prioritas global baru untuk semua kombinasi Mutation. Urutan khusus per cuaca/event tetap dicatat pada entri masing-masing dan mengikuti keputusan terkait.
+
+## 5. Pemisahan Mutation dan Variant
+
+| Aspek | Mutation | Variant |
+|---|---|---|
+| Dapat dimiliki bersamaan | Beberapa jenis, maksimal 15 unik | Maksimal satu |
+| Duplikasi jenis yang sama | Tidak diperbolehkan | Tidak diperbolehkan |
+| Hubungan antaratribut | Dapat memiliki aturan evolusi | Tidak berevolusi kecuali ada keputusan khusus |
+| Persistensi pada buah | Tetap melekat setelah dipanen | Tetap melekat setelah diperoleh |
+| Batas Mutation 15 | Dihitung | Tidak dihitung |
+| Ekonomi | Mengikuti sistem Mutation Value yang berlaku | Mengikuti Variant Factor |
+
+Variant Factor yang tercatat pada D-022: Silver **1,5×**, Gold **3,0×**, Rainbow **4,0×**, dan Seasonal/Cristal **5,0×**. Nilai ini dicatat sebagai referensi Variant dan tidak mengubah aturan perolehan Mutation.
+
+## 6. Format data wajib untuk setiap Mutation
+
+Setiap entri Mutation pada bagian roster musim wajib memiliki kolom berikut. Kolom yang belum memiliki keputusan harus ditulis **BELUM DIPUTUSKAN**, bukan dikosongkan atau diisi perkiraan.
+
+| Kolom | Isi yang wajib dicatat |
+|---|---|
+| Mutation ID | ID unik dan stabil untuk entri Mutation |
+| Name | Nama resmi Mutation |
+| Season | Spring, Summer, Autumn, Winter, atau lintas musim |
+| Source | Cuaca, event, musim, item, atau metode khusus |
+| Acquisition Type | Continuous Roll, Event Trigger, Guaranteed Grant, atau Evolution |
+| Evaluation Cadence / Trigger | Per tick, per event, atau kondisi langsung yang memicu |
+| Eligibility | Syarat buah/tanaman/plot yang dapat menerima Mutation |
+| Chance | Nilai peluang beserta satuan evaluasinya |
+| Evolution From / To | Mutation asal dan tujuan jika merupakan evolusi |
+| Mutation Operation | Add atau Replace |
+| Mutation Value | Nilai ekonomi sesuai model harga yang berlaku |
+| Visual Identity | Identitas tampilan Mutation |
+| Gameplay Effect | Efek gameplay jika ada; jika tidak ada keputusan, tandai belum diputuskan |
+| Restrictions | Batasan, kekebalan, pengecualian, dan interaksi khusus |
+| Decision Reference | Referensi D-xxx dan dokumen sumber |
+| Data Status | Status kepastian informasi pada entri |
+
+## 7. Sumber aturan dan prioritas dokumen
+
+Urutan acuan saat menyelaraskan informasi:
+
+1. **DECISIONS.md:** sumber keputusan yang disetujui; keputusan baru dapat memperbarui atau menggantikan keputusan lama secara eksplisit.
+2. **GDD:** ringkasan aturan aktif dan hubungan antarsistem.
+3. **Mutation Database:** indeks terpusat yang merangkum aturan universal dan data per Mutation dengan referensi sumber.
+4. **PRD per musim:** rincian kandidat kebutuhan musim; harus diselaraskan dengan keputusan yang lebih baru.
+5. **Shared Weather Spec:** referensi mekanik cuaca bersama; angka atau nama yang bertentangan dengan keputusan lebih baru harus direkonsiliasi.
+
+Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya tercantum di PRD sebagai asumsi tetap harus ditandai sebagai asumsi sampai disetujui.
+
+## 8. Referensi keputusan fondasi
+
+- **D-022:** pemisahan Variant dan Mutation, satu jenis Mutation tidak dapat diduplikasi, dan Variant permanen.
+- **D-084:** eligibilitas Mutation per instance buah, awal/akhir roll alami, batch baru, plot kosong, Greenhouse, dan pengecualian pemberian langsung.
+- **D-085:** buah spawn pada 50% progres siklus dan matang pada 100%.
+- **D-086–D-094:** sumber Mutation Spring, evolusi, identitas, serta cadence dan peluang baseline Spring.
+- **D-101–D-103:** Mutation Value aditif, evolusi menggantikan asal, dan nilai ekonomi Spring terbaru.
+
+---
+
+## 9. Status pekerjaan database
+
+| Bagian | Status |
+|---|---|
+| Cakupan database empat musim | DRAFT: struktur lintas musim |
+| Aturan universal | Dikonsolidasikan dari keputusan dan GDD |
+| Jenis mekanisme perolehan | Didefinisikan untuk pencatatan; belum menjadi keputusan implementasi baru |
+| Roster lengkap per musim | Belum diaudit |
+| Peluang Summer, Autumn, Winter | Belum direkonsiliasi |
+| Mutation Value selain Spring | BELUM DIPUTUSKAN |
+| Efek gameplay seluruh Mutation | Belum diaudit |
+| Rekonsiliasi PRD dan Shared Weather Spec | Pekerjaan lanjutan |
+
+**Batas pekerjaan dokumen ini:** tidak menetapkan peluang baru, Mutation Value baru, efek gameplay baru, nama Mutation baru, atau aturan pengecualian baru. Semua hal tersebut memerlukan audit dan persetujuan terpisah.
