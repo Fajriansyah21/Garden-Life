@@ -2148,3 +2148,26 @@ Entri terbaru di paling atas.
   - GDD diperbarui ke v3.54 dan README, PRD Spring, serta HANDOFF diselaraskan.
   - Tidak ada perubahan peluang Mutation, urutan roll, aturan cuaca, atau scope Vertical Slice.
 - D-103 tidak menaikkan spec menjadi READY.
+
+
+### D-109 · Koreksi hasil per panen tanaman reguler
+- Tanggal: 2026-12-06
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui untuk balancing konsep
+- Memperbarui: Parameter hasil per panen pada balancing tanaman yang sebelumnya dicatat di D-065, D-077/D-080, D-079/D-080, D-082, dan D-083. Keputusan harga bibit, waktu tumbuh, total panen, waktu regrow, dan harga jual dasar tidak diubah oleh D-109.
+- Keputusan hasil per panen:
+  | Tanaman | Hasil sebelumnya | Hasil baru | Satuan hasil |
+  |---|---:|---:|---|
+  | Mint | 3 | 6 | daun |
+  | Lavender | 5 | 5 | bunga (sebelumnya daun) |
+  | Peony | 2 | 3 | bunga |
+  | Firefly Mushroom | 2 | 3 | buah |
+  | Wisteria | 10 | 6 | bunga |
+  | Sakura | 50 | 10 | bunga |
+  | Stardust Willow | 120 | 6 | bunga (sebelumnya daun) |
+- Nilai baru pada tabel GDD menjadi acuan hasil per panen untuk tujuh tanaman tersebut. Nilai sebelumnya dipertahankan hanya sebagai riwayat keputusan.
+- Pola panen, total panen, waktu tumbuh, dan waktu regrow tidak berubah.
+- Harga jual dasar sengaja tidak diaudit atau diubah melalui D-109. Audit harga jual dasar dilakukan terpisah setelah pembaruan hasil panen ini.
+- Perubahan satuan hasil Lavender dan Stardust Willow tidak otomatis mengubah satuan atau nominal harga jual lama; konsistensi harga per unit akan diperiksa pada audit harga jual dasar.
+- D-109 tidak mengubah harga bibit, klasifikasi lingkungan, Mutation, Variant, atau scope Vertical Slice.
+- D-109 tidak menaikkan spec menjadi READY dan tidak menetapkan status implementasi.
