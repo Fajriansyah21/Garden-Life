@@ -1,3 +1,26 @@
+## 2026-12-06 · ChatGPT Website -> Pemilik / Codex (Audit harga jual dasar tanaman)
+- Selesai:
+  - Pemilik menyetujui seluruh 21 harga jual dasar usulan dan rentang target untung bersih per menit per tier.
+  - Menambahkan D-110 secara append-only; D-110 memperbarui harga jual dasar tanpa mengubah harga bibit, hasil per panen D-109, total panen, waktu tumbuh, atau waktu regrow.
+  - GDD diperbarui ke v3.60 dan tabel harga jual mencantumkan satuan per unit secara eksplisit.
+  - Perhitungan rata-rata untung bersih per menit dihitung ulang dan dicatat berdasarkan data terbaru.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md
+  - docs/DECISIONS.md
+  - docs/HANDOFF.md
+- Status: Perubahan disiapkan pada branch `design/base-sell-price-audit-d110` untuk ditinjau melalui Pull Request; belum digabungkan ke main.
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Waktu regrow Dragonfruit 12 menit masih ASUMSI dari balancing sebelumnya dan perlu konfirmasi pada pembahasan terpisah.
+  - Sink ekonomi dan harga item/dekorasi belum diaudit terhadap pendapatan tanaman yang diperbarui.
+- Asumsi / risiko:
+  - Simulasi untung/menit belum memasukkan biaya perawatan, Mutation, Variant, bonus cuaca, atau modifier kondisi tanaman.
+  - Rentang target untung bersih/menit merupakan target balancing konsep, bukan metrik hasil playtest.
+  - Harga dasar adalah input sebelum formula Mutation/Variant D-101.
+  
+---
+
 ## 2026-12-06 · ChatGPT Website -> Pemilik / Codex (Koreksi hasil per panen tanaman)
 - Selesai:
   - Menambahkan D-109 untuk memperbarui hasil per panen: Mint 6 daun, Lavender 5 bunga, Peony 3 bunga, Firefly Mushroom 3 buah, Wisteria 6 bunga, Sakura 10 bunga, dan Stardust Willow 6 bunga.
