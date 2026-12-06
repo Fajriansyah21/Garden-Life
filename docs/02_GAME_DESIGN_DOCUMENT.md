@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.61 · **Terakhir diubah:** 2026-12-06
+**Versi:** 3.62 · **Terakhir diubah:** 2026-12-06
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -141,13 +141,30 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - Summer Shower dan Muggy dapat muncul secara normal tanpa memicu Tornado. Rantai Tornado (Heatwave → Summer Shower → Muggy → Tornado) tetap menjadi sistem pemicu terpisah.
 - Durasi: Sunny 20 menit; lainnya 10 menit. Tidak ada pengulangan cuaca yang sama berturut-turut.
 
-### Musim & cuaca Autumn (D-054)
-- Durasi Autumn: 30 hari in-game. Roster normal: Sunny (35), Cloudy (20), Windy (15), Drizzle (10), Rainy (8), Misty (7), Leaffall (5).
-- Sunny, Windy, Rainy, Drizzle, dan Misty memakai mekanik shared lintas musim. Leaffall menempatkan tumpukan daun di plot aktif.
-- Frost bukan cuaca normal; dapat muncul mulai hari 25 sampai pergantian Winter. Frost memberi status Frosted, menurunkan suhu, dan tidak membunuh langsung.
-- Toleransi dingin: Cold-hardy (normal), Temperature-sensitive (0,75× saat Frost), Cold-sensitive (berhenti tumbuh saat Frost lalu masuk Rest bila tidak terlindungi).
-- Garden Rake mengumpulkan daun ke satu titik. Daun dapat diambil satu per satu atau dengan Leaf Basket sekali pakai, masuk inventory, lalu diolah menjadi pupuk. Daun yang tidak dibersihkan selama 2 hari memberi Blocked dan penalti pertumbuhan 50%.
-- Sunny dan Windy tidak memberi Mutation khusus. Mutation Frost bernama Chill dan Mutation Leaffall bernama Fall; tier dan chance masih terbuka.
+### Musim & cuaca Autumn (D-054 sebagaimana direvisi D-112)
+- Durasi Autumn tetap **30 hari in-game**.
+- Roster Autumn saat ini: Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow. Drizzle, Misty, dan Frost tidak termasuk roster Autumn.
+- Bobot pemilihan cuaca dan durasi episode roster baru masih **BELUM DIPUTUSKAN**. Bobot lama D-054 tidak berlaku pada roster baru.
+- Tabel Mutation Autumn:
+
+  | Cuaca | Mutation | Peluang baseline |
+  |---|---|---:|
+  | Sunny | Tidak ada | - |
+  | Cloudy | Tidak ada | - |
+  | Windy | Tidak ada | - |
+  | Rainy | Wet | BELUM DIPUTUSKAN |
+  | Rainy | Flooded | BELUM DIPUTUSKAN |
+  | Leaffall | Fall | 0,5%/tick |
+  | Golden Hour | Shiny | BELUM DIPUTUSKAN |
+  | Rainbow | Prismatic | BELUM DIPUTUSKAN |
+
+- Fall 0,5%/tick adalah baseline yang diberikan pemilik. Rarity dan Mutation Value Fall belum ditetapkan.
+- Shiny dan Prismatic adalah nama Mutation yang berasal dari Golden Hour dan Rainbow. Peluang, rarity, Mutation Value, efek, visual identity, dan cadence keduanya belum ditetapkan.
+- **Prismatic bukan Variant Rainbow.** Keduanya harus dipisahkan secara data, visual, dan ekonomi. Prismatic tidak otomatis memakai Variant Factor Rainbow.
+- Peluang Wet dan Flooded pada Rainy Autumn belum ditetapkan. Jangan menyalin peluang dari tabel Shared Weather lama tanpa rekonsiliasi eksplisit.
+- Sistem Leaf Accumulation tetap: Leaffall menaruh daun di plot aktif; Garden Rake mengumpulkan daun ke satu titik; daun dapat diambil satu per satu atau dengan Leaf Basket sekali pakai; daun yang tidak dibersihkan selama 2 hari in-game memberi Blocked dan penalti pertumbuhan 50%.
+- Penghapusan Frost dari Autumn tidak menghapus klasifikasi toleransi dingin global yang masih relevan untuk Winter (D-071). Chill tidak lagi menjadi Mutation Autumn.
+
 
 ### Rest dan kompos Autumn (D-056, D-063)
 - Status berhenti tumbuh bernama Rest, bukan Dormant. Rest membekukan pertumbuhan sementara dan tidak menyebabkan kematian.

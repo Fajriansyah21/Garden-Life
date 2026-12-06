@@ -210,19 +210,45 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 6. Peluang dan nilai pada tabel tidak otomatis menetapkan efek gameplay, visual identity, atau perubahan ekonomi harga jual dasar tanaman.
 7. Roll Whirlwind dihitung sekali pada dampak Tornado yang mengenai buah eligible. **ASUMSI operasional yang perlu dikonfirmasi:** roll evolusi Tempest 8% hanya dilakukan pada dampak Tornado ketika buah sudah memiliki Whirlwind sebelum dampak tersebut; Whirlwind yang baru diperoleh pada dampak yang sama belum langsung berevolusi. Tempest menggantikan Whirlwind, bukan menambah Mutation kedua. **ASUMSI:** buah yang sudah memiliki Tempest tidak dapat memperoleh kembali Whirlwind. Peluang kumulatif lintas beberapa Tornado bergantung pada berapa kali buah yang sama terkena dampak.
 
-## 11. Status pekerjaan database
+## 11. Roster Mutation Autumn · Revisi D-112
+
+> **Status: DRAFT.** Roster dan baseline Fall mengikuti arah desain yang dicatat melalui D-112. Parameter yang tidak diberikan pemilik tetap BELUM DIPUTUSKAN.
+
+| Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Status / syarat |
+|---|---|---|---:|---:|---|
+| Sunny | Tidak ada | - | - | - | - |
+| Cloudy | Tidak ada | - | - | - | - |
+| Windy | Tidak ada | - | - | - | - |
+| Rainy | Wet | Continuous Roll | BELUM DIPUTUSKAN | +1,5 | Peluang Autumn perlu direkonsiliasi dengan aturan Wet universal |
+| Rainy | Flooded | Evolution | BELUM DIPUTUSKAN | +2,5 | Wet → Flooded; peluang Autumn belum ditetapkan |
+| Leaffall | Fall | Continuous Roll | 0,5%/tick | BELUM DIPUTUSKAN | Baseline peluang diberikan pemilik |
+| Golden Hour | Shiny | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Rarity, cadence, eligibility, dan efek belum ditetapkan |
+| Rainbow | Prismatic | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Harus dibedakan dari Variant Rainbow |
+
+### 11.1 Penghapusan dan batas cakupan
+- Drizzle, Misty, dan Frost bukan bagian roster Autumn berdasarkan D-112. Drizzle/Misty tetap dapat menjadi Shared Weather untuk musim lain.
+- Chill tidak lagi menjadi Mutation Autumn. Jangan menghapus definisi atau kemungkinan sumber lintas musim sebelum audit Winter.
+- Frost hari 25–27, Frost 10% per pemilihan cuaca, dan episode Frost 10 menit tidak berlaku pada Autumn.
+- Klasifikasi toleransi dingin global tetap dipertahankan untuk Winter sesuai D-071.
+- Bobot cuaca Autumn lama D-054 tidak berlaku. Durasi episode roster baru juga belum ditetapkan.
+- Peluang Wet dan Flooded Autumn belum ditetapkan. Jangan menyalin peluang Rainy/Flooded dari Shared Weather Spec lama tanpa keputusan rekonsiliasi.
+- Shiny dan Prismatic belum memiliki rarity, Mutation Value, efek gameplay, visual identity, atau cadence.
+- Prismatic adalah Mutation, bukan Variant Rainbow. Prismatic tidak menggunakan Variant Factor Rainbow kecuali ada keputusan baru yang secara eksplisit mengubah klasifikasi tersebut.
+- Fall 0,5%/tick tidak menetapkan rarity atau Mutation Value.
+
+## 12. Status pekerjaan database
 
 | Bagian | Status |
 |---|---|
 | Cakupan database empat musim | DRAFT: struktur lintas musim |
 | Aturan universal | Dikonsolidasikan dari keputusan dan GDD |
 | Jenis mekanisme perolehan | Didefinisikan untuk pencatatan; belum menjadi keputusan implementasi baru |
-| Roster lengkap per musim | Spring dan Summer sudah memiliki tabel roster; Autumn dan Winter belum diaudit |
+| Roster lengkap per musim | Spring dan Summer memiliki tabel roster; Autumn memiliki roster revisi DRAFT D-112; Winter belum diaudit |
 | Peluang Summer | Baseline roster dicatat; audit integrasi lanjutan masih diperlukan |
-| Peluang Autumn dan Winter | Belum direkonsiliasi |
+| Peluang Autumn dan Winter | Autumn: sebagian baseline tercatat melalui D-112, Rainy/Shiny/Prismatic belum lengkap; Winter belum diaudit |
 | Mutation Value Summer | Disetujui melalui D-110 |
-| Mutation Value Autumn dan Winter | BELUM DIPUTUSKAN |
+| Mutation Value Autumn dan Winter | BELUM DIPUTUSKAN; nilai Wet/Flooded mengikuti model universal yang sudah disetujui |
 | Efek gameplay seluruh Mutation | Belum diaudit |
 | Rekonsiliasi PRD dan Shared Weather Spec | Pekerjaan lanjutan |
 
-**Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Autumn dan Winter tetap memerlukan audit dan persetujuan terpisah.
+**Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Autumn tetap DRAFT dan memerlukan balancing lanjutan; Winter belum diaudit.
