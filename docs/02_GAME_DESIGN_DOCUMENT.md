@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.59 · **Terakhir diubah:** 2026-12-06
+**Versi:** 3.60 · **Terakhir diubah:** 2026-12-06
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -158,7 +158,7 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 ### Transisi musim, perlindungan tanaman, dan pupuk (D-047, D-049)
 - Roster Summer: Sunny (40 tick/20 min), Cloudy, Windy, Heatwave, Summer Shower, Muggy, dan Tornado.
 - Tornado adalah event khusus endpoint rantai Heatwave → Summer Shower → Muggy → Tornado (D-045). Setelah Tornado selesai, cuaca beralih ke Sunny/Cloudy 50/50. Heatwave biasa dapat muncul di luar rantai dengan frekuensi rendah.
-- Summer Shower (+0,05 WaterLevel/tick, tumbuh 1,0×) memberi Mutation Verdant (Rare, 2%) dan dapat menghasilkan Wet karena diklasifikasikan sebagai cuaca basah; peluang Wet final belum ditetapkan (D-086). Summer Shower juga memulai pemulihan Overheat 30 menit.
+- Summer Shower (+0,05 WaterLevel/tick, tumbuh 1,0×) memberi Mutation Verdant (Rare, 2%/tick), Wet (2,5%/tick), dan Flooded melalui evolusi Wet → Flooded (1%/tick). Summer Shower juga memulai pemulihan Overheat 30 menit. Peluang Wet 2,5%/tick mengikuti aturan universal cuaca basah yang dikonfirmasi pemilik.
 - Muggy (WaterLevel 0,00, tumbuh 0,85×) memberi Mutation Lush (Uncommon, 1,5%) dan menjeda pemulihan Overheat.
 - Tornado mendatangi plot aktif dengan radius 14 studs, menurunkan WaterLevel -1,000 instan satu kali, dan memberi roll 1× saat terkena: Whirlwind (Rare, 35%) dan Tempest (Epic, 8%). Uprooted dan Windblown tetap kandidat status non-terminal; pemicu, penalti, pemulihan, dan UI perlu diaudit. Tornado tidak dapat membunuh tanaman.
 - Heatwave menguapkan WaterLevel -0,01/tick dan modifier klasifikasi panas yang tercatat tetap mengikuti aturan non-terminal yang berlaku. Overheat mengikuti pemicu/efek D-106 (5 menit Heat-sensitive, 3 menit Extremely Heat-sensitive); tidak ada risiko kematian. Mutation Sunburnt/Blazing masih memerlukan audit multiplier dan penampilan.
@@ -186,7 +186,21 @@ Tools yang telah dirancang dicatat dalam [FEAT-002 Tools & Perawatan Tanaman](de
 - Plant Sprayer adalah alat permanen; cairan aplikasinya consumable dan digunakan pada satu tanaman untuk efek khusus seperti mutasi, ukuran, atau variasi.
 - **Variant dan Mutation buah (D-022):** keduanya merupakan sistem terpisah, sama-sama mengubah tampilan dan meningkatkan harga jual, serta dapat dimiliki bersamaan pada satu buah. Satu buah hanya dapat memiliki satu Variant; Variant permanen, tidak dapat diganti/ditimpa, dan tampilan Variant selalu berada di atas tampilan Mutation. Variant Seasonal meningkatkan Rarity dan sangat langka serta memerlukan kondisi khusus. Nama Variant Winter diubah menjadi Cristal. Multiplier Variant: Seasonal/Cristal 5x, Silver 1,5x, Gold 3x, Rainbow 4x.
 - **Eligibilitas Mutation per buah (D-084):** Buah mulai menerima roll Mutation alami saat spawn pada tanaman dan tetap eligible selama berada di tanaman, termasuk ketika belum matang. Setelah dipanen atau dihapus, buah berhenti menerima roll. Setiap batch panen baru membuat instance buah baru dengan riwayat Mutation terpisah. Aturan ini tidak mengubah efek Mutation langsung atau syarat khusus sumber tertentu; batas, evolusi, plot kosong, dan kekebalan Greenhouse yang sudah ditetapkan tetap berlaku. Titik spawn batch dan durasi eligible buah mengikuti D-085: spawn pada 50% progres siklus, matang pada 100%.
-- Mutation dapat dimiliki dalam beberapa jenis pada satu buah. Jenis Mutation yang sama hanya dapat tercatat satu kali per buah. Mutation baru dapat menimpa tampilan Mutation sebelumnya, tetapi Mutation sebelumnya tetap tersimpan sebagai atribut dan nilai ekonominya tetap aktif. Mutation yang merupakan pasangan evolusi menggantikan Mutation asalnya (D-101). Mutation dapat diperoleh dari cuaca, musim, metode khusus, atau Plant Sprayer. Nilai Mutation Spring mengikuti D-101; Mutation Value musim lain akan dibahas satu per satu.
+- Mutation dapat dimiliki dalam beberapa jenis pada satu buah. Jenis Mutation yang sama hanya dapat tercatat satu kali per buah. Mutation baru dapat menimpa tampilan Mutation sebelumnya, tetapi Mutation sebelumnya tetap tersimpan sebagai atribut dan nilai ekonominya tetap aktif. Mutation yang merupakan pasangan evolusi menggantikan Mutation asalnya (D-101). Mutation dapat diperoleh dari cuaca, musim, metode khusus, atau Plant Sprayer.
+- **Mutation Value Summer (D-110):**
+
+  | Mutation | Sumber | Peluang baseline | Mutation Value |
+  |---|---|---:|---:|
+  | Sunburnt | Heatwave | 2,945%/tick | +2,5 |
+  | Blazing | Heatwave | 0,5254%/tick | +4,0 |
+  | Verdant | Summer Shower | 2%/tick | +3,5 |
+  | Wet | Summer Shower | 2,5%/tick | +1,5 |
+  | Flooded | Summer Shower, evolusi Wet → Flooded | 1%/tick | +2,5 |
+  | Lush | Muggy | 1,5%/tick | +2,5 |
+  | Whirlwind | Tornado | 35% per buah per dampak | +4,0 |
+  | Tempest | Tornado | 8% per buah per dampak | +6,0 |
+
+  Nilai mengikuti model aditif D-101. D-110 menetapkan nilai ekonomi saja dan tidak mengubah peluang, sumber, atau cadence yang telah dicatat. Nilai Mutation Autumn dan Winter masih BELUM DIPUTUSKAN.
 - **Rumus harga buah (D-101):** `Base Price × Variant Factor × Total Mutation Value`. Total Mutation Value adalah jumlah Mutation Value dari semua Mutation yang tercatat. Jika tidak memiliki Mutation atau Variant, faktor terkait menggunakan nilai netral 1,0. Variant Factor (D-022): Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×. Contoh: Base Price 100 dengan Variant Gold dan Mutation Wet + Hazy menghasilkan `100 × 3 × (1,5 + 2,5) = 1.200`.
 - Flooded hanya diperoleh melalui evolusi Wet → Flooded selama Rainy. Jalur perolehan Flooded dari paparan WaterLevel tinggi pada D-035 telah dihapus oleh D-087. Satu buah hanya dapat memperoleh Flooded satu kali sepanjang siklus hidupnya (D-021, D-034, D-087, D-094).
 - Pupuk dari Starter Kit direncanakan mempercepat pertumbuhan, tetapi aturan penggunaan dan efek numeriknya belum diputuskan.

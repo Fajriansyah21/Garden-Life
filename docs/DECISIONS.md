@@ -2171,3 +2171,35 @@ Entri terbaru di paling atas.
 - Perubahan satuan hasil Lavender dan Stardust Willow tidak otomatis mengubah satuan atau nominal harga jual lama; konsistensi harga per unit akan diperiksa pada audit harga jual dasar.
 - D-109 tidak mengubah harga bibit, klasifikasi lingkungan, Mutation, Variant, atau scope Vertical Slice.
 - D-109 tidak menaikkan spec menjadi READY dan tidak menetapkan status implementasi.
+
+
+### D-110 · Mutation Value Summer
+- Tanggal: 2026-12-06
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Menetapkan Mutation Value untuk roster Mutation Summer. Model Mutation Value aditif, rumus harga, dan faktor Variant tetap mengikuti D-101; keputusan ini memperluas penetapan nilai ekonomi ke Mutation Summer.
+- Konteks: Setelah audit peluang baseline Mutation Summer, pemilik menyetujui nilai ekonomi yang membedakan tingkat Mutation tanpa mengubah peluang perolehannya.
+- Keputusan:
+  - Mutation Value Summer ditetapkan sebagai berikut:
+
+    | Mutation | Mutation Value |
+    |---|---:|
+    | Wet | +1,5 |
+    | Sunburnt | +2,5 |
+    | Blazing | +4,0 |
+    | Verdant | +3,5 |
+    | Flooded | +2,5 |
+    | Lush | +2,5 |
+    | Whirlwind | +4,0 |
+    | Tempest | +6,0 |
+
+  - Wet dan Flooded mempertahankan nilai yang konsisten dengan Mutation Spring.
+  - Evolusi tetap mengikuti prinsip D-101: Mutation tujuan menggantikan Mutation asal, sehingga nilai Mutation asal tidak lagi dihitung setelah evolusi berhasil.
+  - Rumus harga tetap `Base Price × Variant Factor × Total Mutation Value`. Total Mutation Value adalah penjumlahan nilai seluruh Mutation yang dimiliki buah.
+- Dampak:
+  - D-110 hanya menetapkan Mutation Value Summer. D-110 **tidak mengubah** peluang baseline, sumber, cadence, trigger, eligibility, aturan evolusi, atau efek gameplay Mutation.
+  - Peluang baseline Summer yang menjadi konteks balancing tetap: Sunburnt 2,945%/tick; Blazing 0,5254%/tick; Verdant 2%/tick; Wet 2,5%/tick; Flooded 1%/tick; Lush 1,5%/tick; Whirlwind 35% per buah per dampak Tornado; Tempest 8% per buah per dampak Tornado.
+  - Nilai bersifat aditif. Contoh: Wet + Verdant menghasilkan Total Mutation Value +5,0; Whirlwind + Tempest menghasilkan +10,0 jika keduanya dimiliki satu buah.
+  - Kombinasi Mutation bernilai tinggi dapat meningkatkan harga jual secara tajam sesuai rumus D-101. Audit expected value dan ekonomi tanaman tetap menjadi pekerjaan balancing lanjutan; D-110 tidak mengubah harga jual dasar tanaman.
+  - GDD diperbarui ke v3.60; PRD Summer dan Mutation Database diselaraskan.
+  - D-110 tidak menaikkan spec menjadi READY dan tidak menetapkan scope Vertical Slice.

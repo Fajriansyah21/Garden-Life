@@ -48,14 +48,18 @@ Urutan pemicu: **Heatwave → Summer Shower → Muggy → Tornado**
 - Pemulihan: 30 menit online dalam kondisi sejuk atau hujan. Item **Cooling Balm** menghapus Overheat seketika.
 
 ## 7. Mutation & Variant Summer
-| Mutation | Cuaca Sumber | Tingkat | Peluang per buah/tick |
-|---|---|---|---:|
-| Verdant | Summer Shower | Rare | 2% |
-| Lush | Muggy | Uncommon | 1,5% |
-| Whirlwind | Tornado | Rare | 35% |
-| Tempest | Tornado | Epic | 8% |
-| Sunburnt | Heatwave | Uncommon | 2,945% (~45% kumulatif) |
-| Blazing | Heatwave | Rare | 0,5254% (~10% kumulatif) |
+| Mutation | Cuaca Sumber | Mekanisme | Peluang baseline | Mutation Value |
+|---|---|---|---:|---:|
+| Sunburnt | Heatwave | Continuous Roll | 2,945%/tick (~45% kumulatif dalam 20 tick) | +2,5 |
+| Blazing | Heatwave | Continuous Roll | 0,5254%/tick (~10% kumulatif dalam 20 tick) | +4,0 |
+| Verdant | Summer Shower | Continuous Roll | 2%/tick | +3,5 |
+| Wet | Summer Shower | Continuous Roll | 2,5%/tick | +1,5 |
+| Flooded | Summer Shower | Evolution (Wet → Flooded) | 1%/tick | +2,5 |
+| Lush | Muggy | Continuous Roll | 1,5%/tick | +2,5 |
+| Whirlwind | Tornado | Event Trigger | 35% per buah per dampak | +4,0 |
+| Tempest | Tornado | Event Trigger | 8% per buah per dampak | +6,0 |
+
+Mutation Value ditetapkan melalui D-110. Peluang baseline dicatat sebagai parameter balancing dan tidak diubah oleh D-110.
 
 - Batas maksimum 15 Mutation unik per buah.
 - Variant roll harian per plot: dasar 0,5%, +0,05 poin persentase tiap gagal, reset tiap musim.

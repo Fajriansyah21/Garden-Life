@@ -149,6 +149,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 - **D-085:** buah spawn pada 50% progres siklus dan matang pada 100%.
 - **D-086–D-094:** sumber Mutation Spring, evolusi, identitas, serta cadence dan peluang baseline Spring.
 - **D-101–D-103:** Mutation Value aditif, evolusi menggantikan asal, dan nilai ekonomi Spring terbaru.
+- **D-110:** Mutation Value Summer.
 
 ---
 
@@ -181,17 +182,47 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 5. Mutation Value mengikuti angka Spring yang sudah tercatat pada D-101–D-103. Tabel ini tidak mengubah rumus harga jual.
 6. Roster ini adalah catatan draft dari arahan pemilik, bukan keputusan baru. D-087 dan D-094 tetap tercatat sampai pemilik menyetujui keputusan pengganti secara eksplisit.
 
-## 10. Status pekerjaan database
+## 10. Roster Mutation Summer · Nilai Disetujui (2026-12-06)
+
+> **Status: nilai ekonomi disetujui melalui D-110.** Peluang baseline di bawah merekam tabel audit Summer yang disepakati dalam sesi ini. Bagian ini tidak menetapkan efek gameplay visual atau aturan tambahan di luar sumber, cadence, dan peluang yang tercantum.
+
+| Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Syarat / operasi |
+|---|---|---|---:|---:|---|
+| Sunny | Tidak ada | - | - | - | - |
+| Cloudy | Tidak ada | - | - | - | - |
+| Windy | Tidak ada | - | - | - | - |
+| Heatwave | Sunburnt | Continuous Roll | 2,945%/tick | +2,5 | Roll per buah selama Heatwave |
+| Heatwave | Blazing | Continuous Roll | 0,5254%/tick | +4,0 | Roll per buah selama Heatwave |
+| Summer Shower | Verdant | Continuous Roll | 2%/tick | +3,5 | Roll per buah selama Summer Shower |
+| Summer Shower | Wet | Continuous Roll | 2,5%/tick | +1,5 | Mutation universal dari cuaca basah |
+| Summer Shower | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
+| Muggy | Lush | Continuous Roll | 1,5%/tick | +2,5 | Roll per buah selama Muggy |
+| Tornado | Whirlwind | Event Trigger | 35% per buah per dampak | +4,0 | Satu roll saat buah eligible terkena dampak Tornado |
+| Tornado | Tempest | Event Trigger | 8% per buah per dampak | +6,0 | Satu roll saat buah eligible terkena dampak Tornado |
+
+### 10.1 Catatan balancing dan interpretasi
+
+1. Peluang per tick berlaku untuk setiap buah yang eligible selama cuaca sumber aktif. Peluang Tornado adalah peluang per buah per dampak, bukan per tick.
+2. Peluang baseline Heatwave Sunburnt dan Blazing dipertahankan pada angka yang menghasilkan sekitar 45% dan 10% peluang kumulatif dalam 20 evaluasi independen.
+3. Wet menggunakan peluang universal cuaca basah 2,5%/tick.
+4. Flooded dicatat sebagai evolusi Wet → Flooded pada Summer Shower dengan baseline 1%/tick. Nilai Flooded menggantikan nilai Wet setelah evolusi berhasil, mengikuti prinsip evolusi D-101.
+5. Mutation Value mengikuti D-110. Nilai bersifat aditif; jika satu buah memiliki lebih dari satu Mutation non-evolusi, seluruh nilainya dijumlahkan.
+6. Peluang dan nilai pada tabel tidak otomatis menetapkan efek gameplay, visual identity, atau perubahan ekonomi harga jual dasar tanaman.
+7. Roll Tornado dihitung sekali pada dampak yang mengenai buah eligible. Peluang kumulatif lintas beberapa Tornado tidak dinyatakan di sini karena bergantung pada berapa kali buah yang sama terkena dampak.
+
+## 11. Status pekerjaan database
 
 | Bagian | Status |
 |---|---|
 | Cakupan database empat musim | DRAFT: struktur lintas musim |
 | Aturan universal | Dikonsolidasikan dari keputusan dan GDD |
 | Jenis mekanisme perolehan | Didefinisikan untuk pencatatan; belum menjadi keputusan implementasi baru |
-| Roster lengkap per musim | Belum diaudit |
-| Peluang Summer, Autumn, Winter | Belum direkonsiliasi |
-| Mutation Value selain Spring | BELUM DIPUTUSKAN |
+| Roster lengkap per musim | Spring dan Summer sudah memiliki tabel roster; Autumn dan Winter belum diaudit |
+| Peluang Summer | Baseline roster dicatat; audit integrasi lanjutan masih diperlukan |
+| Peluang Autumn dan Winter | Belum direkonsiliasi |
+| Mutation Value Summer | Disetujui melalui D-110 |
+| Mutation Value Autumn dan Winter | BELUM DIPUTUSKAN |
 | Efek gameplay seluruh Mutation | Belum diaudit |
 | Rekonsiliasi PRD dan Shared Weather Spec | Pekerjaan lanjutan |
 
-**Batas pekerjaan dokumen ini:** tidak menetapkan peluang baru, Mutation Value baru, efek gameplay baru, nama Mutation baru, atau aturan pengecualian baru. Semua hal tersebut memerlukan audit dan persetujuan terpisah.
+**Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Autumn dan Winter tetap memerlukan audit dan persetujuan terpisah.
