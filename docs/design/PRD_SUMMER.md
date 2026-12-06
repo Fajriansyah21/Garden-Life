@@ -37,7 +37,7 @@ Urutan pemicu: **Heatwave → Summer Shower → Muggy → Tornado**
 - Radius dampak: **14 studs**.
 - Plot kosong tidak mendapat lintasan. Greenhouse tidak terkena dan tidak mendapat Mutation cuaca.
 - Tanaman dalam radius menerima penurunan instan **-1,000 WaterLevel** sekali (minimum 0,000).
-- Buah eligible yang belum memiliki Whirlwind maupun Tempest melakukan roll Whirlwind (Rare, 35% per buah per dampak). Buah yang sudah memiliki Whirlwind sebelum dampak yang dievaluasi melakukan roll evolusi Tempest (Epic, 8% per buah per dampak); Tempest menggantikan Whirlwind. Whirlwind yang baru diperoleh pada dampak yang sama tidak langsung berevolusi.
+- Buah eligible yang belum memiliki Whirlwind maupun Tempest melakukan roll Whirlwind (Rare, 35% per buah per dampak). Buah yang sudah memiliki Whirlwind melakukan roll evolusi Tempest (Epic, 8% per buah per dampak); Tempest menggantikan Whirlwind. **ASUMSI urutan evaluasi:** Whirlwind harus sudah dimiliki sebelum dampak yang dievaluasi; Whirlwind yang baru diperoleh pada dampak yang sama belum langsung berevolusi. Buah Tempest tidak memperoleh kembali Whirlwind juga masih **ASUMSI**.
 - Tanaman muda berisiko Uprooted; tanaman menengah/dewasa berisiko Windblown. Tidak ada kematian langsung dari Tornado.
 - Uprooted menyimpan progres, buah, Variant, dan Mutation. Ditanam ulang dengan Trowel, lalu menerima Windblown sementara.
 
