@@ -1,3 +1,16 @@
+## 2026-12-06 · ChatGPT Website -> Pemilik / Codex (Koreksi hasil per panen tanaman)
+- Selesai:
+  - Menambahkan D-109 untuk memperbarui hasil per panen: Mint 6 daun, Lavender 5 bunga, Peony 3 bunga, Firefly Mushroom 3 buah, Wisteria 6 bunga, Sakura 10 bunga, dan Stardust Willow 6 bunga.
+  - GDD diperbarui ke v3.59; harga bibit, waktu tumbuh, total panen, regrow, dan harga jual dasar tidak diubah.
+  - Audit harga jual dasar sengaja dipisahkan ke tahap berikutnya.
+- File diubah: README.md, docs/02_GAME_DESIGN_DOCUMENT.md, docs/DECISIONS.md, docs/HANDOFF.md.
+- Status: Perubahan disiapkan pada branch `design/plant-harvest-yield-update` untuk ditinjau melalui Pull Request; belum digabungkan ke main.
+- Spec READY untuk dikerjakan: tidak ada.
+- Pertanyaan terbuka: audit harga jual dasar seluruh 21 tanaman.
+- Asumsi yang perlu dicek: perubahan satuan hasil Lavender dan Stardust Willow belum mengubah harga jual dasar per unit; audit harga berikutnya harus memeriksa konsistensi satuannya.
+
+---
+
 ## 2026-12-05 · ChatGPT Website -> Pemilik / Codex (Rekonsiliasi status tanaman dan dokumen aktif)
 - Selesai:
   - Mencatat D-108: tanaman tidak dapat mati akibat status, cuaca, musim, atau kondisi lingkungan; status merugikan harus memiliki efek/penalti non-terminal yang ditetapkan eksplisit.
