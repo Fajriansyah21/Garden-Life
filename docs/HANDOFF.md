@@ -1962,3 +1962,29 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
   - Konfirmasi formal apakah perlu dibuat keputusan baru untuk memperluas sumber Flooded ke Thunderstorm dan mengubah trigger Charged menjadi sambaran lanjutan.
 - Asumsi / risiko:
   - Draft Charged mengartikan "per sambaran" sebagai sambaran setelah buah memiliki Shocked. Interpretasi ini perlu disahkan sebelum implementasi.
+
+
+## 2026-12-06 · ChatGPT Website -> Pemilik (Finalisasi Mutation Value Summer)
+- Selesai:
+  - Pemilik menyetujui seluruh Mutation Value Summer: Wet +1,5; Sunburnt +2,5; Blazing +4,0; Verdant +3,5; Flooded +2,5; Lush +2,5; Whirlwind +4,0; Tempest +6,0.
+  - D-110 ditambahkan sebagai keputusan baru. Keputusan ini hanya menetapkan Mutation Value; peluang baseline, sumber, dan cadence tidak diubah.
+  - GDD diperbarui ke v3.60 dan tabel Summer diselaraskan dengan peluang baseline serta nilai Mutation.
+  - Mutation Database mencatat roster Summer; PRD Summer diselaraskan.
+  - Perubahan disiapkan pada branch `design/summer-mutation-values-d110` untuk diajukan melalui Pull Request.
+- File diubah:
+  - `README.md`
+  - `docs/02_GAME_DESIGN_DOCUMENT.md` (v3.60)
+  - `docs/DECISIONS.md` (D-110)
+  - `docs/design/MUTATION_DATABASE.md`
+  - `docs/design/PRD_SUMMER.md`
+  - `docs/HANDOFF.md`
+- Status:
+  - Menunggu tinjauan dan merge pemilik melalui Pull Request.
+  - Tidak ada spec yang READY; FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Audit expected value dan dampak kombinasi Mutation Summer terhadap ekonomi tanaman dan inflasi Life Coin.
+  - Audit lengkap peluang, mekanisme, serta efek gameplay Summer sebelum spec implementasi dibuat.
+  - Nilai Mutation Autumn dan Winter.
+- Asumsi yang perlu dicek:
+  - Peluang kumulatif Sunburnt/Blazing mengasumsikan 20 evaluasi independen per buah.
+  - Peluang Tornado bersifat per buah per dampak; peluang kumulatif lintas event bergantung pada berapa kali buah yang sama terkena dampak.
