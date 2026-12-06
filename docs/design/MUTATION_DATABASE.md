@@ -152,7 +152,36 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 
 ---
 
-## 9. Status pekerjaan database
+## 9. Roster Mutation Spring · Draft Pemilik (2026-12-06)
+
+> **Status: DRAFT untuk pencatatan dan audit.** Tabel ini merekam baseline yang diberikan pemilik pada sesi 2026-12-06. Bagian yang berbeda dari D-087/D-094 ditandai sebagai usulan perubahan dan belum menggantikan keputusan lama sampai dicatat melalui keputusan baru. Jangan menganggap dokumen ini sebagai persetujuan implementasi.
+
+| Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Syarat / operasi |
+|---|---|---|---:|---:|---|
+| Sunny | Tidak ada | - | - | - | - |
+| Cloudy | Tidak ada | - | - | - | - |
+| Windy | Tidak ada | - | - | - | - |
+| Drizzle | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
+| Rainy | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
+| Rainy | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
+| Misty | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
+| Misty | Hazy | Continuous Roll | 3%/tick | +2,5 | Tambahkan Hazy jika buah belum memilikinya |
+| Misty | Foggy | Evolution | 1%/tick | +3,5 | Hazy → Foggy; Foggy menggantikan Hazy |
+| Thunderstorm | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
+| Thunderstorm | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
+| Thunderstorm | Shocked | Guaranteed Grant | 100% saat terkena sambaran | +4,0 | Diberikan kepada buah pada tanaman yang terkena sambaran |
+| Thunderstorm | Charged | Evolution | 15% per buah per sambaran | +6,0 | Shocked → Charged; Charged menggantikan Shocked. Interpretasi draft: buah harus sudah memiliki Shocked sebelum sambaran yang sedang dievaluasi |
+
+### 9.1 Catatan interpretasi dan konflik yang harus direkonsiliasi
+
+1. **Flooded pada Thunderstorm dicatat sebagai sumber aktif dalam draft ini**, dengan peluang 1%/tick dan operasi evolusi Wet → Flooded. Ini memperluas sumber Flooded dari aturan D-087/D-094 yang sebelumnya membatasi evolusi pada Rainy. Perubahan ini belum menggantikan keputusan lama.
+2. Flooded tetap tercatat pada Rainy sesuai baseline sebelumnya. Dengan demikian, draft ini mencatat Rainy **dan** Thunderstorm sebagai sumber evolusi Flooded.
+3. **Charged dicatat sebagai Evolution dari Shocked**, dengan peluang 15% per buah per sambaran. Karena pemilik menyebut Charged terjadi saat tersambar petir lagi, interpretasi draft mensyaratkan Shocked sudah dimiliki sebelum sambaran yang memicu roll Charged. Ini berbeda dari aturan D-094/PRD lama yang melakukan roll Charged pada sambaran yang sama saat Shocked diberikan.
+4. Pada evolusi per tick, buah harus sudah memiliki Mutation asal sebelum evaluasi tick berjalan. Buah yang baru memperoleh Mutation asal pada tick yang sama tidak langsung berevolusi pada tick tersebut, mengikuti pola urutan evaluasi D-094.
+5. Mutation Value mengikuti angka Spring yang sudah tercatat pada D-101–D-103. Tabel ini tidak mengubah rumus harga jual.
+6. Roster ini adalah catatan draft dari arahan pemilik, bukan keputusan baru. D-087 dan D-094 tetap tercatat sampai pemilik menyetujui keputusan pengganti secara eksplisit.
+
+## 10. Status pekerjaan database
 
 | Bagian | Status |
 |---|---|
