@@ -198,7 +198,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Summer Shower | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
 | Muggy | Lush | Continuous Roll | 1,5%/tick | +2,5 | Roll per buah selama Muggy |
 | Tornado | Whirlwind | Event Trigger | 35% per buah per dampak | +4,0 | Satu roll saat buah eligible terkena dampak Tornado jika belum memiliki Whirlwind maupun Tempest |
-| Tornado | Tempest | Evolution | 8% per buah per dampak Tornado | +6,0 | Whirlwind → Tempest; Whirlwind harus sudah dimiliki sebelum dampak yang dievaluasi; Tempest menggantikan Whirlwind |
+| Tornado | Tempest | Evolution | 8% per buah per dampak Tornado | +6,0 | Whirlwind → Tempest; ASUMSI: Whirlwind sudah dimiliki sebelum dampak yang dievaluasi; Tempest menggantikan Whirlwind |
 
 ### 10.1 Catatan balancing dan interpretasi
 
