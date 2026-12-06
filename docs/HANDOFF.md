@@ -2013,3 +2013,39 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
 - Asumsi yang perlu dicek:
   - Peluang kumulatif Sunburnt/Blazing mengasumsikan 20 evaluasi independen per buah.
   - Peluang Tornado bersifat per buah per dampak; peluang kumulatif lintas event bergantung pada berapa kali buah yang sama terkena dampak.
+
+
+## 2026-12-06 · ChatGPT Website -> Pemilik (Revisi Roster Autumn D-112)
+- Selesai:
+  - Mencatat revisi roster Autumn melalui D-112 pada branch `design/autumn-roster-redesign-d112`.
+  - Roster Autumn diarahkan menjadi Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow.
+  - Drizzle, Misty, dan Frost dihapus dari roster Autumn; Frost hari 25–27 dan Mutation Chill dari Frost tidak lagi menjadi bagian desain Autumn.
+  - Fall dari Leaffall ditetapkan memiliki baseline 0,5%/tick.
+  - Golden Hour → Shiny dan Rainbow → Prismatic dicatat sebagai pasangan cuaca/Mutation baru; peluang dan parameter lain tetap BELUM DIPUTUSKAN.
+  - Bobot cuaca lama tidak dibawa ke roster baru. Bobot dan durasi episode baru ditandai BELUM DIPUTUSKAN.
+  - Peluang Rainy Wet dan Flooded tetap ditandai BELUM DIPUTUSKAN untuk Autumn; Shared Weather Spec diberi catatan cakupan agar definisi global tidak dianggap sebagai roster setiap musim.
+  - Ditegaskan bahwa Prismatic adalah Mutation, bukan Variant Rainbow. Klasifikasi toleransi dingin global untuk Winter tetap dipertahankan.
+  - PRD Autumn dibersihkan dari aturan Frost/Chill dan mekanik kematian tanaman yang sudah tidak berlaku berdasarkan D-104/D-108. Sistem Leaf Accumulation tetap dipertahankan.
+  - GDD diperbarui ke v3.62; README, Mutation Database, Shared Weather Spec, DECISIONS, dan HANDOFF diselaraskan.
+- File diubah:
+  - `README.md`
+  - `docs/02_GAME_DESIGN_DOCUMENT.md` (v3.62)
+  - `docs/DECISIONS.md` (D-112)
+  - `docs/design/PRD_AUTUMN.md`
+  - `docs/design/MUTATION_DATABASE.md`
+  - `docs/design/SHARED_WEATHER_SPEC.md`
+  - `docs/HANDOFF.md`
+- Status:
+  - Perubahan diajukan melalui Pull Request; belum digabungkan ke `main`.
+  - D-054 tetap menjadi riwayat keputusan; bagian roster/Frost/Mutation Autumn digantikan D-112. Durasi Autumn dan sistem Leaf Accumulation tetap berlaku.
+  - FEAT-001 dan FEAT-002 tetap DRAFT. Tidak ada spec READY.
+- Pertanyaan terbuka:
+  - Bobot dan durasi episode untuk setiap cuaca Autumn baru.
+  - Peluang Wet dan Flooded pada Rainy Autumn.
+  - Peluang, rarity, Mutation Value, cadence, eligibility, efek, dan visual identity Shiny serta Prismatic.
+  - Rarity dan Mutation Value Fall.
+  - Rekonsiliasi Wet universal dan peluang Flooded lintas musim dengan roster Autumn.
+  - Audit efek ekonomi dan potensi tumpang tindih Prismatic dengan Variant Rainbow.
+- Asumsi yang perlu dicek:
+  - Tidak ada angka baru selain Fall 0,5%/tick yang ditetapkan. Semua nilai yang belum ada dibiarkan BELUM DIPUTUSKAN.
+  - Nilai Wet +1,5 dan Flooded +2,5 dicantumkan sebagai nilai Mutation universal yang sudah disetujui, bukan sebagai penetapan peluang Autumn.
