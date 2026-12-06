@@ -208,7 +208,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 4. Flooded dicatat sebagai evolusi Wet → Flooded pada Summer Shower dengan baseline 1%/tick. Nilai Flooded menggantikan nilai Wet setelah evolusi berhasil, mengikuti prinsip evolusi D-101.
 5. Mutation Value mengikuti D-110. Nilai bersifat aditif; jika satu buah memiliki lebih dari satu Mutation non-evolusi, seluruh nilainya dijumlahkan.
 6. Peluang dan nilai pada tabel tidak otomatis menetapkan efek gameplay, visual identity, atau perubahan ekonomi harga jual dasar tanaman.
-7. Roll Whirlwind dihitung sekali pada dampak Tornado yang mengenai buah eligible. Roll evolusi Tempest 8% hanya dilakukan pada dampak Tornado ketika buah sudah memiliki Whirlwind sebelum dampak tersebut; Tempest menggantikan Whirlwind, bukan menambah Mutation kedua. Peluang kumulatif lintas beberapa Tornado bergantung pada berapa kali buah yang sama terkena dampak.
+7. Roll Whirlwind dihitung sekali pada dampak Tornado yang mengenai buah eligible. Roll evolusi Tempest 8% hanya dilakukan pada dampak Tornado ketika buah sudah memiliki Whirlwind sebelum dampak tersebut; Tempest menggantikan Whirlwind, bukan menambah Mutation kedua. Buah yang sudah memiliki Tempest tidak dapat memperoleh kembali Whirlwind, sehingga evolusi tidak berjalan mundur. Peluang kumulatif lintas beberapa Tornado bergantung pada berapa kali buah yang sama terkena dampak.
 
 ## 11. Status pekerjaan database
 
