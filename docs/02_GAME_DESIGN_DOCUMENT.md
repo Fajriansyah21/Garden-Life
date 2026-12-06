@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.58 · **Terakhir diubah:** 2026-12-05
+**Versi:** 3.59 · **Terakhir diubah:** 2026-12-06
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -403,40 +403,42 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 | Tulip | Single | 500 LC | 8 min | 1 bunga | 1 | - | 800 LC |
 | Blueberry | Multi | 800 LC | 10 min | 8 buah | 10 | 6 min | 130 LC |
 | Bell Pepper | Multi | 1.500 LC | 12 min | 6 buah | 8 | 8 min | 280 LC |
-| Mint | Single | 400 LC | 6 min | 3 daun | 1 | - | 300 LC |
+| Mint | Single | 400 LC | 6 min | 6 daun | 1 | - | 300 LC |
 
-#### Balancing tanaman Epic (D-079/D-080)
+#### Balancing tanaman Epic (D-079/D-080, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Orchid | Multi | 4.500 LC | 25 menit | 1 bunga | 10 | 15 menit | 4.500 LC/bunga |
 | Dragonfruit | Multi | 6.000 LC | 30 menit | 6 buah | 10 | 12 menit (ASUMSI) | 900 LC/buah |
-| Firefly Mushroom | Multi | 3.200 LC | 20 menit | 2 buah | 8 | 12 menit | 2.000 LC/buah |
+| Firefly Mushroom | Multi | 3.200 LC | 20 menit | 3 buah | 8 | 12 menit | 2.000 LC/buah |
 
-#### Balancing tanaman Rare (D-080)
+#### Balancing tanaman Rare (D-080, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Sunflower | Single | 2.500 LC | 15 menit | 1 bunga | 1 | - | 3.500 LC/bunga |
 | Watermelon | Multi | 3.000 LC | 18 menit | 3 buah | 10 | 10 menit | 800 LC/buah |
-| Lavender | Multi | 2.000 LC | 12 menit | 5 daun | 6 | 8 menit | 400 LC/daun |
-| Peony | Multi | 3.500 LC | 20 menit | 2 bunga | 8 | 12 menit | 1.800 LC/bunga |
+| Lavender | Multi | 2.000 LC | 12 menit | 5 bunga | 6 | 8 menit | 400 LC/daun |
+| Peony | Multi | 3.500 LC | 20 menit | 3 bunga | 8 | 12 menit | 1.800 LC/bunga |
 
-#### Balancing tanaman Mystic (D-083)
+#### Balancing tanaman Mystic (D-083, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Starflower | Multi | 250.000 LC | 90 min | 1 bunga | 12 | 25 min | 40.000 LC |
 | Aurora Rose | Multi | 300.000 LC | 100 min | 1 bunga | 12 | 30 min | 52.000 LC |
-| Stardust Willow | Multi | 350.000 LC | 120 min | 120 daun | 6 | 20 min | 750 LC |
+| Stardust Willow | Multi | 350.000 LC | 120 min | 6 bunga | 6 | 20 min | 750 LC |
 
-#### Balancing tanaman Legendary (D-082)
+#### Balancing tanaman Legendary (D-082, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Wisteria | Multi | 10.000 LC | 45 menit | 10 bunga | 8 | 15 menit | 1.000 LC/bunga |
-| Sakura | Multi | 5.000 LC | 60 menit | 50 bunga | 8 | 20 menit | 250 LC/bunga |
+| Wisteria | Multi | 10.000 LC | 45 menit | 6 bunga | 8 | 15 menit | 1.000 LC/bunga |
+| Sakura | Multi | 5.000 LC | 60 menit | 10 bunga | 8 | 20 menit | 250 LC/bunga |
 | Starfruit | Multi | 8.000 LC | 40 menit | 8 buah | 10 | 12 menit | 1.000 LC/buah |
+
+Catatan D-109: Mint tetap Single Harvest; kuantitas hasilnya diperbarui menjadi 6 daun per panen.
 
 #### Catatan historis balancing Uncommon D-066
 
