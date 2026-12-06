@@ -2222,6 +2222,6 @@ Entri terbaru di paling atas.
 - Dampak:
   - Whirlwind tetap menggunakan **Event Trigger** 35% per buah per dampak Tornado; Tempest menggunakan **Evolution** dengan evaluasi per dampak Tornado 8% per buah.
   - Mutation Value Whirlwind +4,0 dan Tempest +6,0 tetap mengikuti D-110; rumus harga dan model aditif tetap mengikuti D-101.
-  - D-111 hanya mengubah hubungan evolusi dan eligibility Tempest; tidak mengubah peluang Whirlwind, peluang Tempest, atau sumber Tornado.
+  - D-111 menetapkan hubungan evolusi Tempest dan operasi penggantian Whirlwind. Peluang baseline dan sumber Tornado tidak berubah. Dua interpretasi operasional yang ditandai ASUMSI di atas belum boleh dianggap sebagai aturan implementasi final sebelum dikonfirmasi.
   - GDD, Mutation Database, PRD Summer, README, dan HANDOFF diselaraskan.
   - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
