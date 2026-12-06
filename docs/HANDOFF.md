@@ -1943,3 +1943,22 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
 - Asumsi / risiko:
   - Validasi area kategori harus dibedakan dari Hybrid Collision D-005.
   - Tidak ada perubahan kode atau scope Vertical Slice.
+
+
+## 2026-12-06 · ChatGPT Website -> Pemilik (Pencatatan Draft Mutation Spring)
+- Selesai:
+  - Mencatat roster baseline Mutation Spring yang diberikan pemilik ke `docs/design/MUTATION_DATABASE.md`.
+  - Flooded dicatat sebagai evolusi Wet → Flooded pada Rainy **dan Thunderstorm**, peluang 1%/tick, Mutation Value +2,5.
+  - Charged dicatat sebagai evolusi Shocked → Charged, peluang 15% per buah per sambaran, Mutation Value +6,0; interpretasi draft mensyaratkan Shocked sudah dimiliki sebelum sambaran yang dievaluasi.
+  - Mutation Spring lainnya dicatat sesuai tabel pemilik: Wet 2,5%/tick (+1,5), Hazy 3%/tick (+2,5), Foggy 1%/tick (+3,5), Shocked guaranteed saat tersambar (+4,0).
+- File diubah:
+  - `docs/design/MUTATION_DATABASE.md` (bagian roster Spring ditambahkan; tetap DRAFT)
+  - `docs/HANDOFF.md`
+- Status:
+  - Perubahan diajukan melalui branch `design/spring-mutation-roster-draft` dan Pull Request untuk ditinjau pemilik.
+  - Belum ada perubahan pada DECISIONS; D-087 dan D-094 tetap berlaku sampai keputusan pengganti disetujui.
+  - Tidak ada spec yang READY.
+- Pertanyaan terbuka:
+  - Konfirmasi formal apakah perlu dibuat keputusan baru untuk memperluas sumber Flooded ke Thunderstorm dan mengubah trigger Charged menjadi sambaran lanjutan.
+- Asumsi / risiko:
+  - Draft Charged mengartikan "per sambaran" sebagai sambaran setelah buah memiliki Shocked. Interpretasi ini perlu disahkan sebelum implementasi.
