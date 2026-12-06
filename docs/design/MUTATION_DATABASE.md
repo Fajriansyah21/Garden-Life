@@ -197,8 +197,8 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Summer Shower | Wet | Continuous Roll | 2,5%/tick | +1,5 | Mutation universal dari cuaca basah |
 | Summer Shower | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
 | Muggy | Lush | Continuous Roll | 1,5%/tick | +2,5 | Roll per buah selama Muggy |
-| Tornado | Whirlwind | Event Trigger | 35% per buah per dampak | +4,0 | Satu roll saat buah eligible terkena dampak Tornado |
-| Tornado | Tempest | Event Trigger | 8% per buah per dampak | +6,0 | Satu roll saat buah eligible terkena dampak Tornado |
+| Tornado | Whirlwind | Event Trigger | 35% per buah per dampak | +4,0 | Satu roll saat buah eligible terkena dampak Tornado jika belum memiliki Whirlwind maupun Tempest |
+| Tornado | Tempest | Evolution | 8% per buah per dampak Tornado | +6,0 | Whirlwind → Tempest; ASUMSI: Whirlwind sudah dimiliki sebelum dampak yang dievaluasi; Tempest menggantikan Whirlwind |
 
 ### 10.1 Catatan balancing dan interpretasi
 
@@ -208,7 +208,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 4. Flooded dicatat sebagai evolusi Wet → Flooded pada Summer Shower dengan baseline 1%/tick. Nilai Flooded menggantikan nilai Wet setelah evolusi berhasil, mengikuti prinsip evolusi D-101.
 5. Mutation Value mengikuti D-110. Nilai bersifat aditif; jika satu buah memiliki lebih dari satu Mutation non-evolusi, seluruh nilainya dijumlahkan.
 6. Peluang dan nilai pada tabel tidak otomatis menetapkan efek gameplay, visual identity, atau perubahan ekonomi harga jual dasar tanaman.
-7. Roll Tornado dihitung sekali pada dampak yang mengenai buah eligible. Peluang kumulatif lintas beberapa Tornado tidak dinyatakan di sini karena bergantung pada berapa kali buah yang sama terkena dampak.
+7. Roll Whirlwind dihitung sekali pada dampak Tornado yang mengenai buah eligible. **ASUMSI operasional yang perlu dikonfirmasi:** roll evolusi Tempest 8% hanya dilakukan pada dampak Tornado ketika buah sudah memiliki Whirlwind sebelum dampak tersebut; Whirlwind yang baru diperoleh pada dampak yang sama belum langsung berevolusi. Tempest menggantikan Whirlwind, bukan menambah Mutation kedua. **ASUMSI:** buah yang sudah memiliki Tempest tidak dapat memperoleh kembali Whirlwind. Peluang kumulatif lintas beberapa Tornado bergantung pada berapa kali buah yang sama terkena dampak.
 
 ## 11. Status pekerjaan database
 

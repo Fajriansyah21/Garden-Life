@@ -37,7 +37,7 @@ Urutan pemicu: **Heatwave → Summer Shower → Muggy → Tornado**
 - Radius dampak: **14 studs**.
 - Plot kosong tidak mendapat lintasan. Greenhouse tidak terkena dan tidak mendapat Mutation cuaca.
 - Tanaman dalam radius menerima penurunan instan **-1,000 WaterLevel** sekali (minimum 0,000).
-- Buah eligible roll sekali saat terkena: Whirlwind (Rare, 35%), Tempest (Epic, 8%).
+- Buah eligible yang belum memiliki Whirlwind maupun Tempest melakukan roll Whirlwind (Rare, 35% per buah per dampak). Buah yang sudah memiliki Whirlwind melakukan roll evolusi Tempest (Epic, 8% per buah per dampak); Tempest menggantikan Whirlwind. **ASUMSI urutan evaluasi:** Whirlwind harus sudah dimiliki sebelum dampak yang dievaluasi; Whirlwind yang baru diperoleh pada dampak yang sama belum langsung berevolusi. Buah Tempest tidak memperoleh kembali Whirlwind juga masih **ASUMSI**.
 - Tanaman muda berisiko Uprooted; tanaman menengah/dewasa berisiko Windblown. Tidak ada kematian langsung dari Tornado.
 - Uprooted menyimpan progres, buah, Variant, dan Mutation. Ditanam ulang dengan Trowel, lalu menerima Windblown sementara.
 
@@ -57,9 +57,9 @@ Urutan pemicu: **Heatwave → Summer Shower → Muggy → Tornado**
 | Flooded | Summer Shower | Evolution (Wet → Flooded) | 1%/tick | +2,5 |
 | Lush | Muggy | Continuous Roll | 1,5%/tick | +2,5 |
 | Whirlwind | Tornado | Event Trigger | 35% per buah per dampak | +4,0 |
-| Tempest | Tornado | Event Trigger | 8% per buah per dampak | +6,0 |
+| Tempest | Tornado | Evolution (Whirlwind → Tempest) | 8% per buah per dampak | +6,0 |
 
-Mutation Value ditetapkan melalui D-110. Peluang baseline dicatat sebagai parameter balancing dan tidak diubah oleh D-110.
+Mutation Value ditetapkan melalui D-110. Hubungan evolusi Tempest dari Whirlwind dan syarat urutan evaluasinya ditetapkan melalui D-111. Peluang baseline tetap 35% untuk Whirlwind dan 8% untuk Tempest per buah per dampak Tornado; D-111 tidak mengubah angka peluang tersebut.
 
 - Batas maksimum 15 Mutation unik per buah.
 - Variant roll harian per plot: dasar 0,5%, +0,05 poin persentase tiap gagal, reset tiap musim.
