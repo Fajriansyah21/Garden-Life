@@ -2,8 +2,8 @@
 - Selesai:
   - Pemilik menetapkan Tempest sebagai evolusi dari Whirlwind.
   - D-111 mencatat Tempest menggantikan Whirlwind, dengan peluang 8% per buah per dampak Tornado.
-  - Roll Tempest hanya dilakukan jika buah sudah memiliki Whirlwind sebelum dampak Tornado yang dievaluasi; Whirlwind yang baru diperoleh pada dampak yang sama tidak langsung berevolusi.
-  - Buah yang sudah berevolusi menjadi Tempest tidak dapat memperoleh kembali Whirlwind; evolusi tidak berjalan mundur.
+  - **ASUMSI untuk dikonfirmasi:** Tempest hanya roll jika Whirlwind sudah dimiliki sebelum dampak Tornado yang dievaluasi; Whirlwind yang baru diperoleh pada dampak yang sama tidak langsung berevolusi.
+  - **ASUMSI untuk dikonfirmasi:** buah yang sudah memiliki Tempest tidak dapat memperoleh kembali Whirlwind; evolusi tidak berjalan mundur.
   - Menyelaraskan GDD ke v3.61, DECISIONS, README, Mutation Database, dan PRD Summer.
   - Mengoreksi interpretasi ekonomi: Whirlwind + Tempest tidak dapat dimiliki bersamaan dan tidak menghasilkan Total Mutation Value +10,0; Tempest menggantikan nilai Whirlwind.
 - File diubah:
