@@ -2171,3 +2171,63 @@ Entri terbaru di paling atas.
 - Perubahan satuan hasil Lavender dan Stardust Willow tidak otomatis mengubah satuan atau nominal harga jual lama; konsistensi harga per unit akan diperiksa pada audit harga jual dasar.
 - D-109 tidak mengubah harga bibit, klasifikasi lingkungan, Mutation, Variant, atau scope Vertical Slice.
 - D-109 tidak menaikkan spec menjadi READY dan tidak menetapkan status implementasi.
+
+
+### D-110 · Audit harga jual dasar seluruh tanaman reguler
+- Tanggal: 2026-12-06
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui untuk balancing konsep
+- Konteks: Perubahan hasil per panen D-109 mengubah profitabilitas sejumlah tanaman dan satuan hasil Lavender serta Stardust Willow. Audit dilakukan terhadap seluruh roster 21 tanaman.
+- Keputusan harga jual dasar per unit:
+  | Tier | Tanaman | Harga jual dasar |
+  |---|---|---:|
+  | Common | Carrot | 150 LC/carrot |
+  | Common | Daisy | 300 LC/bunga |
+  | Common | Strawberry | 45 LC/buah |
+  | Common | Lettuce | 220 LC/kepala |
+  | Uncommon | Tulip | 1.550 LC/bunga |
+  | Uncommon | Blueberry | 115 LC/buah |
+  | Uncommon | Bell Pepper | 215 LC/buah |
+  | Uncommon | Mint | 150 LC/daun |
+  | Rare | Sunflower | 6.100 LC/bunga |
+  | Rare | Watermelon | 965 LC/buah |
+  | Rare | Lavender | 480 LC/bunga |
+  | Rare | Peony | 1.185 LC/bunga |
+  | Epic | Orchid | 6.450 LC/bunga |
+  | Epic | Dragonfruit | 965 LC/buah |
+  | Epic | Firefly Mushroom | 1.760 LC/buah |
+  | Legendary | Wisteria | 1.850 LC/bunga |
+  | Legendary | Sakura | 1.375 LC/bunga |
+  | Legendary | Starfruit | 1.075 LC/buah |
+  | Mystic | Starflower | 43.350 LC/bunga |
+  | Mystic | Aurora Rose | 51.500 LC/bunga |
+  | Mystic | Stardust Willow | 14.250 LC/bunga |
+- Target untung bersih per menit untuk balancing konsep:
+  | Tier | Rentang target |
+  |---|---:|
+  | Common | 15-80 LC |
+  | Uncommon | 80-180 LC |
+  | Rare | 180-300 LC |
+  | Epic | 300-450 LC |
+  | Legendary | 450-600 LC |
+  | Mystic | 630-850 LC |
+- Rumus audit:
+  - Pendapatan kotor = hasil per panen × total panen × harga jual per unit.
+  - Untung bersih = pendapatan kotor - harga bibit.
+  - Durasi siklus = waktu tumbuh awal + (total panen - 1) × waktu regrow.
+  - Untung bersih/menit = untung bersih ÷ durasi siklus.
+- Hasil simulasi rata-rata untung bersih per menit setelah harga usulan:
+  | Tier | Rata-rata |
+  |---|---:|
+  | Common | 56,85 LC/menit |
+  | Uncommon | 118,88 LC/menit |
+  | Rare | 239,64 LC/menit |
+  | Epic | 375,49 LC/menit |
+  | Legendary | 525,79 LC/menit |
+  | Mystic | 740,24 LC/menit |
+- Batasan:
+  - Simulasi belum memasukkan biaya perawatan, Mutation, Variant, bonus cuaca, atau modifier kondisi tanaman.
+  - Waktu regrow Dragonfruit 12 menit tetap ASUMSI yang tercatat sebelumnya; D-110 tidak mengonfirmasinya.
+  - D-110 hanya mengubah harga jual dasar. Harga bibit, hasil per panen D-109, total panen, waktu tumbuh, waktu regrow, dan formula Mutation/Variant tidak diubah.
+  - Harga dasar per unit menjadi input sebelum formula Mutation dan Variant D-101 diterapkan.
+  - D-110 tidak menetapkan scope Vertical Slice dan tidak menaikkan status spec menjadi READY.
