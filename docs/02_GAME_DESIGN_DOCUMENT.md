@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.60 · **Terakhir diubah:** 2026-12-06
+**Versi:** 3.61 · **Terakhir diubah:** 2026-12-06
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -160,7 +160,7 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - Tornado adalah event khusus endpoint rantai Heatwave → Summer Shower → Muggy → Tornado (D-045). Setelah Tornado selesai, cuaca beralih ke Sunny/Cloudy 50/50. Heatwave biasa dapat muncul di luar rantai dengan frekuensi rendah.
 - Summer Shower (+0,05 WaterLevel/tick, tumbuh 1,0×) memberi Mutation Verdant (Rare, 2%/tick), Wet (2,5%/tick), dan Flooded melalui evolusi Wet → Flooded (1%/tick). Summer Shower juga memulai pemulihan Overheat 30 menit. Peluang Wet 2,5%/tick mengikuti aturan universal cuaca basah yang dikonfirmasi pemilik.
 - Muggy (WaterLevel 0,00, tumbuh 0,85×) memberi Mutation Lush (Uncommon, 1,5%) dan menjeda pemulihan Overheat.
-- Tornado mendatangi plot aktif dengan radius 14 studs, menurunkan WaterLevel -1,000 instan satu kali, dan memberi roll 1× saat terkena: Whirlwind (Rare, 35%) dan Tempest (Epic, 8%). Uprooted dan Windblown tetap kandidat status non-terminal; pemicu, penalti, pemulihan, dan UI perlu diaudit. Tornado tidak dapat membunuh tanaman.
+- Tornado mendatangi plot aktif dengan radius 14 studs dan menurunkan WaterLevel -1,000 instan satu kali. Buah eligible yang terkena melakukan roll Whirlwind (Rare, 35% per buah per dampak); buah yang sudah memiliki Whirlwind sebelum dampak yang dievaluasi melakukan roll evolusi Tempest (Epic, 8% per buah per dampak). Tempest menggantikan Whirlwind, sehingga keduanya tidak dihitung bersamaan. Whirlwind yang baru diperoleh pada dampak yang sama belum dapat berevolusi sampai dampak Tornado berikutnya. Uprooted dan Windblown tetap kandidat status non-terminal; pemicu, penalti, pemulihan, dan UI perlu diaudit. Tornado tidak dapat membunuh tanaman.
 - Heatwave menguapkan WaterLevel -0,01/tick dan modifier klasifikasi panas yang tercatat tetap mengikuti aturan non-terminal yang berlaku. Overheat mengikuti pemicu/efek D-106 (5 menit Heat-sensitive, 3 menit Extremely Heat-sensitive); tidak ada risiko kematian. Mutation Sunburnt/Blazing masih memerlukan audit multiplier dan penampilan.
 
 ### Transisi musim, perlindungan tanaman, dan pupuk (D-047, D-049)
@@ -198,9 +198,9 @@ Tools yang telah dirancang dicatat dalam [FEAT-002 Tools & Perawatan Tanaman](de
   | Flooded | Summer Shower, evolusi Wet → Flooded | 1%/tick | +2,5 |
   | Lush | Muggy | 1,5%/tick | +2,5 |
   | Whirlwind | Tornado | 35% per buah per dampak | +4,0 |
-  | Tempest | Tornado | 8% per buah per dampak | +6,0 |
+  | Tempest | Tornado, evolusi Whirlwind → Tempest | 8% per buah per dampak | +6,0 |
 
-  Nilai mengikuti model aditif D-101. D-110 menetapkan nilai ekonomi saja dan tidak mengubah peluang, sumber, atau cadence yang telah dicatat. Nilai Mutation Autumn dan Winter masih BELUM DIPUTUSKAN.
+  Tempest merupakan evolusi Whirlwind → Tempest berdasarkan D-111. Roll 8% dilakukan per buah per dampak Tornado hanya jika Whirlwind sudah dimiliki sebelum dampak yang sedang dievaluasi; Tempest menggantikan Whirlwind. Nilai mengikuti model aditif D-101. D-110 menetapkan nilai ekonomi, sedangkan D-111 menetapkan hubungan evolusi Tempest tanpa mengubah peluang baseline 35% Whirlwind dan 8% Tempest. Nilai Mutation Autumn dan Winter masih BELUM DIPUTUSKAN.
 - **Rumus harga buah (D-101):** `Base Price × Variant Factor × Total Mutation Value`. Total Mutation Value adalah jumlah Mutation Value dari semua Mutation yang tercatat. Jika tidak memiliki Mutation atau Variant, faktor terkait menggunakan nilai netral 1,0. Variant Factor (D-022): Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×. Contoh: Base Price 100 dengan Variant Gold dan Mutation Wet + Hazy menghasilkan `100 × 3 × (1,5 + 2,5) = 1.200`.
 - Flooded hanya diperoleh melalui evolusi Wet → Flooded selama Rainy. Jalur perolehan Flooded dari paparan WaterLevel tinggi pada D-035 telah dihapus oleh D-087. Satu buah hanya dapat memperoleh Flooded satu kali sepanjang siklus hidupnya (D-021, D-034, D-087, D-094).
 - Pupuk dari Starter Kit direncanakan mempercepat pertumbuhan, tetapi aturan penggunaan dan efek numeriknya belum diputuskan.
