@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.59 · **Terakhir diubah:** 2026-12-06
+**Versi:** 3.60 · **Terakhir diubah:** 2026-12-06
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -386,10 +386,10 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil per panen | Harga jual |
 |---|---:|---:|---:|---:|
-| Carrot | Single Harvest | 100 LC | 1 menit | 1 carrot | 150 LC |
-| Daisy | Single Harvest | 150 LC | 3 menit | 1 bunga | 200 LC |
+| Carrot | Single Harvest | 100 LC | 1 menit | 1 carrot | 150 LC/carrot |
+| Daisy | Single Harvest | 150 LC | 3 menit | 1 bunga | 300 LC/bunga |
 | Strawberry | Repeat Harvest | 300 LC | 4 menit | 6 buah | 45 LC/buah |
-| Lettuce | Single Harvest | 120 LC | 2 menit | 1 kepala | 200 LC |
+| Lettuce | Single Harvest | 120 LC | 2 menit | 1 kepala | 220 LC/kepala |
 
 - Strawberry memiliki 10 panen total, termasuk panen pertama dan 9 panen ulang. Regrow 3 menit; waktu hingga panen ke-10 adalah 31 menit.
 - Opsi 8 buah Strawberry per panen belum dipilih; nilai baseline saat ini 6 buah.
@@ -400,45 +400,65 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Tulip | Single | 500 LC | 8 min | 1 bunga | 1 | - | 800 LC |
-| Blueberry | Multi | 800 LC | 10 min | 8 buah | 10 | 6 min | 130 LC |
-| Bell Pepper | Multi | 1.500 LC | 12 min | 6 buah | 8 | 8 min | 280 LC |
-| Mint | Single | 400 LC | 6 min | 6 daun | 1 | - | 300 LC |
+| Tulip | Single | 500 LC | 8 min | 1 bunga | 1 | - | 1.550 LC/bunga |
+| Blueberry | Multi | 800 LC | 10 min | 8 buah | 10 | 6 min | 115 LC/buah |
+| Bell Pepper | Multi | 1.500 LC | 12 min | 6 buah | 8 | 8 min | 215 LC/buah |
+| Mint | Single | 400 LC | 6 min | 6 daun | 1 | - | 150 LC/daun |
 
 #### Balancing tanaman Epic (D-079/D-080, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Orchid | Multi | 4.500 LC | 25 menit | 1 bunga | 10 | 15 menit | 4.500 LC/bunga |
-| Dragonfruit | Multi | 6.000 LC | 30 menit | 6 buah | 10 | 12 menit (ASUMSI) | 900 LC/buah |
-| Firefly Mushroom | Multi | 3.200 LC | 20 menit | 3 buah | 8 | 12 menit | 2.000 LC/buah |
+| Orchid | Multi | 4.500 LC | 25 menit | 1 bunga | 10 | 15 menit | 6.450 LC/bunga |
+| Dragonfruit | Multi | 6.000 LC | 30 menit | 6 buah | 10 | 12 menit (ASUMSI) | 965 LC/buah |
+| Firefly Mushroom | Multi | 3.200 LC | 20 menit | 3 buah | 8 | 12 menit | 1.760 LC/buah |
 
 #### Balancing tanaman Rare (D-080, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Sunflower | Single | 2.500 LC | 15 menit | 1 bunga | 1 | - | 3.500 LC/bunga |
-| Watermelon | Multi | 3.000 LC | 18 menit | 3 buah | 10 | 10 menit | 800 LC/buah |
-| Lavender | Multi | 2.000 LC | 12 menit | 5 bunga | 6 | 8 menit | 400 LC/daun |
-| Peony | Multi | 3.500 LC | 20 menit | 3 bunga | 8 | 12 menit | 1.800 LC/bunga |
+| Sunflower | Single | 2.500 LC | 15 menit | 1 bunga | 1 | - | 6.100 LC/bunga |
+| Watermelon | Multi | 3.000 LC | 18 menit | 3 buah | 10 | 10 menit | 965 LC/buah |
+| Lavender | Multi | 2.000 LC | 12 menit | 5 bunga | 6 | 8 menit | 480 LC/bunga |
+| Peony | Multi | 3.500 LC | 20 menit | 3 bunga | 8 | 12 menit | 1.185 LC/bunga |
 
 #### Balancing tanaman Mystic (D-083, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Starflower | Multi | 250.000 LC | 90 min | 1 bunga | 12 | 25 min | 40.000 LC |
-| Aurora Rose | Multi | 300.000 LC | 100 min | 1 bunga | 12 | 30 min | 52.000 LC |
-| Stardust Willow | Multi | 350.000 LC | 120 min | 6 bunga | 6 | 20 min | 750 LC |
+| Starflower | Multi | 250.000 LC | 90 min | 1 bunga | 12 | 25 min | 43.350 LC/bunga |
+| Aurora Rose | Multi | 300.000 LC | 100 min | 1 bunga | 12 | 30 min | 51.500 LC/bunga |
+| Stardust Willow | Multi | 350.000 LC | 120 min | 6 bunga | 6 | 20 min | 14.250 LC/bunga |
 
 #### Balancing tanaman Legendary (D-082, diperbarui D-109)
 
 | Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Wisteria | Multi | 10.000 LC | 45 menit | 6 bunga | 8 | 15 menit | 1.000 LC/bunga |
-| Sakura | Multi | 5.000 LC | 60 menit | 10 bunga | 8 | 20 menit | 250 LC/bunga |
-| Starfruit | Multi | 8.000 LC | 40 menit | 8 buah | 10 | 12 menit | 1.000 LC/buah |
+| Wisteria | Multi | 10.000 LC | 45 menit | 6 bunga | 8 | 15 menit | 1.850 LC/bunga |
+| Sakura | Multi | 5.000 LC | 60 menit | 10 bunga | 8 | 20 menit | 1.375 LC/bunga |
+| Starfruit | Multi | 8.000 LC | 40 menit | 8 buah | 10 | 12 menit | 1.075 LC/buah |
 
 Catatan D-109: Mint tetap Single Harvest; kuantitas hasilnya diperbarui menjadi 6 daun per panen.
+
+#### Audit harga jual dasar (D-110)
+
+Harga jual per unit pada tabel tanaman di atas telah diperbarui melalui audit ekonomi D-110. Nilai berikut adalah harga dasar sebelum Mutation, Variant, atau modifier lain diterapkan.
+
+| Tier | Target untung bersih/menit |
+|---|---:|
+| Common | 15-80 LC |
+| Uncommon | 80-180 LC |
+| Rare | 180-300 LC |
+| Epic | 300-450 LC |
+| Legendary | 450-600 LC |
+| Mystic | 630-850 LC |
+
+- Target di atas merupakan rentang balancing konsep, bukan jaminan bahwa setiap tanaman harus menghasilkan angka identik.
+- Simulasi menggunakan: pendapatan kotor = hasil per panen × total panen × harga jual per unit; untung bersih = pendapatan kotor - harga bibit; durasi siklus = waktu tumbuh awal + (total panen - 1) × waktu regrow; untung bersih/menit = untung bersih ÷ durasi siklus.
+- Perhitungan belum memasukkan biaya perawatan, Mutation, Variant, bonus cuaca, atau modifier kondisi tanaman.
+- Waktu regrow Dragonfruit tetap **ASUMSI 12 menit** dan belum dikonfirmasi sebagai keputusan baru.
+- Harga jual dasar menjadi nilai sebelum formula Mutation dan Variant pada D-101 diterapkan.
+
 
 #### Catatan historis balancing Uncommon D-066
 
