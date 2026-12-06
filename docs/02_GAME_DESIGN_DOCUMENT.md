@@ -384,7 +384,7 @@ Jika WaterLevel melampaui toleransi tanaman, statusnya menjadi Overwatered. Pemu
 #### Balancing awal tanaman Common (D-065)
 Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
-| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil per panen | Harga jual |
+| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil per panen | Harga jual/unit |
 |---|---:|---:|---:|---:|
 | Carrot | Single Harvest | 100 LC | 1 menit | 1 carrot | 150 LC/carrot |
 | Daisy | Single Harvest | 150 LC | 3 menit | 1 bunga | 300 LC/bunga |
@@ -393,12 +393,12 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
 - Strawberry memiliki 10 panen total, termasuk panen pertama dan 9 panen ulang. Regrow 3 menit; waktu hingga panen ke-10 adalah 31 menit.
 - Opsi 8 buah Strawberry per panen belum dipilih; nilai baseline saat ini 6 buah.
-- Simulasi total pendapatan / modal bibit / keuntungan: Carrot 150 / 100 / 50 LC; Daisy 200 / 150 / 50 LC; Strawberry 2.700 / 300 / 2.400 LC; Lettuce 200 / 120 / 80 LC.
+- Simulasi total pendapatan / modal bibit / keuntungan setelah D-110: Carrot 150 / 100 / 50 LC; Daisy 300 / 150 / 150 LC; Strawberry 2.700 / 300 / 2.400 LC; Lettuce 220 / 120 / 100 LC.
 - Simulasi belum memasukkan biaya perawatan, Mutation, Variant, atau bonus cuaca.
 
 #### Balancing tanaman Uncommon (D-076)
 
-| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
+| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Harga jual/unit |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Tulip | Single | 500 LC | 8 min | 1 bunga | 1 | - | 1.550 LC/bunga |
 | Blueberry | Multi | 800 LC | 10 min | 8 buah | 10 | 6 min | 115 LC/buah |
@@ -407,7 +407,7 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
 #### Balancing tanaman Epic (D-079/D-080, diperbarui D-109)
 
-| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
+| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Harga jual/unit |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Orchid | Multi | 4.500 LC | 25 menit | 1 bunga | 10 | 15 menit | 6.450 LC/bunga |
 | Dragonfruit | Multi | 6.000 LC | 30 menit | 6 buah | 10 | 12 menit (ASUMSI) | 965 LC/buah |
@@ -415,7 +415,7 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
 #### Balancing tanaman Rare (D-080, diperbarui D-109)
 
-| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
+| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Harga jual/unit |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Sunflower | Single | 2.500 LC | 15 menit | 1 bunga | 1 | - | 6.100 LC/bunga |
 | Watermelon | Multi | 3.000 LC | 18 menit | 3 buah | 10 | 10 menit | 965 LC/buah |
@@ -424,7 +424,7 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
 #### Balancing tanaman Mystic (D-083, diperbarui D-109)
 
-| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
+| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Harga jual/unit |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Starflower | Multi | 250.000 LC | 90 min | 1 bunga | 12 | 25 min | 43.350 LC/bunga |
 | Aurora Rose | Multi | 300.000 LC | 100 min | 1 bunga | 12 | 30 min | 51.500 LC/bunga |
@@ -432,7 +432,7 @@ Balancing ini disetujui untuk konsep, bukan spec implementasi.
 
 #### Balancing tanaman Legendary (D-082, diperbarui D-109)
 
-| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Jual/Buah |
+| Tanaman | Pola panen | Bibit | Tumbuh awal | Hasil/Panen | Total panen | Regrow | Harga jual/unit |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Wisteria | Multi | 10.000 LC | 45 menit | 6 bunga | 8 | 15 menit | 1.850 LC/bunga |
 | Sakura | Multi | 5.000 LC | 60 menit | 10 bunga | 8 | 20 menit | 1.375 LC/bunga |
