@@ -1,3 +1,27 @@
+## 2026-12-06 · ChatGPT Website -> Pemilik (Evolusi Tempest dari Whirlwind)
+- Selesai:
+  - Pemilik menetapkan Tempest sebagai evolusi dari Whirlwind.
+  - D-111 mencatat Tempest menggantikan Whirlwind, dengan peluang 8% per buah per dampak Tornado.
+  - Roll Tempest hanya dilakukan jika buah sudah memiliki Whirlwind sebelum dampak Tornado yang dievaluasi; Whirlwind yang baru diperoleh pada dampak yang sama tidak langsung berevolusi.
+  - Menyelaraskan GDD ke v3.61, DECISIONS, README, Mutation Database, dan PRD Summer.
+  - Mengoreksi interpretasi ekonomi: Whirlwind + Tempest tidak dapat dimiliki bersamaan dan tidak menghasilkan Total Mutation Value +10,0; Tempest menggantikan nilai Whirlwind.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.61)
+  - docs/DECISIONS.md (D-111)
+  - docs/design/MUTATION_DATABASE.md
+  - docs/design/PRD_SUMMER.md
+  - docs/HANDOFF.md
+- Status: Perubahan diajukan melalui branch `design/summer-tempest-evolution-d111` dan Pull Request; menunggu tinjauan pemilik. Tidak ada perubahan langsung ke `main`.
+- Spec READY untuk dikerjakan: tidak ada. FEAT-001 dan FEAT-002 tetap DRAFT.
+- Pertanyaan terbuka:
+  - Audit expected value dan dampak kombinasi Mutation Summer terhadap ekonomi tanaman dan inflasi Life Coin.
+  - Audit lengkap peluang, mekanisme, serta efek gameplay Summer sebelum spec implementasi dibuat.
+  - Nilai Mutation Autumn dan Winter.
+- Asumsi yang perlu dicek: Tidak ada asumsi baru di luar urutan evaluasi evolusi yang dicatat eksplisit pada D-111.
+
+---
+
 ## 2026-12-06 · ChatGPT Website -> Pemilik / Codex (Koreksi hasil per panen tanaman)
 - Selesai:
   - Menambahkan D-109 untuk memperbarui hasil per panen: Mint 6 daun, Lavender 5 bunga, Peony 3 bunga, Firefly Mushroom 3 buah, Wisteria 6 bunga, Sakura 10 bunga, dan Stardust Willow 6 bunga.
