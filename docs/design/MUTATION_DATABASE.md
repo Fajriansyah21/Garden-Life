@@ -171,7 +171,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Thunderstorm | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
 | Thunderstorm | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
 | Thunderstorm | Shocked | Guaranteed Grant | 100% saat terkena sambaran | +4,0 | Diberikan kepada buah pada tanaman yang terkena sambaran |
-| Thunderstorm | Charged | Evolution | 15% per buah per sambaran | +6,0 | Shocked → Charged; Charged menggantikan Shocked. Interpretasi draft: buah harus sudah memiliki Shocked sebelum sambaran yang sedang dievaluasi |
+| Thunderstorm | Charged | Evolution | 15% per buah per sambaran lanjutan | +6,0 | Hanya roll jika buah sudah memiliki Shocked sebelum sambaran; Charged menggantikan Shocked dan permanen (D-127) |
 
 ### 9.1 Identitas Mutation Wet · D-122
 
@@ -258,7 +258,7 @@ Rarity Rare tidak mengubah peluang roll, Mutation Value, atau rumus harga jual. 
 | Chance | Guaranteed Grant 100% pada buah di tanaman yang terkena sambaran petir (D-094) |
 | Source | Sambaran petir Thunderstorm (D-093/D-094) |
 | Eligibility | Mengikuti aturan universal D-084; pemberian langsung saat terkena sambaran mengikuti pengecualian grant langsung |
-| Evolution | Shocked → Charged; aturan peluang dan urutan evaluasi belum direkonsiliasi dan tidak diubah oleh D-126 |
+| Evolution | Shocked → Charged; 15% per buah per sambaran lanjutan jika Shocked sudah dimiliki sebelum sambaran; Charged permanen setelah berhasil (D-127) |
 
 Rarity Epic tidak mengubah peluang pemberian, Mutation Value, atau rumus harga jual. Visual harus terbaca sebagai dampak listrik langsung, bukan energi yang tersimpan seperti Charged. Detail material, ketebalan garis, penempatan per model buah, intensitas warna, dan optimasi merupakan pekerjaan art/technical implementation.
 
@@ -266,7 +266,7 @@ Rarity Epic tidak mengubah peluang pemberian, Mutation Value, atau rumus harga j
 
 1. **Flooded pada Thunderstorm dicatat sebagai sumber aktif dalam draft ini**, dengan peluang 1%/tick dan operasi evolusi Wet → Flooded. Ini memperluas sumber Flooded dari aturan D-087/D-094 yang sebelumnya membatasi evolusi pada Rainy. Perubahan ini belum menggantikan keputusan lama.
 2. Flooded tetap tercatat pada Rainy sesuai baseline sebelumnya. Dengan demikian, draft ini mencatat Rainy **dan** Thunderstorm sebagai sumber evolusi Flooded.
-3. **Charged dicatat sebagai Evolution dari Shocked**, dengan peluang 15% per buah per sambaran. Karena pemilik menyebut Charged terjadi saat tersambar petir lagi, interpretasi draft mensyaratkan Shocked sudah dimiliki sebelum sambaran yang memicu roll Charged. Ini berbeda dari aturan D-094/PRD lama yang melakukan roll Charged pada sambaran yang sama saat Shocked diberikan.
+3. **Charged mengikuti D-127:** buah harus sudah memiliki Shocked sebelum sambaran petir yang sedang dievaluasi. Sambaran pertama yang memberikan Shocked tidak melakukan roll Charged. Pada setiap sambaran lanjutan yang mengenai buah ber-Shocked, dilakukan roll Charged 15% per buah per sambaran. Jika gagal, buah tetap Shocked dan dapat mencoba lagi pada sambaran berikutnya. Jika berhasil, Charged menggantikan Shocked dan menjadi permanen; sambaran berikutnya tidak mengubah atau me-roll ulang Charged. Aturan ini menggantikan timing roll lama pada D-094/D-101.
 4. Pada evolusi per tick, buah harus sudah memiliki Mutation asal sebelum evaluasi tick berjalan. Buah yang baru memperoleh Mutation asal pada tick yang sama tidak langsung berevolusi pada tick tersebut, mengikuti pola urutan evaluasi D-094.
 5. Mutation Value mengikuti angka Spring yang sudah tercatat pada D-101–D-103. Tabel ini tidak mengubah rumus harga jual.
 6. Roster ini adalah catatan draft dari arahan pemilik, bukan keputusan baru. D-087 dan D-094 tetap tercatat sampai pemilik menyetujui keputusan pengganti secara eksplisit.
