@@ -49,7 +49,7 @@ Catatan:
 - Fall, Shiny, dan Prismatic tidak memberikan efek gameplay tambahan. Rarity dan identitas visualnya mengikuti D-118. Rarity tidak mengubah peluang roll atau Mutation Value.
 - Ketiga Mutation mengikuti eligibility universal D-084 tanpa syarat khusus jenis tanaman, ukuran buah, atau Mutation lain. Roll alami dimulai saat buah spawn dan berhenti saat dipanen/dihapus; Greenhouse tetap kebal terhadap Mutation cuaca.
 - Ilustrasi jika satu buah eligible mengalami 20 roll independen pada cuaca sumber yang sama: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya jika buah sudah memiliki Wet sebelum semua evaluasi dan tetap eligible. Ini bukan peluang universal dan tidak dikalikan dengan bobot cuaca.
-- **Prismatic Mutation berbeda dari Variant Rainbow.** Prismatic dicatat sebagai Mutation dan tidak boleh memakai Variant Factor Rainbow. Visual dan ekonomi keduanya harus dibedakan sebelum balancing.
+- **Prismatic Mutation berbeda dari Variant Rainbow.** Prismatic dicatat sebagai Mutation dan tidak boleh memakai Variant Factor Rainbow. Visualnya memakai spektrum warna bergerak, tetapi tidak boleh menggunakan penyajian yang membuatnya disalahartikan sebagai Variant Rainbow. Audit ekonomi gabungan tetap diperlukan.
 - Chill tidak termasuk roster Autumn. Tidak ada roll Chill pada Autumn.
 
 ## 5. Leaf Accumulation
