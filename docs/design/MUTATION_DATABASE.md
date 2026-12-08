@@ -244,7 +244,25 @@ Rarity Uncommon tidak mengubah peluang roll, Mutation Value, atau rumus harga ju
 
 Rarity Rare tidak mengubah peluang roll, Mutation Value, atau rumus harga jual. Dense Mist harus jelas lebih pekat daripada Thin Mist Hazy, tetapi bentuk dasar buah tetap dikenali. Hindari droplets, water coating, atau pantulan basah. Detail material, transparansi, intensitas visual per model buah, dan optimasi merupakan pekerjaan art/technical implementation.
 
-### 9.5 Catatan interpretasi dan konflik yang harus direkonsiliasi
+### 9.5 Identitas Mutation Shocked · D-126
+
+| Field | Nilai |
+|---|---|
+| Rarity | Epic |
+| Visual Identity | Yellow Electric Arcs: beberapa garis kilatan listrik kecil bercabang berwarna kuning menempel pada permukaan buah |
+| Visual Treatment | Kilatan berukuran kecil dan tersebar; bentuk dasar buah tetap mudah dikenali; warna utama kuning terang, bagian pusat boleh mendekati putih |
+| Visual Motion | Statis |
+| Animation / Particles | Tidak ada animasi gerakan, kedipan, partikel, atau efek listrik tambahan |
+| Gameplay Effect | None; tidak mengubah atribut gameplay |
+| Mutation Value | +4,0 (D-101) |
+| Chance | Guaranteed Grant 100% pada buah di tanaman yang terkena sambaran petir (D-094) |
+| Source | Sambaran petir Thunderstorm (D-093/D-094) |
+| Eligibility | Mengikuti aturan universal D-084; pemberian langsung saat terkena sambaran mengikuti pengecualian grant langsung |
+| Evolution | Shocked → Charged; aturan peluang dan urutan evaluasi belum direkonsiliasi dan tidak diubah oleh D-126 |
+
+Rarity Epic tidak mengubah peluang pemberian, Mutation Value, atau rumus harga jual. Visual harus terbaca sebagai dampak listrik langsung, bukan energi yang tersimpan seperti Charged. Detail material, ketebalan garis, penempatan per model buah, intensitas warna, dan optimasi merupakan pekerjaan art/technical implementation.
+
+### 9.6 Catatan interpretasi dan konflik yang harus direkonsiliasi
 
 1. **Flooded pada Thunderstorm dicatat sebagai sumber aktif dalam draft ini**, dengan peluang 1%/tick dan operasi evolusi Wet → Flooded. Ini memperluas sumber Flooded dari aturan D-087/D-094 yang sebelumnya membatasi evolusi pada Rainy. Perubahan ini belum menggantikan keputusan lama.
 2. Flooded tetap tercatat pada Rainy sesuai baseline sebelumnya. Dengan demikian, draft ini mencatat Rainy **dan** Thunderstorm sebagai sumber evolusi Flooded.
