@@ -2481,6 +2481,28 @@ Entri terbaru di paling atas.
   - D-119 tidak menetapkan cuaca pertama saat Autumn dimulai, aturan event, atau transisi musim/Soft Transition.
   - Tidak ada perubahan pada peluang Mutation, Mutation Value, ekonomi, scope Vertical Slice, atau status spec. FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
 - Hal yang belum diputuskan:
-  - Cuaca awal saat Autumn dimulai dan aturan pemilihan cuaca pada batas transisi musim.
   - Apakah event cuaca khusus akan ditambahkan ke Autumn; belum ada event khusus yang ditetapkan.
+  - Bagaimana pemilihan cuaca pada batas transisi musim/Soft Transition.
   - Apakah scheduler musim lain akan menggunakan algoritme yang sama; D-119 hanya berlaku untuk Autumn.
+
+
+### D-120 · Cuaca awal Autumn adalah Sunny
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Cuaca awal Autumn yang belum ditetapkan pada D-119. Seluruh bobot, peluang, dan durasi episode D-117 serta scheduler episode berikutnya D-119 tetap berlaku.
+- Konteks: Autumn membutuhkan kondisi cuaca awal yang deterministik agar awal musim memiliki keadaan yang konsisten pada seluruh server.
+- Keputusan:
+  - Saat kalender memasuki musim Autumn, cuaca aktif pertama ditetapkan sebagai **Sunny**.
+  - Episode Sunny pertama berlangsung selama **10 menit atau 20 tick**, sama seperti durasi episode Autumn lainnya pada D-117.
+  - Setelah episode Sunny pertama selesai, scheduler memilih cuaca berikutnya menggunakan Weighted Random independen sesuai D-119.
+  - Pemilihan episode setelah Sunny pertama tetap menggunakan rentang 1–100 D-119 tanpa filter atau reroll; Sunny dapat terpilih kembali, termasuk muncul berturut-turut.
+  - D-120 hanya menetapkan cuaca pembuka Autumn. Keputusan ini tidak menetapkan event khusus, perilaku scheduler pada transisi Autumn ke Winter/Soft Transition, atau algoritme scheduler musim lain.
+- Dampak:
+  - Semua server memulai Autumn dengan kondisi cuaca yang sama, yaitu Sunny, selama satu episode penuh.
+  - Setelah episode pembuka, variasi cuaca mengikuti distribusi bobot D-117 melalui scheduler D-119.
+  - Tidak ada perubahan peluang Mutation, Mutation Value, ekonomi, scope Vertical Slice, atau status spec. FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Hal yang belum diputuskan:
+  - Apakah Autumn memiliki event cuaca khusus.
+  - Bagaimana pemilihan cuaca pada transisi musim/Soft Transition, termasuk akhir Autumn menuju Winter.
+  - Apakah scheduler musim lain menggunakan algoritme yang sama.
