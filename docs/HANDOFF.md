@@ -1,3 +1,36 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Scheduler cuaca Autumn D-119)
+- Selesai:
+  - Pemilik menyetujui Weighted Random independen untuk setiap pemilihan episode Autumn.
+  - Setiap episode selesai, scheduler mengambil bilangan bulat acak seragam 1–100 dan memetakan rentang sesuai bobot D-117.
+  - Cuaca yang sama boleh muncul berturut-turut; tidak ada filter atau reroll berdasarkan cuaca sebelumnya.
+  - Durasi setiap episode tetap 10 menit / 20 tick.
+  - D-119 ditambahkan; GDD diperbarui ke v3.69; README, PRD Autumn, Mutation Database, dan Shared Weather Spec diselaraskan.
+- File pada proposal PR:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.69)
+  - docs/DECISIONS.md (D-119)
+  - docs/design/PRD_AUTUMN.md
+  - docs/design/MUTATION_DATABASE.md
+  - docs/design/SHARED_WEATHER_SPEC.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan diajukan melalui branch `design/autumn-weather-scheduler-d119` dan Pull Request untuk ditinjau pemilik.
+  - Belum ada perubahan pada main sampai PR digabungkan oleh pemilik.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Berikutnya:
+  - Tentukan cuaca awal Autumn dan perilaku scheduler pada batas transisi musim.
+  - Evaluasi apakah Autumn memerlukan event cuaca khusus.
+- Pertanyaan terbuka:
+  - Cuaca apa yang menjadi episode pertama saat Autumn dimulai?
+  - Apakah ada event khusus Autumn di luar tujuh cuaca roster reguler?
+  - Bagaimana pemilihan cuaca saat transisi musim/Soft Transition?
+- Asumsi / risiko:
+  - Persentase bobot adalah peluang tiap episode; frekuensi aktual dalam sampel terbatas dapat berbeda.
+  - D-119 hanya mengatur Autumn dan tidak mengubah scheduler musim lain.
+  - Pengulangan cuaca berturut-turut diizinkan.
+  
+---
+
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Identitas Mutation Autumn D-118)
 - Selesai:
   - Pemilik menyetujui rarity Fall **Epic**, Shiny **Uncommon**, dan Prismatic **Legendary**.

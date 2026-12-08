@@ -2449,3 +2449,38 @@ Entri terbaru di paling atas.
   - Tidak ada perubahan scope Vertical Slice dan tidak ada spec yang dinaikkan menjadi READY.
 - Hal yang belum diputuskan:
   - Algoritme scheduler global untuk Autumn, termasuk penerapan bobot pada pemilihan episode, pengulangan cuaca berturut-turut, cuaca awal, event, dan transisi musim/Soft Transition.
+
+
+### D-119 · Weighted Random scheduler cuaca Autumn
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Algoritme pemilihan episode Autumn dan aturan pengulangan cuaca yang belum ditetapkan pada D-117. D-117 tetap berlaku untuk roster, bobot, persentase, dan durasi episode.
+- Konteks: Pemilik menyetujui metode Weighted Random independen pada setiap pemilihan episode Autumn, tanpa larangan cuaca yang sama muncul berturut-turut.
+- Keputusan:
+  - Setiap kali episode cuaca Autumn yang sedang berjalan selesai, scheduler melakukan satu pemilihan baru menggunakan Weighted Random berdasarkan bobot D-117.
+  - Pemilihan setiap episode bersifat independen. Hasil pemilihan episode sebelumnya tidak mengubah bobot atau peluang pada pemilihan berikutnya.
+  - Implementasi konseptual: ambil satu bilangan bulat acak seragam dari 1 sampai 100, lalu petakan rentang berikut:
+    | Rentang hasil | Cuaca | Peluang |
+    |---|---|---:|
+    | 1–30 | Sunny | 30% |
+    | 31–50 | Cloudy | 20% |
+    | 51–65 | Windy | 15% |
+    | 66–80 | Rainy | 15% |
+    | 81–90 | Leaffall | 10% |
+    | 91–97 | Golden Hour | 7% |
+    | 98–100 | Rainbow | 3% |
+  - Tidak ada filter atau reroll berdasarkan cuaca yang baru saja selesai. Karena itu, cuaca yang sama **boleh muncul pada dua episode atau lebih secara berturut-turut**.
+  - Durasi setiap episode tetap 10 menit atau 20 tick sesuai D-117. Pemilihan baru dilakukan setelah episode aktif selesai; pemilihan tidak mengubah durasi episode.
+  - Cuaca tetap shared untuk seluruh plot dalam satu server, mengikuti fondasi Shared Weather yang sudah berlaku.
+  - D-119 hanya menetapkan scheduler untuk roster Autumn. Keputusan ini tidak otomatis mengubah scheduler Spring, Summer, Winter, atau menetapkan algoritme global lintas musim.
+- Dampak:
+  - Bobot D-117 menjadi peluang langsung pada setiap pemilihan episode Autumn, bukan target urutan atau kuota yang harus dipenuhi dalam rentang waktu tertentu.
+  - Dalam jumlah episode yang panjang, frekuensi aktual dapat berbeda dari persentase bobot karena hasil acak; tidak ada jaminan setiap cuaca muncul dalam sejumlah episode tertentu.
+  - Pengulangan cuaca yang sama tidak memerlukan pengecualian, kompensasi peluang, atau pemilihan ulang.
+  - D-119 tidak menetapkan cuaca pertama saat Autumn dimulai, aturan event, atau transisi musim/Soft Transition.
+  - Tidak ada perubahan pada peluang Mutation, Mutation Value, ekonomi, scope Vertical Slice, atau status spec. FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Hal yang belum diputuskan:
+  - Cuaca awal saat Autumn dimulai dan aturan pemilihan cuaca pada batas transisi musim.
+  - Apakah event cuaca khusus akan ditambahkan ke Autumn; belum ada event khusus yang ditetapkan.
+  - Apakah scheduler musim lain akan menggunakan algoritme yang sama; D-119 hanya berlaku untuk Autumn.

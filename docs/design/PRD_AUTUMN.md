@@ -1,6 +1,6 @@
 # PRD: Musim Autumn (Garden Life - First Release)
 
-**Status dokumen:** DRAFT · Parameter Autumn mengikuti D-112 sampai D-118  
+**Status dokumen:** DRAFT · Parameter Autumn mengikuti D-112 sampai D-119  
 **Terakhir diperbarui:** 2026-12-08
 
 ## 1. Tujuan
@@ -29,7 +29,9 @@ Aturan roster:
 - Roster Autumn tidak mencakup Drizzle, Misty, atau Frost.
 - Drizzle dan Misty tetap dapat digunakan sebagai definisi Shared Weather untuk musim lain. Keberadaannya di Shared Weather Spec tidak berarti keduanya muncul pada Autumn.
 - Bobot lama D-054 (35/20/15/10/8/7/5) tidak berlaku karena roster berubah. Bobot baru dan durasi seragam 10 menit disetujui melalui D-117.
-- D-117 menetapkan bobot dan durasi Autumn, tetapi tidak menetapkan algoritme scheduler global atau memastikan bobot diterapkan tanpa syarat pada setiap episode. Aturan tidak mengulang cuaca langsung dari D-048 bersifat khusus Spring sampai keputusan lintas musim menyatakan sebaliknya. Audit scheduler global masih terbuka.
+- Scheduler Autumn menggunakan Weighted Random independen setiap episode sesuai D-119. Setiap kali episode selesai, ambil satu bilangan bulat acak seragam 1–100 dan petakan ke bobot D-117: 1–30 Sunny; 31–50 Cloudy; 51–65 Windy; 66–80 Rainy; 81–90 Leaffall; 91–97 Golden Hour; 98–100 Rainbow.
+- Tidak ada filter atau reroll berdasarkan cuaca sebelumnya. Cuaca yang sama boleh muncul berturut-turut. Bobot merupakan peluang pada setiap pemilihan episode, bukan kuota atau urutan yang harus dipenuhi.
+- D-119 hanya berlaku untuk Autumn. Cuaca pertama saat Autumn dimulai, event khusus, dan pemilihan cuaca pada transisi musim/Soft Transition masih belum ditetapkan. Scheduler musim lain tidak otomatis mengikuti aturan ini.
 - 1 tick = 30 detik, mengikuti sistem waktu yang sudah berlaku.
 - Setiap episode cuaca berdurasi 10 menit = 20 tick (1 tick = 30 detik). Peluang Mutation tetap di-roll per buah eligible per tick saat cuaca sumber aktif; bobot cuaca bukan multiplier peluang Mutation.
 
@@ -101,4 +103,5 @@ Catatan:
 10. Sistem Leaf Accumulation tetap konsisten dengan aturan yang dipertahankan.
 11. Tidak ada mekanik tanaman mati, poin kompos tanaman mati, atau Revive Robux yang tersisa sebagai aturan aktif.
 12. Tidak ada spec yang dinaikkan menjadi READY.
-13. Scheduler global dan penerapan aturan Spring ke Autumn tidak diasumsikan; aturan yang belum ditetapkan tetap ditandai terbuka.
+13. Scheduler Autumn mengikuti Weighted Random independen D-119; cuaca yang sama boleh muncul berturut-turut.
+14. Cuaca awal Autumn, event khusus, dan pemilihan pada transisi musim/Soft Transition tetap ditandai belum diputuskan.
