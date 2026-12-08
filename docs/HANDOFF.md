@@ -1,3 +1,30 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Balancing Peluang dan Rarity Mutation Winter D-115)
+- Selesai:
+  - Pemilik menyetujui peluang baseline dan rarity tier seluruh Mutation Winter melalui D-115.
+  - Snow: 2,5%/tick (Common); Rosy: 0,75%/tick (Rare); Chill: 1,0%/tick (Uncommon); Icicle: 0,5%/tick (Epic); Glacial: 0,1%/tick (Legendary).
+  - Chill 1,0%/tick yang sebelumnya ASUMSI pada D-114 kini menjadi keputusan final.
+  - Peluang kumulatif ilustratif untuk 20 roll independen: Snow 39,73%; Rosy 13,99%; Chill 18,21%; Icicle 9,54%; Glacial 1,98%. Ini bukan penetapan durasi cuaca.
+  - GDD diperbarui ke v3.65; README, Mutation Database, dan PRD Winter diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.65)
+  - docs/DECISIONS.md (D-115)
+  - docs/design/MUTATION_DATABASE.md
+  - docs/design/PRD_WINTER.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan diajukan melalui branch `design/winter-mutation-probabilities-d115` dan Pull Request untuk ditinjau pemilik.
+  - Tidak ada perubahan langsung ke `main`.
+  - FEAT-001 dan FEAT-002 tetap DRAFT. Tidak ada spec READY.
+- Pertanyaan terbuka:
+  - Mutation Value, visual identity, dan efek gameplay Winter.
+  - Bobot cuaca dan durasi episode Winter.
+  - Rekonsiliasi roster cuaca PRD Winter yang masih memuat Heavy Snow dan belum memuat Alpenglow.
+- Asumsi yang perlu dicek:
+  - Peluang kumulatif ilustratif memakai 20 roll independen per buah yang belum memiliki Mutation terkait; durasi 20 tick bukan aturan yang ditetapkan.
+
+---
+
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Cadence Mutation Winter dan Glacial D-114)
 - Selesai:
   - Pemilik menyetujui bahwa Snow, Rosy, Chill, Icicle, dan Glacial menggunakan Continuous Roll setiap tick selama cuaca sumber aktif.
