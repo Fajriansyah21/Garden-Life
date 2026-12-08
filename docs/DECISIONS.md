@@ -2549,3 +2549,24 @@ Entri terbaru di paling atas.
   - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, atau aturan evolusi.
 - Hal yang belum diputuskan:
   - Detail teknis implementasi visual seperti ukuran/penempatan droplet per model buah dan kebutuhan optimasi aset; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
+
+
+### D-123 · Rarity, visual identity, dan efek gameplay Mutation Flooded
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Audit identitas Mutation Spring dilanjutkan dari Wet ke Flooded. Pemilik menyetujui arah visual Water Coating yang menutupi seluruh permukaan buah.
+- Keputusan:
+  - Rarity Mutation **Flooded** adalah **Uncommon**.
+  - Flooded **tidak memiliki efek gameplay**. Flooded tidak mengubah pertumbuhan, produksi buah, ukuran buah, WaterLevel, atau atribut gameplay tanaman/buah lainnya.
+  - Visual identity Flooded adalah **Water Coating**: lapisan air bening/transparan yang menutupi **seluruh permukaan buah**.
+  - Lapisan harus tetap transparan sehingga warna dan tekstur asli buah terlihat jelas.
+  - Lapisan memiliki pantulan/cahaya basah yang lebih kuat daripada droplets Mutation Wet, tetapi tidak boleh membuat buah terlihat berlendir, busuk, atau berubah material menjadi gel.
+  - Visual bersifat **statis**. Tidak ada gerakan mengalir, tetesan jatuh, ripple, animasi, atau partikel tambahan.
+  - Keputusan ini tidak mengubah sumber Flooded yang aktif, peluang baseline, eligibility, aturan evolusi Wet → Flooded, atau Mutation Value +2,5. Parameter tersebut tetap mengikuti D-084, D-087, D-088, D-094, dan D-101.
+- Dampak:
+  - GDD dan Mutation Database mencatat Flooded sebagai Uncommon, tanpa efek gameplay, dengan lapisan air transparan statis pada seluruh permukaan buah.
+  - PRD Spring tetap DRAFT; keputusan ini tidak menaikkan status PRD atau spec fitur menjadi READY.
+  - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, atau aturan evolusi.
+- Hal yang belum diputuskan:
+  - Detail teknis implementasi material, intensitas refleksi, dan optimasi visual per model buah; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
