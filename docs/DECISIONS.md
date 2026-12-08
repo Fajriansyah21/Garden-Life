@@ -2590,3 +2590,25 @@ Entri terbaru di paling atas.
   - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, eligibility, atau aturan evolusi.
 - Hal yang belum diputuskan:
   - Detail teknis implementasi seperti material kabut, transparansi, intensitas visual per model buah, dan optimasi aset; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
+
+
+### D-125 · Rarity, visual identity, dan efek gameplay Mutation Foggy
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Audit identitas Mutation Spring dilanjutkan ke Foggy sebagai evolusi Hazy. Sumber, peluang evolusi, dan Mutation Value Foggy telah tercatat pada D-091, D-094, dan D-102. Rarity, detail visual, efek gameplay, serta animasi Foggy perlu dipastikan.
+- Keputusan:
+  - Rarity Mutation **Foggy** adalah **Rare**.
+  - Foggy **tidak memiliki efek gameplay**. Foggy tidak mengubah pertumbuhan, produksi buah, ukuran buah, WaterLevel, atau atribut gameplay tanaman/buah lainnya.
+  - Visual identity Foggy adalah **Dense Mist**: kabut putih/abu-abu tebal yang menyelimuti seluruh buah.
+  - Siluet atau bentuk dasar buah harus tetap dapat dikenali, tetapi warna dan tekstur aslinya tampak samar/teredam oleh kepadatan kabut.
+  - Dense Mist harus tampak jauh lebih pekat daripada Thin Mist milik Hazy.
+  - Foggy tidak menggunakan lapisan air, droplets, atau pantulan basah seperti Wet/Flooded.
+  - Visual bersifat **statis**. Tidak ada animasi gerakan kabut, partikel, efek berkedip, atau gerakan tambahan.
+  - Keputusan ini tidak mengubah sumber Foggy (evolusi Hazy selama Misty), peluang evolusi 1,0% per buah per tick, aturan penggantian Hazy oleh Foggy, eligibility universal, atau Mutation Value +3,5. Parameter tersebut tetap mengikuti D-084, D-091, D-094, dan D-102.
+- Dampak:
+  - GDD, PRD Spring, dan Mutation Database mencatat Foggy sebagai Rare, tanpa efek gameplay, dengan Dense Mist statis tanpa animasi.
+  - PRD Spring tetap DRAFT; keputusan ini tidak menaikkan status PRD atau spec fitur menjadi READY.
+  - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, eligibility, atau aturan evolusi.
+- Hal yang belum diputuskan:
+  - Detail teknis implementasi material kabut, tingkat transparansi, intensitas visual per model buah, dan optimasi aset; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
