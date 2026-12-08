@@ -212,7 +212,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 
 ## 11. Roster Mutation Autumn · Revisi D-112
 
- > **Status:** roster mengikuti D-112; peluang dan Mutation Value mengikuti D-113; bobot serta durasi episode cuaca Autumn mengikuti D-117. Rarity, visual identity, efek gameplay, eligibility khusus Shiny/Prismatic, dan scheduler global tetap BELUM DIPUTUSKAN.
+ > **Status:** roster mengikuti D-112; peluang dan Mutation Value mengikuti D-113; bobot serta durasi episode mengikuti D-117; rarity, visual identity, efek gameplay, dan eligibility mengikuti D-118. Scheduler global tetap BELUM DIPUTUSKAN.
 
 | Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Status / syarat |
 |---|---|---|---:|---:|---|
@@ -221,9 +221,9 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Windy | Tidak ada | - | - | - | - |
 | Rainy | Wet | Continuous Roll | 2,5%/tick | +1,5 | Wet universal; per buah eligible |
 | Rainy | Flooded | Evolution | 2,5%/tick | +2,5 | Wet → Flooded; buah harus sudah memiliki Wet sebelum tick; Flooded menggantikan Wet |
-| Leaffall | Fall | Continuous Roll | 0,5%/tick | +3,5 | Per buah eligible |
-| Golden Hour | Shiny | Continuous Roll | 1,0%/tick | +4,0 | Rarity, visual, efek, dan eligibility khusus belum ditetapkan |
-| Rainbow | Prismatic | Continuous Roll | 0,25%/tick | +6,0 | Mutation, bukan Variant Rainbow; tidak memakai Variant Factor Rainbow |
+| Leaffall | Fall | Continuous Roll | 0,5%/tick | +3,5 | Epic; tanpa efek gameplay; detail daun tembaga/amber; eligibility D-084 |
+| Golden Hour | Shiny | Continuous Roll | 1,0%/tick | +4,0 | Uncommon; tanpa efek gameplay; kilau keemasan hangat; eligibility D-084 |
+| Rainbow | Prismatic | Continuous Roll | 0,25%/tick | +6,0 | Legendary; tanpa efek gameplay; spektrum bergerak; Mutation, bukan Variant Rainbow; eligibility D-084 |
 
 ### 11.1 Penghapusan dan batas cakupan
 - Drizzle, Misty, dan Frost bukan bagian roster Autumn berdasarkan D-112. Drizzle/Misty tetap dapat menjadi Shared Weather untuk musim lain.
@@ -232,7 +232,9 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 - Klasifikasi toleransi dingin global tetap dipertahankan untuk Winter sesuai D-071.
 - Bobot lama D-054 tidak berlaku. Bobot dan durasi episode Autumn ditetapkan melalui D-117; semua cuaca berdurasi 10 menit (20 tick). D-117 tidak menetapkan algoritme scheduler, aturan no-repeat, event, atau transisi musim.
 - Peluang baseline dan Mutation Value Autumn mengikuti D-113. Ilustrasi 20 roll independen: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya jika buah sudah memiliki Wet sebelum semua 20 evaluasi dan tetap eligible. Angka ini tidak mencakup peluang episode cuaca terpilih.
-- Shiny dan Prismatic menggunakan Continuous Roll per tick. Rarity, visual identity, efek gameplay, dan eligibility khusus keduanya tetap belum ditetapkan.
+- Fall, Shiny, dan Prismatic tidak memberikan efek gameplay tambahan. Rarity serta visual identity mengikuti D-118: Fall Epic dengan detail daun tembaga/amber; Shiny Uncommon dengan kilau keemasan hangat; Prismatic Legendary dengan spektrum warna bergerak.
+- Ketiganya mengikuti eligibility universal D-084 tanpa syarat khusus. Roll alami dimulai saat buah spawn dan berhenti saat buah dipanen/dihapus; Greenhouse tetap kebal terhadap Mutation cuaca.
+- Rarity tier tidak mengubah peluang roll, Mutation Value, atau rumus harga jual.
 - Prismatic adalah Mutation, bukan Variant Rainbow, dan tidak menggunakan Variant Factor Rainbow.
 - Urutan evaluasi Wet/Flooded mengikuti D-094: Wet yang baru diperoleh pada tick berjalan tidak langsung eligible untuk evolusi Flooded pada tick yang sama.
 
@@ -275,7 +277,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Efek gameplay seluruh Mutation | Belum diaudit |
 | Rekonsiliasi PRD dan Shared Weather Spec | Pekerjaan lanjutan |
 
-**Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Peluang dan Mutation Value Autumn telah ditetapkan melalui D-113. Winter: cadence Continuous Roll dan peluang Glacial 0,1%/tick ditetapkan melalui D-114; peluang baseline dan rarity ditetapkan melalui D-115; Mutation Value ditetapkan melalui D-116. Visual, efek, serta bobot/durasi cuaca masih memerlukan audit.
+**Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Peluang dan Mutation Value Autumn telah ditetapkan melalui D-113; rarity, visual identity, efek gameplay, dan eligibility Fall/Shiny/Prismatic ditetapkan melalui D-118. Winter: cadence Continuous Roll dan peluang Glacial 0,1%/tick ditetapkan melalui D-114; peluang baseline dan rarity ditetapkan melalui D-115; Mutation Value ditetapkan melalui D-116. Visual, efek, serta bobot/durasi cuaca masih memerlukan audit.
 
 
 ### 11.2 Distribusi cuaca dan peluang ilustratif (D-117)
