@@ -2423,3 +2423,33 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
   - Rarity, visual identity, efek gameplay, dan animasi Shocked.
 - Asumsi yang perlu dicek:
   - Tidak ada perubahan sumber Misty, peluang evolusi Foggy 1,0% per buah per tick, eligibility, aturan evolusi Hazy → Foggy, atau Mutation Value Foggy +3,5. Parameter tetap mengikuti D-084, D-091, D-094, dan D-102.
+
+---
+
+## 2026-12-08 · ChatGPT Website -> Pemilik (Audit Mutation Shocked D-126)
+- Selesai:
+  - Pemilik menetapkan Rarity Shocked = Epic.
+  - Shocked tidak memiliki efek gameplay.
+  - Visual Shocked menggunakan Yellow Electric Arcs: beberapa garis kilatan listrik kecil bercabang berwarna kuning yang menempel pada permukaan buah; bentuk buah tetap mudah dikenali.
+  - Kilatan bersifat statis tanpa animasi, kedipan, atau partikel tambahan.
+  - Sumber sambaran, pemberian 100%, eligibility, dan Mutation Value +4,0 tidak diubah.
+  - D-126 ditambahkan secara append-only dan dokumen utama diselaraskan langsung pada branch `main`.
+- File diubah:
+  - `README.md`
+  - `docs/02_GAME_DESIGN_DOCUMENT.md` (v3.76)
+  - `docs/DECISIONS.md` (D-126)
+  - `docs/design/PRD_SPRING.md`
+  - `docs/design/MUTATION_DATABASE.md`
+  - `docs/HANDOFF.md`
+- Status:
+  - Catatan desain D-126 berada di `main`.
+  - PRD Spring dan Mutation Database tetap DRAFT.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+- Berikutnya:
+  - Lanjutkan audit identitas Mutation Spring berikutnya setelah Shocked.
+  - Rekonsiliasi aturan evolusi Shocked → Charged melalui pembahasan terpisah sebelum aturan implementasi dianggap final.
+- Pertanyaan terbuka:
+  - Identitas Mutation Spring berikutnya.
+  - Urutan evaluasi dan peluang Charged pada sambaran yang memberikan Shocked atau sambaran berikutnya.
+- Asumsi yang perlu dicek:
+  - Tidak ada perubahan pada sumber Thunderstorm, pemberian Shocked 100% saat tanaman tersambar, eligibility universal, atau Mutation Value +4,0; tetap mengikuti D-084, D-093, D-094, dan D-101.
