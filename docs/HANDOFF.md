@@ -1,3 +1,28 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Mutation Value Winter D-116)
+- Selesai:
+  - Pemilik menyetujui Mutation Value Winter: Snow +1,5; Chill +2,5; Rosy +3,5; Icicle +4,5; Glacial +6,0.
+  - Nilai mengikuti model aditif D-101 dan tidak mengubah peluang baseline/rarity D-115.
+  - Total kelima Mutation Winter jika dimiliki bersamaan adalah +18,0 sebelum Variant Factor.
+  - D-116 ditambahkan dan GDD diperbarui ke v3.66; README, Mutation Database, dan PRD Winter diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.66)
+  - docs/DECISIONS.md (D-116)
+  - docs/design/MUTATION_DATABASE.md
+  - docs/design/PRD_WINTER.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan disiapkan pada branch `design/winter-mutation-values-d116` untuk diajukan melalui Pull Request.
+  - Tidak ada perubahan langsung ke `main`.
+  - FEAT-001 dan FEAT-002 tetap DRAFT. Tidak ada spec READY.
+- Pertanyaan terbuka:
+  - Audit ekonomi gabungan Mutation lintas musim dan potensi inflasi Life Coin.
+  - Visual identity dan efek gameplay Mutation Winter.
+  - Bobot cuaca dan durasi episode Winter.
+  - Rekonsiliasi roster cuaca PRD Winter yang masih memuat Heavy Snow dan belum memuat Alpenglow.
+
+---
+
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Balancing Peluang dan Rarity Mutation Winter D-115)
 - Selesai:
   - Pemilik menyetujui peluang baseline dan rarity tier seluruh Mutation Winter melalui D-115.
