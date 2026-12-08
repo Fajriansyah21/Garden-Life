@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.68 · **Terakhir diubah:** 2026-12-08
+**Versi:** 3.69 · **Terakhir diubah:** 2026-12-08
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -141,7 +141,7 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - Summer Shower dan Muggy dapat muncul secara normal tanpa memicu Tornado. Rantai Tornado (Heatwave → Summer Shower → Muggy → Tornado) tetap menjadi sistem pemicu terpisah.
 - Durasi: Sunny 20 menit; lainnya 10 menit. Tidak ada pengulangan cuaca yang sama berturut-turut.
 
-### Musim & cuaca Autumn (D-054 sebagaimana direvisi D-112, D-117, D-118)
+### Musim & cuaca Autumn (D-054 sebagaimana direvisi D-112, D-117, D-118, D-119)
 - Durasi Autumn tetap **30 hari in-game**.
 - Roster Autumn: Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow. Drizzle, Misty, dan Frost tidak termasuk roster; Chill bukan Mutation Autumn.
 - D-117 menyetujui bobot dan durasi episode Autumn berikut. Total bobot 100; setiap episode berlangsung 10 menit atau 20 tick (1 tick = 30 detik).
@@ -157,7 +157,8 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
   | Rainbow | 3 | 3% | 10 menit (20 tick) |
   | **Total** | **100** | **100%** | — |
 
-- Bobot lama D-054 tidak berlaku. D-117 menetapkan parameter Autumn saja; algoritme scheduler global, apakah bobot dipakai pada setiap episode, pengulangan cuaca berturut-turut, event, serta transisi musim/Soft Transition tetap mengikuti aturan global yang berlaku atau menunggu keputusan jika belum didefinisikan. Jangan menganggap aturan Spring otomatis berlaku lintas musim.
+- Bobot lama D-054 tidak berlaku. Scheduler Autumn memakai **Weighted Random independen pada setiap pemilihan episode** sesuai D-119. Ambil satu bilangan bulat acak seragam 1–100 dan petakan: 1–30 Sunny; 31–50 Cloudy; 51–65 Windy; 66–80 Rainy; 81–90 Leaffall; 91–97 Golden Hour; 98–100 Rainbow. Tidak ada filter atau reroll berdasarkan cuaca sebelumnya; cuaca yang sama boleh muncul berturut-turut. Bobot ini merupakan peluang pada setiap pemilihan, bukan kuota kemunculan dalam rentang episode tertentu.
+- D-119 hanya berlaku untuk scheduler Autumn. Cuaca awal Autumn, event khusus, dan aturan pemilihan pada transisi musim/Soft Transition masih BELUM DIPUTUSKAN. Jangan menganggap aturan Spring otomatis berlaku lintas musim.
 - Tabel Mutation Autumn:
 
   | Cuaca | Mutation | Mekanisme | Peluang baseline |
