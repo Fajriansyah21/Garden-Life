@@ -19,11 +19,11 @@ Autumn berlangsung 30 hari in-game. Identitas musim berfokus pada Cozy Harvest, 
 | Sunny | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
 | Cloudy | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
 | Windy | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rainy | Wet | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rainy | Flooded | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Leaffall | Fall | **0,5%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Golden Hour | Shiny | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rainbow | Prismatic | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Rainy | Wet | 2,5%/tick | BELUM DIPUTUSKAN | 2,5%/tick |
+| Rainy | Flooded | 2,5%/tick (Evolution) | BELUM DIPUTUSKAN | 2,5%/tick |
+| Leaffall | Fall | **0,5%/tick** | BELUM DIPUTUSKAN | **+3,5** |
+| Golden Hour | Shiny | **1,0%/tick** | BELUM DIPUTUSKAN | **+4,0** |
+| Rainbow | Prismatic | **0,25%/tick** | BELUM DIPUTUSKAN | **+6,0** |
 
 Aturan roster:
 - Roster Autumn tidak mencakup Drizzle, Misty, atau Frost.
@@ -92,8 +92,8 @@ Catatan:
 2. Roster Autumn hanya Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow.
 3. Drizzle, Misty, Frost, dan Chill tidak muncul sebagai cuaca/Mutation Autumn.
 4. Bobot cuaca dan durasi episode tetap ditandai BELUM DIPUTUSKAN sampai disetujui.
-5. Fall menggunakan baseline 0,5% per buah eligible per tick.
-6. Peluang Rainy Wet dan Flooded, Shiny, serta Prismatic tidak diberi angka hasil tebakan.
+5. Fall menggunakan baseline 0,5% per buah eligible per tick dan Mutation Value +3,5.
+6. Peluang baseline Autumn mengikuti D-113: Wet 2,5%/tick; Flooded 2,5%/tick sebagai evolusi bersyarat; Fall 0,5%/tick; Shiny 1,0%/tick; Prismatic 0,25%/tick.
 7. Prismatic Mutation tidak diperlakukan sebagai Variant Rainbow.
 8. Sistem Leaf Accumulation tetap konsisten dengan aturan yang dipertahankan.
 9. Tidak ada mekanik tanaman mati, poin kompos tanaman mati, atau Revive Robux yang tersisa sebagai aturan aktif.
