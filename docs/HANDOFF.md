@@ -13,6 +13,7 @@
   - docs/DECISIONS.md (D-128)
   - docs/design/PRD_SPRING.md
   - docs/design/MUTATION_DATABASE.md
+  - docs/design/SHARED_WEATHER_SPEC.md
   - docs/HANDOFF.md
 - Status:
   - Perubahan diterapkan langsung ke `main`.
