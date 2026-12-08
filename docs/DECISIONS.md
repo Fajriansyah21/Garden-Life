@@ -2420,8 +2420,6 @@ Entri terbaru di paling atas.
   - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
 - Hal yang belum diputuskan:
   - Algoritme scheduler global, aturan no-repeat, cuaca awal, event, serta transisi musim/Soft Transition untuk Autumn.
-  - Apakah diperlukan eligibility khusus Shiny/Prismatic.
-  - Algoritme scheduler global, peluang pemilihan yang kontekstual, larangan pengulangan langsung, cuaca awal, event, serta transisi musim/Soft Transition untuk Autumn.
   - Dampak ekonomi gabungan akumulasi Mutation lintas musim dan potensi inflasi Life Coin.
 
 
