@@ -2049,3 +2049,35 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
 - Asumsi yang perlu dicek:
   - Tidak ada angka baru selain Fall 0,5%/tick yang ditetapkan. Semua nilai yang belum ada dibiarkan BELUM DIPUTUSKAN.
   - Nilai Wet +1,5 dan Flooded +2,5 dicantumkan sebagai nilai Mutation universal yang sudah disetujui, bukan sebagai penetapan peluang Autumn.
+
+
+
+## 2026-12-08 · ChatGPT Website -> Pemilik (Balancing Mutation Autumn D-113)
+- Selesai:
+  - Pemilik menyetujui dan mencatat parameter Autumn melalui D-113.
+  - Rainy Wet: 2,5%/tick, Mutation Value +1,5.
+  - Rainy Flooded: evolusi Wet → Flooded, 2,5%/tick hanya jika Wet sudah dimiliki sebelum tick, Mutation Value +2,5; Flooded menggantikan Wet.
+  - Leaffall Fall: 0,5%/tick, Mutation Value +3,5.
+  - Golden Hour Shiny: Continuous Roll 1,0%/tick, Mutation Value +4,0.
+  - Rainbow Prismatic: Continuous Roll 0,25%/tick, Mutation Value +6,0; tetap Mutation, bukan Variant Rainbow.
+  - Urutan evaluasi Wet/Flooded mengikuti D-094; Wet yang baru diperoleh pada tick berjalan tidak langsung berevolusi pada tick yang sama.
+  - GDD diperbarui ke v3.63; README, Mutation Database, PRD Autumn, dan Shared Weather Spec diselaraskan.
+- File diubah:
+  - `README.md`
+  - `docs/02_GAME_DESIGN_DOCUMENT.md` (v3.63)
+  - `docs/DECISIONS.md` (D-113)
+  - `docs/design/MUTATION_DATABASE.md`
+  - `docs/design/PRD_AUTUMN.md`
+  - `docs/design/SHARED_WEATHER_SPEC.md`
+  - `docs/HANDOFF.md`
+- Status:
+  - Perubahan diajukan melalui branch `design/autumn-mutation-balancing-d113` dan Pull Request baru untuk ditinjau pemilik.
+  - D-112 tetap berlaku untuk roster Autumn; D-113 hanya melengkapi peluang baseline dan Mutation Value.
+  - FEAT-001 dan FEAT-002 tetap DRAFT. Tidak ada spec yang dinaikkan menjadi READY.
+- Pertanyaan terbuka:
+  - Bobot cuaca dan durasi episode Autumn.
+  - Rarity, visual identity, efek gameplay, dan eligibility khusus Shiny/Prismatic; rarity/visual/efek Fall juga belum lengkap.
+  - Audit ekonomi/expected value seluruh Mutation Autumn setelah durasi episode ditetapkan.
+- Asumsi yang perlu dicek:
+  - Peluang kumulatif belum dihitung sebagai aturan final karena durasi episode masing-masing cuaca belum ditetapkan.
+  - Roll per tick mengikuti fondasi 1 tick = 30 detik dan eligibilitas buah pada D-084.
