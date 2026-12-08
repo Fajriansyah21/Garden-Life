@@ -2416,10 +2416,38 @@ Entri terbaru di paling atas.
 - Dampak:
   - Untuk buah eligible yang berada dalam cuaca sumber selama 20 tick, peluang ilustratif setidaknya satu roll berhasil memakai rumus 1 - (1-p)^20: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya berlaku dalam ilustrasi dengan Wet sudah dimiliki sebelum semua evaluasi dan buah tetap eligible.
   - Peluang kumulatif tersebut mengasumsikan satu episode penuh dan bukan peluang universal per buah atau peluang cuaca terpilih. Bobot cuaca mengatur komposisi episode; roll Mutation berlangsung per buah eligible tiap tick ketika cuaca sumber aktif.
-  - Rarity, efek gameplay, visual identity, dan eligibility khusus Shiny/Prismatic tidak ditetapkan oleh keputusan ini.
+  - Parameter rarity, efek gameplay, visual identity, dan eligibility Shiny/Prismatic dilengkapi melalui D-118.
   - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
 - Hal yang belum diputuskan:
-  - Rarity tier, efek gameplay, dan visual identity Fall, Shiny, serta Prismatic.
+  - Algoritme scheduler global, aturan no-repeat, cuaca awal, event, serta transisi musim/Soft Transition untuk Autumn.
   - Apakah diperlukan eligibility khusus Shiny/Prismatic.
   - Algoritme scheduler global, peluang pemilihan yang kontekstual, larangan pengulangan langsung, cuaca awal, event, serta transisi musim/Soft Transition untuk Autumn.
   - Dampak ekonomi gabungan akumulasi Mutation lintas musim dan potensi inflasi Life Coin.
+
+
+### D-118 · Rarity, visual identity, efek, dan eligibility Mutation Autumn
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Parameter rarity, efek gameplay, visual identity, dan eligibility Fall, Shiny, serta Prismatic yang masih terbuka setelah D-112, D-113, dan D-117.
+- Konteks: Setelah sumber, peluang baseline, Mutation Value, bobot, dan durasi episode Autumn ditetapkan, pemilik menyetujui identitas serta aturan penerimaan tiga Mutation khusus Autumn.
+- Keputusan:
+  | Mutation | Rarity tier | Peluang baseline | Mutation Value | Efek gameplay | Identitas visual |
+  |---|---|---:|---:|---|---|
+  | Fall | **Epic** | 0,5%/tick | +3,5 | Tidak ada | Detail daun musim gugur berwarna tembaga dan amber pada buah |
+  | Shiny | **Uncommon** | 1,0%/tick | +4,0 | Tidak ada | Kilau keemasan hangat pada permukaan buah |
+  | Prismatic | **Legendary** | 0,25%/tick | +6,0 | Tidak ada | Spektrum warna bergerak pada buah; harus berbeda secara visual dari Variant Rainbow |
+  - Rarity tier merupakan klasifikasi kelangkaan/prestise Mutation. Rarity tidak mengubah peluang roll, Mutation Value, atau rumus harga jual.
+  - Ketiga Mutation tidak memberikan modifier gameplay, pertumbuhan, produksi, ukuran, atau atribut tanaman/buah lainnya. Dampak ekonomi hanya melalui Mutation Value dan rumus harga jual yang sudah berlaku pada D-101.
+  - Fall, Shiny, dan Prismatic mengikuti eligibility universal D-084 tanpa syarat khusus berdasarkan jenis tanaman, ukuran buah, atau Mutation lain yang sudah dimiliki.
+  - Buah eligible mengikuti periode roll alami D-084: mulai saat instance buah spawn dan berhenti ketika dipanen atau dihapus. Plot kosong tetap tidak melakukan catch-up roll.
+  - Greenhouse tetap kebal terhadap Mutation yang bersumber dari cuaca. Aturan umum batas 15 Mutation unik per buah, larangan duplikasi, dan pemisahan Mutation/Variant tetap berlaku.
+  - Prismatic tetap merupakan Mutation, bukan Variant Rainbow, dan tidak menggunakan Variant Factor Rainbow.
+  - D-118 melengkapi D-112/D-113/D-117 tanpa mengubah roster, peluang baseline, Mutation Value, bobot cuaca, atau durasi episode Autumn.
+- Dampak:
+  - Ketiga Mutation memberikan tujuan koleksi dan diferensiasi visual tanpa menambah kompleksitas modifier gameplay.
+  - Tidak ada source atau sink Life Coin baru. Nilai jual tetap mengikuti Mutation Value aditif D-101; audit dampak ekonomi gabungan Mutation lintas musim tetap diperlukan.
+  - Visual Prismatic harus menghindari penggunaan identitas/penyajian yang membuatnya disalahartikan sebagai Variant Rainbow.
+  - Tidak ada perubahan scope Vertical Slice dan tidak ada spec yang dinaikkan menjadi READY.
+- Hal yang belum diputuskan:
+  - Algoritme scheduler global untuk Autumn, termasuk penerapan bobot pada pemilihan episode, pengulangan cuaca berturut-turut, cuaca awal, event, dan transisi musim/Soft Transition.
