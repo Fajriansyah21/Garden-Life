@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.70 · **Terakhir diubah:** 2026-12-08
+**Versi:** 3.71 · **Terakhir diubah:** 2026-12-08
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -159,7 +159,7 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 
 - Bobot lama D-054 tidak berlaku. Scheduler Autumn memakai **Weighted Random independen pada setiap pemilihan episode** sesuai D-119. Ambil satu bilangan bulat acak seragam 1–100 dan petakan: 1–30 Sunny; 31–50 Cloudy; 51–65 Windy; 66–80 Rainy; 81–90 Leaffall; 91–97 Golden Hour; 98–100 Rainbow. Tidak ada filter atau reroll berdasarkan cuaca sebelumnya; cuaca yang sama boleh muncul berturut-turut. Bobot ini merupakan peluang pada setiap pemilihan, bukan kuota kemunculan dalam rentang episode tertentu.
 - Saat Autumn dimulai, episode pertama selalu **Sunny** selama 10 menit (20 tick) sesuai D-120. Setelah episode pembuka selesai, pemilihan kembali ke Weighted Random independen D-119; Sunny tetap dapat terpilih lagi.
-- D-119 dan D-120 hanya menetapkan scheduler Autumn dan cuaca pembukanya. Event khusus dan aturan pemilihan pada transisi musim/Soft Transition masih BELUM DIPUTUSKAN. Jangan menganggap aturan Spring otomatis berlaku lintas musim.
+- D-119 dan D-120 menetapkan scheduler Autumn dan cuaca pembukanya. Berdasarkan D-121, Autumn tidak memiliki event cuaca khusus di luar tujuh cuaca reguler pada First Release; Leaffall dan Leaf Accumulation tetap menjadi bagian identitas musim. Aturan pemilihan cuaca pada transisi musim/Soft Transition masih BELUM DIPUTUSKAN. Jangan menganggap aturan Spring otomatis berlaku lintas musim.
 - Tabel Mutation Autumn:
 
   | Cuaca | Mutation | Mekanisme | Peluang baseline |
