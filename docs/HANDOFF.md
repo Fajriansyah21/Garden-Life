@@ -1,3 +1,28 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Bobot & durasi cuaca Autumn D-117)
+- Selesai:
+  - Pemilik menyetujui bobot Autumn: Sunny 30, Cloudy 20, Windy 15, Rainy 15, Leaffall 10, Golden Hour 7, Rainbow 3 (total 100).
+  - Semua episode cuaca Autumn berdurasi 10 menit = 20 tick (1 tick = 30 detik).
+  - Peluang baseline dan Mutation Value D-113 tidak diubah. Peluang kumulatif 20 tick dicatat sebagai ilustrasi dengan prasyarat Flooded yang jelas.
+  - Analisis desain/ekonomi dan audit scheduler dibuat; rarity, efek, visual, eligibility khusus, dan aturan scheduler global tetap terbuka sebagai usulan/pertanyaan.
+  - D-117 ditambahkan; GDD diperbarui ke v3.67.
+- File pada proposal PR:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.67)
+  - docs/DECISIONS.md (D-117)
+  - docs/design/PRD_AUTUMN.md
+  - docs/design/MUTATION_DATABASE.md
+  - docs/design/SHARED_WEATHER_SPEC.md
+  - docs/design/ANALYSIS-001_autumn_weather_distribution.md
+- Status:
+  - Disiapkan pada branch `docs/autumn-weather-schedule-d117` untuk ditinjau pemilik melalui Pull Request; tidak di-merge.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada perubahan scope Vertical Slice.
+- Hal yang membutuhkan keputusan pemilik:
+  - Rarity, efek gameplay, dan visual identity Fall, Shiny, Prismatic; eligibility khusus Shiny/Prismatic jika diperlukan.
+  - Aturan scheduler global yang belum ditetapkan untuk Autumn: pemilihan setiap episode, pengulangan langsung, event, dan transisi/Soft Transition.
+  - Tinjau analisis ekonomi akumulasi Mutation lintas musim dan inflasi Life Coin.
+
+---
+
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Mutation Value Winter D-116)
 - Selesai:
   - Pemilik menyetujui Mutation Value Winter: Snow +1,5; Chill +2,5; Rosy +3,5; Icicle +4,5; Glacial +6,0.
