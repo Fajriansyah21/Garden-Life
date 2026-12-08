@@ -2570,3 +2570,23 @@ Entri terbaru di paling atas.
   - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, atau aturan evolusi.
 - Hal yang belum diputuskan:
   - Detail teknis implementasi material, intensitas refleksi, dan optimasi visual per model buah; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
+
+### D-124 · Rarity, visual identity, dan efek gameplay Mutation Hazy
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Audit identitas Mutation Spring dilanjutkan ke Hazy. Sumber, peluang baseline, Mutation Value, dan evolusi Hazy → Foggy telah tercatat pada D-092, D-094, D-101, dan D-102. Rarity, detail visual, efek gameplay, serta animasi Hazy perlu dipastikan.
+- Keputusan:
+  - Rarity Mutation **Hazy** adalah **Uncommon**.
+  - Hazy **tidak memiliki efek gameplay**. Hazy tidak mengubah pertumbuhan, produksi buah, ukuran buah, WaterLevel, atau atribut gameplay tanaman/buah lainnya.
+  - Visual identity Hazy adalah **Thin Mist**: kabut putih tipis transparan yang menyelimuti buah.
+  - Bentuk, warna, dan tekstur asli buah harus tetap terlihat jelas melalui kabut.
+  - Intensitas visual Hazy lebih ringan daripada Foggy. Hazy tidak menggunakan lapisan air atau droplets seperti Wet/Flooded.
+  - Visual bersifat **statis**. Tidak ada animasi gerakan kabut, partikel, efek berkedip, atau gerakan tambahan.
+  - Keputusan ini tidak mengubah sumber Hazy (Misty), peluang baseline 3,0% per buah per tick, eligibility universal, evolusi Hazy → Foggy dengan peluang baseline 1,0% per buah per tick, atau Mutation Value +2,5. Parameter tersebut tetap mengikuti D-084, D-092, D-094, dan D-101/D-102.
+- Dampak:
+  - GDD, PRD Spring, dan Mutation Database mencatat Hazy sebagai Uncommon, tanpa efek gameplay, dengan Thin Mist statis tanpa animasi.
+  - PRD Spring tetap DRAFT; keputusan ini tidak menaikkan status PRD atau spec fitur menjadi READY.
+  - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, eligibility, atau aturan evolusi.
+- Hal yang belum diputuskan:
+  - Detail teknis implementasi seperti material kabut, transparansi, intensitas visual per model buah, dan optimasi aset; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
