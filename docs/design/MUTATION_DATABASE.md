@@ -170,7 +170,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Misty | Foggy | Evolution | 1%/tick | +3,5 | Hazy → Foggy; Foggy menggantikan Hazy |
 | Thunderstorm | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
 | Thunderstorm | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
-| Thunderstorm | Shocked | Guaranteed Grant | 100% saat terkena sambaran | +4,0 | Diberikan kepada buah pada tanaman yang terkena sambaran |
+| Thunderstorm | Shocked | Guaranteed Grant | 100% saat terkena sambaran pertama jika belum memiliki Shocked | +4,0 | Sambaran lanjutan pada buah ber-Shocked mengevaluasi Charged, bukan memberi Shocked duplikat (D-127) |
 | Thunderstorm | Charged | Evolution | 15% per buah per sambaran lanjutan | +6,0 | Hanya roll jika buah sudah memiliki Shocked sebelum sambaran; Charged menggantikan Shocked dan permanen (D-127) |
 
 ### 9.1 Identitas Mutation Wet · D-122
@@ -255,7 +255,7 @@ Rarity Rare tidak mengubah peluang roll, Mutation Value, atau rumus harga jual. 
 | Animation / Particles | Tidak ada animasi gerakan, kedipan, partikel, atau efek listrik tambahan |
 | Gameplay Effect | None; tidak mengubah atribut gameplay |
 | Mutation Value | +4,0 (D-101) |
-| Chance | Guaranteed Grant 100% pada buah di tanaman yang terkena sambaran petir (D-094) |
+| Chance | Guaranteed Grant 100% pada sambaran pertama jika buah belum memiliki Shocked (D-127) |
 | Source | Sambaran petir Thunderstorm (D-093/D-094) |
 | Eligibility | Mengikuti aturan universal D-084; pemberian langsung saat terkena sambaran mengikuti pengecualian grant langsung |
 | Evolution | Shocked → Charged; 15% per buah per sambaran lanjutan jika Shocked sudah dimiliki sebelum sambaran; Charged permanen setelah berhasil (D-127) |
