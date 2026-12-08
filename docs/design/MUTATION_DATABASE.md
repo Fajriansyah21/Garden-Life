@@ -236,19 +236,41 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 - Prismatic adalah Mutation, bukan Variant Rainbow, dan tidak menggunakan Variant Factor Rainbow.
 - Urutan evaluasi Wet/Flooded mengikuti D-094: Wet yang baru diperoleh pada tick berjalan tidak langsung eligible untuk evolusi Flooded pada tick yang sama.
 
-## 12. Status pekerjaan database
+
+## 12. Roster Mutation Winter · Parameter D-114
+
+> **Status: sebagian parameter disetujui melalui D-114.** Semua Mutation pada tabel menggunakan Continuous Roll setiap tick selama cuaca sumber aktif. Angka yang belum disetujui tetap ditandai BELUM DIPUTUSKAN.
+
+| Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Status / syarat |
+|---|---|---|---:|---:|---|
+| Snowfall | Snow | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Per buah eligible setiap tick |
+| Alpenglow | Rosy | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Per buah eligible setiap tick |
+| Frost | Chill | Continuous Roll | 1%/tick (ASUMSI) | BELUM DIPUTUSKAN | Cadence disetujui; angka peluang belum disetujui |
+| Freezing Rain | Icicle | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Per buah eligible setiap tick |
+| Blizzard | Glacial | Continuous Roll | **0,1%/tick** | BELUM DIPUTUSKAN | Mutation langka; bukan evolusi Icicle |
+
+### 12.1 Aturan dan batas parameter Winter
+- Setiap roll dilakukan per buah eligible pada setiap tick selama cuaca sumber aktif. Fondasi durasi tick adalah 30 detik.
+- Glacial memiliki baseline 0,1% per buah per tick selama Blizzard. Dengan 20 evaluasi independen, peluang kumulatifnya sekitar 1,98% untuk buah yang belum memiliki Glacial.
+- Snow, Rosy, Chill, Icicle, dan Glacial adalah Mutation terpisah. D-114 tidak menetapkan jalur evolusi di antara kelimanya.
+- Angka Chill 1%/tick masih **ASUMSI**, bukan keputusan final. Pemilik baru menyetujui cadence Continuous Roll-nya.
+- Peluang Snow, Rosy, dan Icicle belum ditetapkan. Mutation Value, rarity tier formal, visual identity, dan efek gameplay seluruh Mutation Winter juga belum ditetapkan.
+- Roster cuaca Winter yang lebih luas, bobot pemilihan cuaca, dan durasi episode tetap mengikuti dokumen musim yang perlu diaudit; D-114 tidak menetapkan ulang parameter tersebut.
+- Aturan universal tetap berlaku: buah harus eligible, Greenhouse kebal terhadap Mutation yang bersumber dari cuaca, dan buah yang sudah memiliki jenis Mutation yang sama tidak menerima duplikat.
+
+## 13. Status pekerjaan database
 
 | Bagian | Status |
 |---|---|
 | Cakupan database empat musim | DRAFT: struktur lintas musim |
 | Aturan universal | Dikonsolidasikan dari keputusan dan GDD |
 | Jenis mekanisme perolehan | Didefinisikan untuk pencatatan; belum menjadi keputusan implementasi baru |
-| Roster lengkap per musim | Spring dan Summer memiliki tabel roster; Autumn memiliki roster D-112 dengan peluang dan Mutation Value dilengkapi D-113; Winter belum diaudit |
+| Roster lengkap per musim | Spring dan Summer memiliki tabel roster; Autumn mengikuti D-112/D-113; Winter memiliki cadence dan peluang Glacial yang dicatat melalui D-114, sementara peluang lainnya dan nilai ekonomi masih terbuka |
 | Peluang Summer | Baseline roster dicatat; audit integrasi lanjutan masih diperlukan |
-| Peluang Autumn dan Winter | Autumn: baseline seluruh Mutation roster dicatat melalui D-113; Winter belum diaudit |
+| Peluang Autumn dan Winter | Autumn: baseline seluruh Mutation roster dicatat melalui D-113; Winter: cadence seluruh roster dan Glacial 0,1%/tick dicatat melalui D-114 |
 | Mutation Value Summer | Disetujui melalui D-110 |
 | Mutation Value Autumn dan Winter | Autumn ditetapkan melalui D-113; Winter BELUM DIPUTUSKAN |
 | Efek gameplay seluruh Mutation | Belum diaudit |
 | Rekonsiliasi PRD dan Shared Weather Spec | Pekerjaan lanjutan |
 
-**Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Peluang dan Mutation Value Autumn telah ditetapkan melalui D-113; rarity, efek, visual, bobot/durasi cuaca dan Winter masih memerlukan audit.
+**Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Peluang dan Mutation Value Autumn telah ditetapkan melalui D-113. Winter: cadence Continuous Roll dan peluang Glacial 0,1%/tick ditetapkan melalui D-114; peluang Mutation lain, Mutation Value, rarity, efek, visual, serta bobot/durasi cuaca masih memerlukan audit.
