@@ -2329,3 +2329,34 @@ Entri terbaru di paling atas.
   - Mutation Value seluruh Mutation Winter.
   - Rarity tier formal, visual identity, dan efek gameplay masing-masing Mutation Winter.
   - Bobot pemilihan cuaca dan durasi episode Winter.
+
+
+### D-115 · Peluang baseline dan rarity tier Mutation Winter
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Parameter peluang baseline dan rarity tier Mutation Winter yang masih terbuka pada D-114. D-114 tetap berlaku untuk Continuous Roll, eligibilitas per buah per tick, dan Glacial sebagai Mutation mandiri.
+- Konteks: Setelah cadence seluruh Mutation Winter ditetapkan melalui D-114, pemilik menyetujui peluang baseline dan rarity tier untuk membedakan tingkat kelangkaan Mutation dari Snow hingga Glacial.
+- Keputusan:
+  | Cuaca sumber | Mutation | Peluang baseline | Rarity tier |
+  |---|---|---:|---|
+  | Snowfall | Snow | **2,5%/tick** | Common |
+  | Alpenglow | Rosy | **0,75%/tick** | Rare |
+  | Frost | Chill | **1,0%/tick** | Uncommon |
+  | Freezing Rain | Icicle | **0,5%/tick** | Epic |
+  | Blizzard | Glacial | **0,1%/tick** | Legendary |
+  - Seluruh peluang merupakan Continuous Roll per buah eligible pada setiap tick selama cuaca sumber aktif. Satu tick tetap 30 detik.
+  - Angka Chill 1,0%/tick yang sebelumnya hanya ASUMSI pada D-114 kini disetujui sebagai peluang baseline final.
+  - Rarity tier adalah klasifikasi kelangkaan Mutation; tier ini tidak mengubah peluang roll selain angka eksplisit pada tabel.
+  - Glacial tetap Mutation mandiri, bukan evolusi Icicle atau Mutation lain, dan peluangnya tetap 0,1%/tick.
+- Dampak:
+  - D-115 melengkapi peluang baseline Snow, Rosy, Chill, Icicle, dan Glacial serta rarity tier formal kelimanya.
+  - Dengan asumsi 20 roll independen pada buah yang belum memiliki Mutation terkait, peluang kumulatif ilustratif adalah: Snow **39,73%**, Rosy **13,99%**, Chill **18,21%**, Icicle **9,54%**, dan Glacial **1,98%**. Ini bukan aturan durasi cuaca atau target peluang kumulatif; 20 tick hanya contoh perbandingan.
+  - D-115 tidak menetapkan Mutation Value, visual identity, efek gameplay, bobot pemilihan cuaca, durasi episode, maupun roster cuaca Winter.
+  - D-115 tidak mengubah aturan Greenhouse, eligibilitas buah, aturan Frozen, atau kebijakan bahwa tanaman tidak dapat mati akibat cuaca/status.
+  - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+- Hal yang belum diputuskan:
+  - Mutation Value Snow, Rosy, Chill, Icicle, dan Glacial.
+  - Visual identity dan efek gameplay masing-masing Mutation.
+  - Bobot pemilihan cuaca dan durasi episode Winter.
+  - Rekonsiliasi roster cuaca Winter pada PRD dengan roster terbaru yang memuat Alpenglow.

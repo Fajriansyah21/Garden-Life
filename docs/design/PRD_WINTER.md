@@ -43,19 +43,20 @@ Musim Winter berlangsung 30 hari in-game (180 jam real-time). Fokus: Silent Snow
 - Bonus **Hot Embers**: tanaman mati memberi 1,5× durasi panas.
 
 ## 7. Mutation Winter
-| Mutation | Sumber | Mekanisme | Peluang baseline | Mutation Value |
-|---|---|---|---:|---:|
-| Snow | Snowfall | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rosy | Alpenglow | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Chill | Frost | Continuous Roll | 1%/tick (ASUMSI) | BELUM DIPUTUSKAN |
-| Icicle | Freezing Rain | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Glacial | Blizzard | Continuous Roll | **0,1%/tick** | BELUM DIPUTUSKAN |
+| Mutation | Sumber | Mekanisme | Peluang baseline | Rarity tier | Mutation Value |
+|---|---|---|---:|---|---:|
+| Snow | Snowfall | Continuous Roll | **2,5%/tick** | Common | BELUM DIPUTUSKAN |
+| Rosy | Alpenglow | Continuous Roll | **0,75%/tick** | Rare | BELUM DIPUTUSKAN |
+| Chill | Frost | Continuous Roll | **1,0%/tick** | Uncommon | BELUM DIPUTUSKAN |
+| Icicle | Freezing Rain | Continuous Roll | **0,5%/tick** | Epic | BELUM DIPUTUSKAN |
+| Glacial | Blizzard | Continuous Roll | **0,1%/tick** | Legendary | BELUM DIPUTUSKAN |
 
 - Semua roll dilakukan per buah eligible setiap tick selama cuaca sumber aktif (D-114); 1 tick = 30 detik.
 - Glacial adalah Mutation langka yang berdiri sendiri, bukan evolusi Icicle.
-- Angka Chill 1%/tick masih ASUMSI dan belum disetujui; peluang Snow, Rosy, dan Icicle belum diputuskan.
+- Peluang baseline dan rarity tier pada tabel ditetapkan melalui D-115. Semua roll dilakukan per buah eligible setiap tick selama cuaca sumber aktif; 1 tick = 30 detik.
 - Greenhouse tetap kebal terhadap Mutation yang bersumber dari cuaca.
-- Mutation Value, rarity tier formal, visual identity, dan efek gameplay seluruh Mutation Winter masih BELUM DIPUTUSKAN.
+- Mutation Value, visual identity, dan efek gameplay seluruh Mutation Winter masih BELUM DIPUTUSKAN.
+- Catatan cakupan: roster cuaca pada bagian 3 masih memuat Heavy Snow dan belum memuat Alpenglow. Roster tersebut belum direvisi oleh D-115 dan harus direkonsiliasi melalui keputusan roster terpisah.
 
 ## 8. Ekonomi
 - Tier benih: Common (100) s/d Mystic (250.000).
