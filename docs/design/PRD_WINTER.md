@@ -45,17 +45,19 @@ Musim Winter berlangsung 30 hari in-game (180 jam real-time). Fokus: Silent Snow
 ## 7. Mutation Winter
 | Mutation | Sumber | Mekanisme | Peluang baseline | Rarity tier | Mutation Value |
 |---|---|---|---:|---|---:|
-| Snow | Snowfall | Continuous Roll | **2,5%/tick** | Common | BELUM DIPUTUSKAN |
-| Rosy | Alpenglow | Continuous Roll | **0,75%/tick** | Rare | BELUM DIPUTUSKAN |
-| Chill | Frost | Continuous Roll | **1,0%/tick** | Uncommon | BELUM DIPUTUSKAN |
-| Icicle | Freezing Rain | Continuous Roll | **0,5%/tick** | Epic | BELUM DIPUTUSKAN |
-| Glacial | Blizzard | Continuous Roll | **0,1%/tick** | Legendary | BELUM DIPUTUSKAN |
+| Snow | Snowfall | Continuous Roll | **2,5%/tick** | Common | **+1,5** |
+| Rosy | Alpenglow | Continuous Roll | **0,75%/tick** | Rare | **+3,5** |
+| Chill | Frost | Continuous Roll | **1,0%/tick** | Uncommon | **+2,5** |
+| Icicle | Freezing Rain | Continuous Roll | **0,5%/tick** | Epic | **+4,5** |
+| Glacial | Blizzard | Continuous Roll | **0,1%/tick** | Legendary | **+6,0** |
 
 - Semua roll dilakukan per buah eligible setiap tick selama cuaca sumber aktif (D-114); 1 tick = 30 detik.
 - Glacial adalah Mutation langka yang berdiri sendiri, bukan evolusi Icicle.
 - Peluang baseline dan rarity tier pada tabel ditetapkan melalui D-115. Semua roll dilakukan per buah eligible setiap tick selama cuaca sumber aktif; 1 tick = 30 detik.
 - Greenhouse tetap kebal terhadap Mutation yang bersumber dari cuaca.
-- Mutation Value, visual identity, dan efek gameplay seluruh Mutation Winter masih BELUM DIPUTUSKAN.
+- Mutation Value ditetapkan melalui D-116 dan bersifat aditif mengikuti D-101.
+- Visual identity dan efek gameplay seluruh Mutation Winter masih BELUM DIPUTUSKAN.
+- Jika satu buah memiliki kelima Mutation Winter sekaligus, total Mutation Value Winter adalah +18,0 sebelum Variant Factor; dampak akumulasi lintas musim terhadap inflasi Life Coin masih perlu diaudit.
 - Catatan cakupan: roster cuaca pada bagian 3 masih memuat Heavy Snow dan belum memuat Alpenglow. Roster tersebut belum direvisi oleh D-115 dan harus direkonsiliasi melalui keputusan roster terpisah.
 
 ## 8. Ekonomi
