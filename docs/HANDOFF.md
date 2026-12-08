@@ -2337,3 +2337,32 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
   - Rarity, efek gameplay, visual identity, dan animasi Flooded.
 - Asumsi yang perlu dicek:
   - Tidak ada angka atau efek gameplay baru untuk Wet; seluruh parameter sumber, peluang, eligibility, evolusi, dan nilai ekonomi tetap mengikuti D-084, D-086, D-088/D-090, D-094, dan D-101.
+
+
+---
+
+## 2026-12-08 · ChatGPT Website -> Pemilik (Audit Mutation Flooded D-123)
+- Selesai:
+  - Pemilik menetapkan Rarity Flooded = Uncommon.
+  - Flooded tidak memiliki efek gameplay.
+  - Visual Flooded berupa Water Coating transparan yang menutupi seluruh permukaan buah.
+  - Warna dan tekstur asli buah tetap terlihat; pantulan basah lebih kuat daripada Wet.
+  - Water Coating bersifat statis tanpa animasi, gerakan mengalir, tetesan jatuh, ripple, atau partikel tambahan.
+  - D-123 ditambahkan secara append-only dan dokumen utama diselaraskan langsung pada branch `main` sesuai instruksi pemilik.
+- File diubah:
+  - `README.md`
+  - `docs/02_GAME_DESIGN_DOCUMENT.md` (v3.73)
+  - `docs/DECISIONS.md` (D-123)
+  - `docs/design/PRD_SPRING.md`
+  - `docs/design/MUTATION_DATABASE.md`
+  - `docs/HANDOFF.md`
+- Status:
+  - Catatan desain D-123 berada di `main`.
+  - PRD Spring dan Mutation Database tetap DRAFT.
+  - Tidak ada spec yang dinaikkan menjadi READY.
+- Berikutnya:
+  - Lanjutkan audit identitas Mutation Spring berikutnya, yaitu Hazy.
+- Pertanyaan terbuka:
+  - Rarity, visual identity, efek gameplay, dan animasi Hazy.
+- Asumsi yang perlu dicek:
+  - Tidak ada perubahan sumber, peluang baseline, eligibility, evolusi, atau Mutation Value Flooded; seluruh parameter tetap mengikuti D-084, D-087, D-088, D-094, dan D-101.
