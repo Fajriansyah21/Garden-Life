@@ -19,11 +19,11 @@ Autumn berlangsung 30 hari in-game. Identitas musim berfokus pada Cozy Harvest, 
 | Sunny | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
 | Cloudy | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
 | Windy | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rainy | Wet | 2,5%/tick | BELUM DIPUTUSKAN | 2,5%/tick |
-| Rainy | Flooded | 2,5%/tick (Evolution) | BELUM DIPUTUSKAN | 2,5%/tick |
-| Leaffall | Fall | **0,5%/tick** | BELUM DIPUTUSKAN | **+3,5** |
-| Golden Hour | Shiny | **1,0%/tick** | BELUM DIPUTUSKAN | **+4,0** |
-| Rainbow | Prismatic | **0,25%/tick** | BELUM DIPUTUSKAN | **+6,0** |
+| Rainy | Wet | **2,5%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Rainy | Flooded | **2,5%/tick (Evolution)** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Leaffall | Fall | **0,5%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Golden Hour | Shiny | **1,0%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Rainbow | Prismatic | **0,25%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
 
 Aturan roster:
 - Roster Autumn tidak mencakup Drizzle, Misty, atau Frost.
@@ -31,23 +31,23 @@ Aturan roster:
 - Bobot lama D-054 (35/20/15/10/8/7/5) tidak berlaku karena roster berubah. Jangan menyalin bobot atau durasi lama ke roster baru.
 - Cuaca tidak mengulang dirinya sendiri langsung hanya jika aturan tersebut tetap berlaku setelah audit scheduler; detail scheduler perlu diverifikasi terhadap sistem cuaca global.
 - 1 tick = 30 detik, mengikuti sistem waktu yang sudah berlaku.
-- Peluang Fall adalah 0,5% per buah eligible per tick. Peluang kumulatif tidak ditetapkan di dokumen ini karena durasi episode Leaffall belum ditentukan.
+- Peluang Fall adalah 0,5% per buah eligible per tick. Peluang kumulatif tidak ditetapkan karena durasi episode Leaffall belum ditentukan.
 
 ## 4. Mutation Autumn
 | Mutation | Sumber | Peluang baseline | Rarity | Mutation Value | Status |
 |---|---|---:|---|---:|---|
-| Wet | Rainy | BELUM DIPUTUSKAN | Mengikuti audit global | +1,5 sesuai model universal yang sudah ditetapkan | Perlu rekonsiliasi peluang Autumn |
-| Flooded | Rainy, evolusi Wet → Flooded | BELUM DIPUTUSKAN | Mengikuti audit global | +2,5 sesuai model universal yang sudah ditetapkan | Perlu rekonsiliasi peluang Autumn |
-| Fall | Leaffall | 0,5%/tick | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Baseline peluang diberikan pemilik |
-| Shiny | Golden Hour | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Parameter belum ditetapkan |
-| Prismatic | Rainbow | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Parameter belum ditetapkan |
+| Wet | Rainy | **2,5%/tick** | Mengikuti audit global | **+1,5** | Continuous Roll; per buah eligible |
+| Flooded | Rainy, evolusi Wet → Flooded | **2,5%/tick** | Mengikuti audit global | **+2,5** | Evolution; Wet harus sudah dimiliki sebelum tick; menggantikan Wet |
+| Fall | Leaffall | **0,5%/tick** | BELUM DIPUTUSKAN | **+3,5** | Continuous Roll |
+| Shiny | Golden Hour | **1,0%/tick** | BELUM DIPUTUSKAN | **+4,0** | Continuous Roll; detail eligibility belum ditetapkan |
+| Prismatic | Rainbow | **0,25%/tick** | BELUM DIPUTUSKAN | **+6,0** | Continuous Roll; Mutation, bukan Variant Rainbow |
 
 Catatan:
-- Wet +1,5 dan Flooded +2,5 mengikuti nilai universal yang sudah ditetapkan pada model Mutation Value; pencantuman nilai tidak menetapkan peluang Autumn.
-- D-086 menetapkan Wet sebagai Mutation universal dari cuaca yang diklasifikasikan basah. Namun, tabel Autumn terbaru menandai peluang Wet Rainy sebagai belum ditetapkan. Angka Autumn harus direkonsiliasi sebelum implementasi; jangan menganggap peluang lama otomatis final.
-- Peluang Flooded lama pada Shared Weather Spec tidak otomatis menjadi peluang Flooded Autumn. Aturan evolusi dan urutan evaluasi tetap harus mengikuti keputusan Mutation yang berlaku setelah rekonsiliasi.
-- Fall dievaluasi per buah eligible selama Leaffall. Detail eligibility, evaluasi per tick, dan aturan plot aktif mengikuti fondasi universal Mutation.
-- Shiny dan Prismatic belum memiliki aturan evaluasi, rarity, nilai, efek, maupun batas khusus.
+- Mutation Value Wet +1,5 dan Flooded +2,5 mengikuti nilai universal; peluang Autumn 2,5%/tick untuk keduanya ditetapkan secara eksplisit melalui D-113.
+- Flooded adalah Evolution Wet → Flooded. Roll 2,5% hanya dilakukan jika buah sudah memiliki Wet sebelum tick berjalan; Wet yang baru diperoleh pada tick yang sama tidak langsung dapat berevolusi, mengikuti urutan D-094.
+- Fall +3,5, Shiny +4,0, dan Prismatic +6,0 ditetapkan melalui D-113. Nilai bersifat aditif sesuai D-101.
+- Shiny dan Prismatic menggunakan Continuous Roll per tick. Rarity, efek, visual identity, serta eligibility khusus tetap belum diputuskan.
+- Peluang kumulatif untuk seluruh Mutation Autumn belum ditetapkan karena durasi episode cuaca baru belum diputuskan.
 - **Prismatic Mutation berbeda dari Variant Rainbow.** Prismatic dicatat sebagai Mutation dan tidak boleh memakai Variant Factor Rainbow. Visual dan ekonomi keduanya harus dibedakan sebelum balancing.
 - Chill tidak termasuk roster Autumn. Tidak ada roll Chill pada Autumn.
 
