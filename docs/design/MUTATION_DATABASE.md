@@ -212,7 +212,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 
 ## 11. Roster Mutation Autumn · Revisi D-112
 
- > **Status:** roster mengikuti D-112; peluang dan Mutation Value mengikuti D-113; bobot serta durasi episode mengikuti D-117; rarity, visual identity, efek gameplay, dan eligibility mengikuti D-118. Scheduler global tetap BELUM DIPUTUSKAN.
+ > **Status:** roster mengikuti D-112; peluang dan Mutation Value mengikuti D-113; bobot serta durasi episode mengikuti D-117; rarity, visual identity, efek gameplay, dan eligibility mengikuti D-118; scheduler Weighted Random independen Autumn mengikuti D-119.
 
 | Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Status / syarat |
 |---|---|---|---:|---:|---|
@@ -230,7 +230,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 - Chill tidak lagi menjadi Mutation Autumn. Jangan menghapus definisi atau kemungkinan sumber lintas musim sebelum audit Winter.
 - Frost hari 25–27, Frost 10% per pemilihan cuaca, dan episode Frost 10 menit tidak berlaku pada Autumn.
 - Klasifikasi toleransi dingin global tetap dipertahankan untuk Winter sesuai D-071.
-- Bobot lama D-054 tidak berlaku. Bobot dan durasi episode Autumn ditetapkan melalui D-117; semua cuaca berdurasi 10 menit (20 tick). D-117 tidak menetapkan algoritme scheduler, aturan no-repeat, event, atau transisi musim.
+- Bobot lama D-054 tidak berlaku. Bobot dan durasi episode Autumn ditetapkan melalui D-117; semua cuaca berdurasi 10 menit (20 tick). Scheduler Weighted Random independen, rentang pemetaan 1–100, dan izin pengulangan cuaca berturut-turut ditetapkan melalui D-119. Cuaca awal, event, dan transisi musim belum ditetapkan.
 - Peluang baseline dan Mutation Value Autumn mengikuti D-113. Ilustrasi 20 roll independen: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya jika buah sudah memiliki Wet sebelum semua 20 evaluasi dan tetap eligible. Angka ini tidak mencakup peluang episode cuaca terpilih.
 - Fall, Shiny, dan Prismatic tidak memberikan efek gameplay tambahan. Rarity serta visual identity mengikuti D-118: Fall Epic dengan detail daun tembaga/amber; Shiny Uncommon dengan kilau keemasan hangat; Prismatic Legendary dengan spektrum warna bergerak.
 - Ketiganya mengikuti eligibility universal D-084 tanpa syarat khusus. Roll alami dimulai saat buah spawn dan berhenti saat buah dipanen/dihapus; Greenhouse tetap kebal terhadap Mutation cuaca.
@@ -292,7 +292,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Rainbow | 3 | 3% | 10 menit / 20 tick |
 | **Total** | **100** | **100%** | — |
 
-- Satu tick adalah 30 detik. Bobot adalah parameter distribusi Autumn yang disetujui; dokumen ini tidak menetapkan algoritme scheduler global, no-repeat, event, atau transisi musim.
+- Satu tick adalah 30 detik. Bobot dan durasi mengikuti D-117. Scheduler Autumn menggunakan Weighted Random independen setiap episode sesuai D-119; cuaca yang sama boleh muncul berturut-turut. Aturan ini tidak otomatis berlaku untuk musim lain.
 - Peluang kumulatif ilustratif setelah 20 roll independen memakai rumus 1 - (1-p)^20: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%.
 - Flooded 39,73% hanya ilustrasi bersyarat ketika buah sudah memiliki Wet sebelum seluruh evaluasi dan tetap eligible selama semua 20 tick. Jika syarat tidak terpenuhi, peluangnya berbeda. Jangan mengalikan peluang roll tersebut dengan bobot cuaca atau menyebutnya peluang universal.
 - D-117 tidak mengubah peluang baseline, Mutation Value, atau mekanisme evolusi yang ditetapkan D-113.
