@@ -32,7 +32,7 @@ Musim Winter berlangsung 30 hari in-game (180 jam real-time). Fokus: Silent Snow
 - Event mendatangi plot aktif satu per satu (radius 14 studs).
 - Plot kosong & Greenhouse kebal.
 - Tanaman dalam radius: Uprooted (muda, 30%), Frozen (menengah/dewasa, 50%).
-- Mutation: **Glacial** (Epic, 8%), **Blizzard** (Legendary, 1%).
+- Mutation Glacial mengikuti Continuous Roll 0,1% per buah eligible per tick selama Blizzard (D-114). Mutation lama bernama Blizzard pada tabel sebelumnya tidak termasuk roster Mutation Winter yang sedang dibahas dan perlu direkonsiliasi dalam audit PRD.
 - Uprooted menyimpan progres/Mutation/Variant, ditanam ulang pakai Trowel.
 
 ## 6. Heater & Bahan Bakar
@@ -43,13 +43,19 @@ Musim Winter berlangsung 30 hari in-game (180 jam real-time). Fokus: Silent Snow
 - Bonus **Hot Embers**: tanaman mati memberi 1,5× durasi panas.
 
 ## 7. Mutation Winter
-| Mutation | Sumber | Tier | Roll |
-|---|---|---|---|
-| Chill | Frost | Rare | 1% |
-| Glacial | Blizzard | Epic | 8% |
-| Blizzard | Blizzard | Legendary | 1% |
+| Mutation | Sumber | Mekanisme | Peluang baseline | Mutation Value |
+|---|---|---|---:|---:|
+| Snow | Snowfall | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Rosy | Alpenglow | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Chill | Frost | Continuous Roll | 1%/tick (ASUMSI) | BELUM DIPUTUSKAN |
+| Icicle | Freezing Rain | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Glacial | Blizzard | Continuous Roll | **0,1%/tick** | BELUM DIPUTUSKAN |
 
-- Roll hanya saat terkena trigger cuaca di plot ditempati. Greenhouse kebal Mutation cuaca.
+- Semua roll dilakukan per buah eligible setiap tick selama cuaca sumber aktif (D-114); 1 tick = 30 detik.
+- Glacial adalah Mutation langka yang berdiri sendiri, bukan evolusi Icicle.
+- Angka Chill 1%/tick masih ASUMSI dan belum disetujui; peluang Snow, Rosy, dan Icicle belum diputuskan.
+- Greenhouse tetap kebal terhadap Mutation yang bersumber dari cuaca.
+- Mutation Value, rarity tier formal, visual identity, dan efek gameplay seluruh Mutation Winter masih BELUM DIPUTUSKAN.
 
 ## 8. Ekonomi
 - Tier benih: Common (100) s/d Mystic (250.000).
