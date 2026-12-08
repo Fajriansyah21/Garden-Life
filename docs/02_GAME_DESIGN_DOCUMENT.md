@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.65 · **Terakhir diubah:** 2026-12-08
+**Versi:** 3.66 · **Terakhir diubah:** 2026-12-08
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -218,19 +218,19 @@ Tools yang telah dirancang dicatat dalam [FEAT-002 Tools & Perawatan Tanaman](de
   | Whirlwind | Tornado | 35% per buah per dampak | +4,0 |
   | Tempest | Tornado, evolusi Whirlwind → Tempest | 8% per buah per dampak | +6,0 |
 
-  Tempest merupakan evolusi Whirlwind → Tempest berdasarkan D-111. Roll 8% dilakukan per buah per dampak Tornado hanya jika Whirlwind sudah dimiliki sebelum dampak yang sedang dievaluasi; Tempest menggantikan Whirlwind. Nilai mengikuti model aditif D-101. D-110 menetapkan nilai ekonomi, sedangkan D-111 menetapkan hubungan evolusi Tempest tanpa mengubah peluang baseline 35% Whirlwind dan 8% Tempest. Nilai Mutation Autumn ditetapkan melalui D-113; Mutation Value Winter masih BELUM DIPUTUSKAN.
+  Tempest merupakan evolusi Whirlwind → Tempest berdasarkan D-111. Roll 8% dilakukan per buah per dampak Tornado hanya jika Whirlwind sudah dimiliki sebelum dampak yang sedang dievaluasi; Tempest menggantikan Whirlwind. Nilai mengikuti model aditif D-101. D-110 menetapkan nilai ekonomi, sedangkan D-111 menetapkan hubungan evolusi Tempest tanpa mengubah peluang baseline 35% Whirlwind dan 8% Tempest. Nilai Mutation Autumn ditetapkan melalui D-113; nilai Mutation Winter ditetapkan melalui D-116.
 
 - **Mutation Winter (D-114, D-115):**
 
-  | Cuaca | Mutation | Mekanisme | Peluang baseline | Rarity tier |
-  |---|---|---|---:|---|
-  | Snowfall | Snow | Continuous Roll | **2,5%/tick** | Common |
-  | Alpenglow | Rosy | Continuous Roll | **0,75%/tick** | Rare |
-  | Frost | Chill | Continuous Roll | **1,0%/tick** | Uncommon |
-  | Freezing Rain | Icicle | Continuous Roll | **0,5%/tick** | Epic |
-  | Blizzard | Glacial | Continuous Roll | **0,1%/tick** | Legendary |
+  | Cuaca | Mutation | Mekanisme | Peluang baseline | Rarity tier | Mutation Value |
+  |---|---|---|---:|---|---:|
+  | Snowfall | Snow | Continuous Roll | **2,5%/tick** | Common | **+1,5** |
+  | Alpenglow | Rosy | Continuous Roll | **0,75%/tick** | Rare | **+3,5** |
+  | Frost | Chill | Continuous Roll | **1,0%/tick** | Uncommon | **+2,5** |
+  | Freezing Rain | Icicle | Continuous Roll | **0,5%/tick** | Epic | **+4,5** |
+  | Blizzard | Glacial | Continuous Roll | **0,1%/tick** | Legendary | **+6,0** |
 
-  Semua Mutation Winter menggunakan Continuous Roll per buah eligible setiap tick selama cuaca sumber aktif; 1 tick = 30 detik. Rarity tier adalah klasifikasi kelangkaan dan tidak mengubah peluang di luar angka pada tabel. Glacial merupakan Mutation mandiri, bukan evolusi Icicle. Peluang Chill 1,0%/tick yang sebelumnya berstatus ASUMSI kini disetujui melalui D-115. Mutation Value, visual identity, efek gameplay, bobot cuaca, dan durasi episode Winter masih BELUM DIPUTUSKAN.
+  Semua Mutation Winter menggunakan Continuous Roll per buah eligible setiap tick selama cuaca sumber aktif; 1 tick = 30 detik. Rarity tier adalah klasifikasi kelangkaan dan tidak mengubah peluang di luar angka pada tabel. Glacial merupakan Mutation mandiri, bukan evolusi Icicle. Peluang baseline dan rarity mengikuti D-115, sedangkan Mutation Value mengikuti D-116. Seluruh nilai bersifat aditif sesuai D-101. Visual identity, efek gameplay, bobot cuaca, dan durasi episode Winter masih BELUM DIPUTUSKAN.
 
 - **Rumus harga buah (D-101):** `Base Price × Variant Factor × Total Mutation Value`. Total Mutation Value adalah jumlah Mutation Value dari semua Mutation yang tercatat. Jika tidak memiliki Mutation atau Variant, faktor terkait menggunakan nilai netral 1,0. Variant Factor (D-022): Silver 1,5×, Gold 3,0×, Rainbow 4,0×, Seasonal/Cristal 5,0×. Contoh: Base Price 100 dengan Variant Gold dan Mutation Wet + Hazy menghasilkan `100 × 3 × (1,5 + 2,5) = 1.200`.
 - Flooded hanya diperoleh melalui evolusi Wet → Flooded selama Rainy. Jalur perolehan Flooded dari paparan WaterLevel tinggi pada D-035 telah dihapus oleh D-087. Satu buah hanya dapat memperoleh Flooded satu kali sepanjang siklus hidupnya (D-021, D-034, D-087, D-094).
