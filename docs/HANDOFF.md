@@ -1,3 +1,31 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Cadence Mutation Winter dan Glacial D-114)
+- Selesai:
+  - Pemilik menyetujui bahwa Snow, Rosy, Chill, Icicle, dan Glacial menggunakan Continuous Roll setiap tick selama cuaca sumber aktif.
+  - D-114 menetapkan Glacial sebagai Mutation langka dengan peluang 0,1% per buah eligible per tick selama Blizzard.
+  - Peluang kumulatif Glacial selama 20 tick adalah sekitar 1,98% dengan asumsi roll independen.
+  - Chill 1%/tick tetap ditandai ASUMSI; peluang Snow, Rosy, dan Icicle serta Mutation Value seluruh Mutation Winter belum diputuskan.
+  - GDD diperbarui ke v3.64; Mutation Database dan PRD Winter diselaraskan untuk parameter yang sudah disetujui.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.64)
+  - docs/DECISIONS.md (D-114)
+  - docs/design/MUTATION_DATABASE.md
+  - docs/design/PRD_WINTER.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan disiapkan pada branch `design/winter-glacial-roll-d114` untuk diajukan melalui Pull Request.
+  - Tidak ada perubahan langsung ke `main`; PR #13 untuk D-113 telah digabungkan sebelum branch ini dibuat.
+  - FEAT-001 dan FEAT-002 tetap DRAFT. Tidak ada spec READY.
+- Pertanyaan terbuka:
+  - Peluang baseline Snow, Rosy, Chill, dan Icicle.
+  - Mutation Value, rarity tier formal, visual identity, dan efek gameplay Mutation Winter.
+  - Bobot cuaca dan durasi episode Winter; roster cuaca PRD Winter juga perlu direkonsiliasi dengan usulan roster terbaru.
+- Asumsi yang perlu dicek:
+  - Chill 1%/tick belum disetujui dan tidak boleh diperlakukan sebagai angka implementasi.
+  - Peluang kumulatif Glacial 1,98% mengasumsikan 20 roll independen pada buah yang belum memiliki Glacial.
+
+---
+
 ## 2026-12-06 · ChatGPT Website -> Pemilik (Evolusi Tempest dari Whirlwind)
 - Selesai:
   - Pemilik menetapkan Tempest sebagai evolusi dari Whirlwind.
