@@ -2,7 +2,7 @@
 
 **Status dokumen:** DRAFT  
 **Cakupan:** Aturan universal Mutation untuk Spring, Summer, Autumn, dan Winter  
-**Terakhir diperiksa:** 2026-12-06
+**Terakhir diperiksa:** 2026-12-08
 
 > Dokumen ini mengonsolidasikan aturan Mutation yang sudah tercatat di GDD dan DECISIONS. Dokumen ini adalah referensi terpusat, bukan keputusan baru dan bukan pengganti DECISIONS. Jika terdapat konflik, keputusan terbaru yang disetujui di `docs/DECISIONS.md` menjadi acuan; bagian yang belum diputuskan tidak boleh ditebak.
 
@@ -243,18 +243,18 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 
 | Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Status / syarat |
 |---|---|---|---:|---:|---|
-| Snowfall | Snow | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Per buah eligible setiap tick |
-| Alpenglow | Rosy | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Per buah eligible setiap tick |
-| Frost | Chill | Continuous Roll | 1%/tick (ASUMSI) | BELUM DIPUTUSKAN | Cadence disetujui; angka peluang belum disetujui |
-| Freezing Rain | Icicle | Continuous Roll | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN | Per buah eligible setiap tick |
-| Blizzard | Glacial | Continuous Roll | **0,1%/tick** | BELUM DIPUTUSKAN | Mutation langka; bukan evolusi Icicle |
+| Snowfall | Snow | Continuous Roll | **2,5%/tick** | BELUM DIPUTUSKAN | Common; per buah eligible setiap tick |
+| Alpenglow | Rosy | Continuous Roll | **0,75%/tick** | BELUM DIPUTUSKAN | Rare; per buah eligible setiap tick |
+| Frost | Chill | Continuous Roll | **1,0%/tick** | BELUM DIPUTUSKAN | Uncommon; angka disetujui D-115 |
+| Freezing Rain | Icicle | Continuous Roll | **0,5%/tick** | BELUM DIPUTUSKAN | Epic; per buah eligible setiap tick |
+| Blizzard | Glacial | Continuous Roll | **0,1%/tick** | BELUM DIPUTUSKAN | Legendary; Mutation mandiri, bukan evolusi Icicle |
 
 ### 12.1 Aturan dan batas parameter Winter
 - Setiap roll dilakukan per buah eligible pada setiap tick selama cuaca sumber aktif. Fondasi durasi tick adalah 30 detik.
 - Glacial memiliki baseline 0,1% per buah per tick selama Blizzard. Dengan 20 evaluasi independen, peluang kumulatifnya sekitar 1,98% untuk buah yang belum memiliki Glacial.
 - Snow, Rosy, Chill, Icicle, dan Glacial adalah Mutation terpisah. D-114 tidak menetapkan jalur evolusi di antara kelimanya.
-- Angka Chill 1%/tick masih **ASUMSI**, bukan keputusan final. Pemilik baru menyetujui cadence Continuous Roll-nya.
-- Peluang Snow, Rosy, dan Icicle belum ditetapkan. Mutation Value, rarity tier formal, visual identity, dan efek gameplay seluruh Mutation Winter juga belum ditetapkan.
+- Peluang baseline dan rarity tier Winter ditetapkan melalui D-115: Snow 2,5%/tick (Common), Rosy 0,75%/tick (Rare), Chill 1,0%/tick (Uncommon), Icicle 0,5%/tick (Epic), dan Glacial 0,1%/tick (Legendary).
+- Mutation Value, visual identity, dan efek gameplay seluruh Mutation Winter masih belum ditetapkan.
 - Roster cuaca Winter yang lebih luas, bobot pemilihan cuaca, dan durasi episode tetap mengikuti dokumen musim yang perlu diaudit; D-114 tidak menetapkan ulang parameter tersebut.
 - Aturan universal tetap berlaku: buah harus eligible, Greenhouse kebal terhadap Mutation yang bersumber dari cuaca, dan buah yang sudah memiliki jenis Mutation yang sama tidak menerima duplikat.
 
