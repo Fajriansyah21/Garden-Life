@@ -164,12 +164,12 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Windy | Tidak ada | - | - | - | - |
 | Drizzle | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
 | Rainy | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
-| Rainy | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
+| Rainy | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet (D-128) |
 | Misty | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
 | Misty | Hazy | Continuous Roll | 3%/tick | +2,5 | Tambahkan Hazy jika buah belum memilikinya |
 | Misty | Foggy | Evolution | 1%/tick | +3,5 | Hazy → Foggy; Foggy menggantikan Hazy |
 | Thunderstorm | Wet | Continuous Roll | 2,5%/tick | +1,5 | Tambahkan Wet jika buah belum memilikinya |
-| Thunderstorm | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet |
+| Thunderstorm | Flooded | Evolution | 1%/tick | +2,5 | Wet → Flooded; Flooded menggantikan Wet (D-128) |
 | Thunderstorm | Shocked | Guaranteed Grant | 100% saat terkena sambaran pertama jika belum memiliki Shocked | +4,0 | Sambaran lanjutan pada buah ber-Shocked mengevaluasi Charged, bukan memberi Shocked duplikat (D-127) |
 | Thunderstorm | Charged | Evolution | 15% per buah per sambaran lanjutan | +6,0 | Hanya roll jika buah sudah memiliki Shocked sebelum sambaran; Charged menggantikan Shocked dan permanen (D-127) |
 
@@ -201,8 +201,8 @@ Pantulan cahaya lembut boleh dipakai sebagai detail visual statis pada droplet. 
 | Animation / Particles | Tidak ada animasi, tetesan jatuh, ripple, atau partikel tambahan |
 | Gameplay Effect | None; tidak mengubah atribut gameplay |
 | Mutation Value | +2,5 (D-101) |
-| Chance | 1,0% per buah per tick selama Rainy, hanya jika buah sudah memiliki Wet sebelum tick berjalan (D-094) |
-| Source | Evolusi Wet → Flooded selama Rainy (D-087/D-088/D-094) |
+| Chance | 1,0% per buah per tick selama Rainy dan Thunderstorm, hanya jika buah sudah memiliki Wet sebelum tick berjalan (D-094/D-128) |
+| Source | Evolusi Wet → Flooded selama Rainy dan Thunderstorm; bukan Drizzle atau Misty (D-128) |
 | Eligibility | Mengikuti aturan universal D-084; syarat evolusi Wet mengikuti D-094 |
 | Evolution | Wet → Flooded; Flooded menggantikan Wet (D-088/D-090) |
 
@@ -262,14 +262,14 @@ Rarity Rare tidak mengubah peluang roll, Mutation Value, atau rumus harga jual. 
 
 Rarity Epic tidak mengubah peluang pemberian, Mutation Value, atau rumus harga jual. Visual harus terbaca sebagai dampak listrik langsung, bukan energi yang tersimpan seperti Charged. Detail material, ketebalan garis, penempatan per model buah, intensitas warna, dan optimasi merupakan pekerjaan art/technical implementation.
 
-### 9.6 Catatan interpretasi dan konflik yang harus direkonsiliasi
+### 9.6 Catatan interpretasi dan aturan yang telah direkonsiliasi
 
-1. **Flooded pada Thunderstorm dicatat sebagai sumber aktif dalam draft ini**, dengan peluang 1%/tick dan operasi evolusi Wet → Flooded. Ini memperluas sumber Flooded dari aturan D-087/D-094 yang sebelumnya membatasi evolusi pada Rainy. Perubahan ini belum menggantikan keputusan lama.
-2. Flooded tetap tercatat pada Rainy sesuai baseline sebelumnya. Dengan demikian, draft ini mencatat Rainy **dan** Thunderstorm sebagai sumber evolusi Flooded.
+1. **Flooded mengikuti D-128:** evolusi Wet → Flooded berlangsung selama Rainy dan Thunderstorm dengan peluang 1,0% per buah per tick pada masing-masing cuaca. Drizzle tidak memenuhi intensitas hujan yang disyaratkan; Misty bukan cuaca hujan. D-128 memperluas batas cuaca evolusi dari D-094. Penghapusan jalur Flooded dari WaterLevel tinggi pada D-087 tetap berlaku.
+2. Urutan evaluasi D-094 tetap berlaku: buah harus sudah memiliki Wet sebelum tick berjalan. Wet yang baru diperoleh pada tick berjalan tidak langsung eligible untuk evolusi Flooded pada tick yang sama. Jika berhasil, Flooded menggantikan Wet.
 3. **Charged mengikuti D-127:** buah harus sudah memiliki Shocked sebelum sambaran petir yang sedang dievaluasi. Sambaran pertama yang memberikan Shocked tidak melakukan roll Charged. Pada setiap sambaran lanjutan yang mengenai buah ber-Shocked, dilakukan roll Charged 15% per buah per sambaran. Jika gagal, buah tetap Shocked dan dapat mencoba lagi pada sambaran berikutnya. Jika berhasil, Charged menggantikan Shocked dan menjadi permanen; sambaran berikutnya tidak mengubah atau me-roll ulang Charged. Aturan ini menggantikan timing roll lama pada D-094/D-101.
 4. Pada evolusi per tick, buah harus sudah memiliki Mutation asal sebelum evaluasi tick berjalan. Buah yang baru memperoleh Mutation asal pada tick yang sama tidak langsung berevolusi pada tick tersebut, mengikuti pola urutan evaluasi D-094.
 5. Mutation Value mengikuti angka Spring yang sudah tercatat pada D-101–D-103. Tabel ini tidak mengubah rumus harga jual.
-6. Roster ini adalah catatan draft dari arahan pemilik, bukan keputusan baru. D-087 dan D-094 tetap tercatat sampai pemilik menyetujui keputusan pengganti secara eksplisit.
+6. Roster ini mengonsolidasikan keputusan yang disetujui; D-128 menjadi acuan sumber evolusi Flooded.
 
 ## 10. Roster Mutation Summer · Nilai Disetujui (2026-12-06)
 
