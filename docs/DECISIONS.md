@@ -2390,3 +2390,36 @@ Entri terbaru di paling atas.
   - Bobot pemilihan cuaca dan durasi episode Winter.
   - Rekonsiliasi roster cuaca Winter pada PRD dengan roster terbaru yang memuat Alpenglow.
   - Audit ekonomi gabungan Mutation lintas musim dan potensi inflasi Life Coin.
+
+
+### D-117 · Bobot dan durasi episode cuaca Autumn
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Parameter bobot pemilihan dan durasi episode Autumn yang masih terbuka pada D-112/D-113.
+- Konteks: Setelah roster Autumn ditetapkan melalui D-112 dan peluang baseline/Mutation Value Autumn ditetapkan melalui D-113, pemilik menyetujui distribusi bobot serta durasi seragam untuk setiap episode cuaca Autumn.
+- Keputusan:
+  | Cuaca Autumn | Bobot | Persentase | Durasi episode |
+  |---|---:|---:|---:|
+  | Sunny | 30 | 30% | 10 menit |
+  | Cloudy | 20 | 20% | 10 menit |
+  | Windy | 15 | 15% | 10 menit |
+  | Rainy | 15 | 15% | 10 menit |
+  | Leaffall | 10 | 10% | 10 menit |
+  | Golden Hour | 7 | 7% | 10 menit |
+  | Rainbow | 3 | 3% | 10 menit |
+  | **Total** | **100** | **100%** | — |
+  - Dengan durasi tick 30 detik, setiap episode Autumn memiliki 20 tick.
+  - Bobot lama D-054 tidak berlaku untuk roster Autumn yang direvisi melalui D-112; tabel di atas menggantikannya hanya untuk distribusi dan durasi Autumn.
+  - D-117 tidak mengubah roster D-112, peluang baseline atau Mutation Value D-113, maupun eligibility universal D-084 dan keputusan terkait.
+  - D-117 hanya menetapkan parameter Autumn. Keputusan ini **tidak** menetapkan algoritme scheduler global, penerapan bobot pada setiap pemilihan episode, aturan cuaca sama berturut-turut, cuaca awal, aturan event, atau transisi musim/Soft Transition. Aturan Spring dalam D-048 tidak otomatis berlaku ke Autumn.
+- Dampak:
+  - Untuk buah eligible yang berada dalam cuaca sumber selama 20 tick, peluang ilustratif setidaknya satu roll berhasil memakai rumus 1 - (1-p)^20: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya berlaku dalam ilustrasi dengan Wet sudah dimiliki sebelum semua evaluasi dan buah tetap eligible.
+  - Peluang kumulatif tersebut mengasumsikan satu episode penuh dan bukan peluang universal per buah atau peluang cuaca terpilih. Bobot cuaca mengatur komposisi episode; roll Mutation berlangsung per buah eligible tiap tick ketika cuaca sumber aktif.
+  - Rarity, efek gameplay, visual identity, dan eligibility khusus Shiny/Prismatic tidak ditetapkan oleh keputusan ini.
+  - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+- Hal yang belum diputuskan:
+  - Rarity tier, efek gameplay, dan visual identity Fall, Shiny, serta Prismatic.
+  - Apakah diperlukan eligibility khusus Shiny/Prismatic.
+  - Algoritme scheduler global, peluang pemilihan yang kontekstual, larangan pengulangan langsung, cuaca awal, event, serta transisi musim/Soft Transition untuk Autumn.
+  - Dampak ekonomi gabungan akumulasi Mutation lintas musim dan potensi inflasi Life Coin.
