@@ -1,6 +1,6 @@
 # PRD: Musim Autumn (Garden Life - First Release)
 
-**Status dokumen:** DRAFT · Arah roster direvisi melalui D-112  
+**Status dokumen:** DRAFT · Parameter Autumn mengikuti D-112 sampai D-118  
 **Terakhir diperbarui:** 2026-12-08
 
 ## 1. Tujuan
@@ -38,17 +38,18 @@ Aturan roster:
 |---|---|---:|---|---:|---|
 | Wet | Rainy | **2,5%/tick** | Mengikuti audit global | **+1,5** | Continuous Roll; per buah eligible |
 | Flooded | Rainy, evolusi Wet → Flooded | **2,5%/tick** | Mengikuti audit global | **+2,5** | Evolution; Wet harus sudah dimiliki sebelum tick; menggantikan Wet |
-| Fall | Leaffall | **0,5%/tick** | BELUM DIPUTUSKAN | **+3,5** | Continuous Roll |
-| Shiny | Golden Hour | **1,0%/tick** | BELUM DIPUTUSKAN | **+4,0** | Continuous Roll; detail eligibility belum ditetapkan |
-| Prismatic | Rainbow | **0,25%/tick** | BELUM DIPUTUSKAN | **+6,0** | Continuous Roll; Mutation, bukan Variant Rainbow |
+| Fall | Leaffall | **0,5%/tick** | **Epic** | **+3,5** | Continuous Roll; tanpa efek gameplay; detail daun tembaga/amber; eligibility D-084 |
+| Shiny | Golden Hour | **1,0%/tick** | **Uncommon** | **+4,0** | Continuous Roll; tanpa efek gameplay; kilau keemasan hangat; eligibility D-084 |
+| Prismatic | Rainbow | **0,25%/tick** | **Legendary** | **+6,0** | Continuous Roll; tanpa efek gameplay; spektrum bergerak; Mutation, bukan Variant Rainbow; eligibility D-084 |
 
 Catatan:
 - Mutation Value Wet +1,5 dan Flooded +2,5 mengikuti nilai universal; peluang Autumn 2,5%/tick untuk keduanya ditetapkan secara eksplisit melalui D-113.
 - Flooded adalah Evolution Wet → Flooded. Roll 2,5% hanya dilakukan jika buah sudah memiliki Wet sebelum tick berjalan; Wet yang baru diperoleh pada tick yang sama tidak langsung dapat berevolusi, mengikuti urutan D-094.
 - Fall +3,5, Shiny +4,0, dan Prismatic +6,0 ditetapkan melalui D-113. Nilai bersifat aditif sesuai D-101.
-- Shiny dan Prismatic menggunakan Continuous Roll per tick. Rarity, efek, visual identity, serta eligibility khusus tetap belum diputuskan.
+- Fall, Shiny, dan Prismatic tidak memberikan efek gameplay tambahan. Rarity dan identitas visualnya mengikuti D-118. Rarity tidak mengubah peluang roll atau Mutation Value.
+- Ketiga Mutation mengikuti eligibility universal D-084 tanpa syarat khusus jenis tanaman, ukuran buah, atau Mutation lain. Roll alami dimulai saat buah spawn dan berhenti saat dipanen/dihapus; Greenhouse tetap kebal terhadap Mutation cuaca.
 - Ilustrasi jika satu buah eligible mengalami 20 roll independen pada cuaca sumber yang sama: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya jika buah sudah memiliki Wet sebelum semua evaluasi dan tetap eligible. Ini bukan peluang universal dan tidak dikalikan dengan bobot cuaca.
-- **Prismatic Mutation berbeda dari Variant Rainbow.** Prismatic dicatat sebagai Mutation dan tidak boleh memakai Variant Factor Rainbow. Visual dan ekonomi keduanya harus dibedakan sebelum balancing.
+- **Prismatic Mutation berbeda dari Variant Rainbow.** Prismatic dicatat sebagai Mutation dan tidak boleh memakai Variant Factor Rainbow. Visualnya memakai spektrum warna bergerak, tetapi tidak boleh menggunakan penyajian yang membuatnya disalahartikan sebagai Variant Rainbow. Audit ekonomi gabungan tetap diperlukan.
 - Chill tidak termasuk roster Autumn. Tidak ada roll Chill pada Autumn.
 
 ## 5. Leaf Accumulation
@@ -78,7 +79,7 @@ Catatan:
 - Greenhouse tidak menerima Mutation yang bersumber dari cuaca.
 - Maksimal 15 Mutation unik per buah; evolusi menggantikan Mutation asal.
 - Mutation dan Variant merupakan atribut berbeda. Satu buah maksimal satu Variant; Variant tidak dihitung ke batas 15 Mutation.
-- Harga jual Mutation Autumn belum lengkap sampai seluruh Mutation Value dan aturan Prismatic/Rainbow diselesaikan.
+- Mutation Value Autumn telah lengkap melalui D-113 dan Prismatic telah dibedakan dari Variant Rainbow melalui D-118. Audit ekonomi gabungan lintas musim tetap diperlukan sebelum ekonomi jual dianggap final.
 
 ## 8. Ekonomi
 - Tier benih mengikuti D-052: Common 100 sampai Mystic 250.000.
@@ -95,7 +96,9 @@ Catatan:
 5. Fall menggunakan baseline 0,5% per buah eligible per tick dan Mutation Value +3,5.
 6. Peluang baseline Autumn mengikuti D-113: Wet 2,5%/tick; Flooded 2,5%/tick sebagai evolusi bersyarat; Fall 0,5%/tick; Shiny 1,0%/tick; Prismatic 0,25%/tick.
 7. Prismatic Mutation tidak diperlakukan sebagai Variant Rainbow.
-8. Sistem Leaf Accumulation tetap konsisten dengan aturan yang dipertahankan.
-9. Tidak ada mekanik tanaman mati, poin kompos tanaman mati, atau Revive Robux yang tersisa sebagai aturan aktif.
-10. Tidak ada spec yang dinaikkan menjadi READY.
-11. Scheduler global dan penerapan aturan Spring ke Autumn tidak diasumsikan; aturan yang belum ditetapkan tetap ditandai terbuka.
+8. Rarity Fall Epic, Shiny Uncommon, dan Prismatic Legendary mengikuti D-118; rarity tidak mengubah peluang roll atau Mutation Value.
+9. Ketiganya tidak memiliki efek gameplay tambahan dan memakai eligibility universal D-084.
+10. Sistem Leaf Accumulation tetap konsisten dengan aturan yang dipertahankan.
+11. Tidak ada mekanik tanaman mati, poin kompos tanaman mati, atau Revive Robux yang tersisa sebagai aturan aktif.
+12. Tidak ada spec yang dinaikkan menjadi READY.
+13. Scheduler global dan penerapan aturan Spring ke Autumn tidak diasumsikan; aturan yang belum ditetapkan tetap ditandai terbuka.

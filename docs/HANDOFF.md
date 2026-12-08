@@ -1,3 +1,34 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Identitas Mutation Autumn D-118)
+- Selesai:
+  - Pemilik menyetujui rarity Fall **Epic**, Shiny **Uncommon**, dan Prismatic **Legendary**.
+  - Ketiganya tidak memiliki efek gameplay tambahan; dampak ekonomi hanya melalui Mutation Value D-113 dan rumus D-101.
+  - Identitas visual: Fall berupa detail daun tembaga/amber; Shiny berupa kilau keemasan hangat; Prismatic berupa spektrum warna bergerak yang berbeda dari Variant Rainbow.
+  - Ketiganya mengikuti eligibility universal D-084 tanpa syarat khusus; Greenhouse tetap kebal terhadap Mutation bersumber cuaca.
+  - D-118 ditambahkan; GDD diperbarui ke v3.68; README, PRD Autumn, dan Mutation Database diselaraskan.
+- File pada proposal PR:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.68)
+  - docs/DECISIONS.md (D-118)
+  - docs/design/MUTATION_DATABASE.md
+  - docs/design/PRD_AUTUMN.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan diajukan melalui branch `design/autumn-mutation-identity-d118` dan Pull Request untuk ditinjau pemilik.
+  - Belum ada perubahan pada main sampai PR digabungkan oleh pemilik.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Berikutnya:
+  - Pembahasan dilanjutkan ke algoritme scheduler cuaca Autumn: cara menerapkan bobot, aturan pengulangan cuaca, cuaca awal, event, dan transisi musim.
+- Pertanyaan terbuka:
+  - Apakah scheduler Autumn memakai algoritme global yang sama dengan Spring atau memiliki aturan khusus.
+  - Apakah cuaca yang sama boleh muncul dua episode berturut-turut.
+  - Aturan cuaca awal Autumn dan transisi/Soft Transition.
+- Asumsi / risiko:
+  - Rarity merupakan klasifikasi prestise dan tidak mengubah peluang roll atau Mutation Value.
+  - Tidak ada efek gameplay tambahan yang perlu diimplementasikan untuk tiga Mutation ini.
+  - Dampak ekonomi gabungan Mutation lintas musim masih perlu diaudit.
+
+---
+
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Bobot & durasi cuaca Autumn D-117)
 - Selesai:
   - Pemilik menyetujui bobot Autumn: Sunny 30, Cloudy 20, Windy 15, Rainy 15, Leaffall 10, Golden Hour 7, Rainbow 3 (total 100).
