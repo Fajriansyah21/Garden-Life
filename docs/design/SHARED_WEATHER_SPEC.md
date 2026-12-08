@@ -1,6 +1,6 @@
 # Shared Weather & Status Specification (Garden Life)
 
-> **Catatan cakupan D-112:** dokumen ini mendefinisikan mekanik Shared Weather, bukan roster wajib untuk setiap musim. Roster Autumn tidak lagi mencakup Drizzle, Misty, atau Frost. Definisi Drizzle dan Misty tetap tersedia untuk musim lain. Peluang Rainy Wet/Flooded untuk Autumn ditetapkan secara eksplisit melalui D-113 (masing-masing 2,5%/tick). Angka pada tabel Shared Weather ini tetap merupakan referensi mekanik shared dan tidak otomatis menetapkan roster musim lain.
+> **Catatan cakupan D-112/D-113/D-117:** dokumen ini mendefinisikan mekanik Shared Weather, bukan roster wajib atau scheduler global untuk setiap musim. Roster Autumn tidak mencakup Drizzle, Misty, atau Frost. Drizzle/Misty tetap definisi shared untuk musim lain. Peluang Autumn Rainy → Wet/Flooded adalah 2,5% per buah eligible per tick sesuai D-113. Bobot cuaca Autumn (30/20/15/15/10/7/3) dan durasi seragam 10 menit (20 tick) ditetapkan melalui D-117. Parameter Autumn tersebut tidak membuktikan bahwa scheduler global selalu memakai weighted random, mengizinkan/melarang pengulangan cuaca, atau membawa aturan transisi/event Spring ke Autumn.
 
 ## 1. Shared Weather Table
 | Cuaca | Δ WaterLevel | Modifier Tumbuh | Mutation Main | Special Rules |
