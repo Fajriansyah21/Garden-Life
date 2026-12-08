@@ -173,6 +173,23 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Thunderstorm | Shocked | Guaranteed Grant | 100% saat terkena sambaran | +4,0 | Diberikan kepada buah pada tanaman yang terkena sambaran |
 | Thunderstorm | Charged | Evolution | 15% per buah per sambaran | +6,0 | Shocked → Charged; Charged menggantikan Shocked. Interpretasi draft: buah harus sudah memiliki Shocked sebelum sambaran yang sedang dievaluasi |
 
+### 9.1 Identitas Mutation Wet · D-122
+
+| Field | Nilai |
+|---|---|
+| Rarity | Common |
+| Visual Identity | Droplets: tetesan air bening kecil menempel pada permukaan buah |
+| Visual Motion | Statis; tidak bergerak atau mengalir |
+| Animation / Particles | Tidak ada animasi atau partikel tambahan |
+| Gameplay Effect | None; tidak mengubah atribut gameplay |
+| Mutation Value | +1,5 (D-101) |
+| Chance | 2,5% per buah per tick pada cuaca basah Spring (D-094) |
+| Source | Drizzle, Rainy, Misty, Thunderstorm (D-086) |
+| Eligibility | Mengikuti aturan universal D-084 |
+| Evolution | Wet → Flooded; Flooded menggantikan Wet (D-088/D-090) |
+
+Pantulan cahaya lembut boleh dipakai sebagai detail visual statis pada droplet. Ukuran dan penempatan droplet per model buah merupakan detail art implementation dan tidak mengubah identitas visual yang disetujui. Rarity Common tidak mengubah peluang roll, Mutation Value, atau rumus harga jual.
+
 ### 9.1 Catatan interpretasi dan konflik yang harus direkonsiliasi
 
 1. **Flooded pada Thunderstorm dicatat sebagai sumber aktif dalam draft ini**, dengan peluang 1%/tick dan operasi evolusi Wet → Flooded. Ini memperluas sumber Flooded dari aturan D-087/D-094 yang sebelumnya membatasi evolusi pada Rainy. Perubahan ini belum menggantikan keputusan lama.
