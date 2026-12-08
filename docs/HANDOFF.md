@@ -2394,3 +2394,32 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
   - Rarity, visual identity, efek gameplay, dan animasi Foggy.
 - Asumsi yang perlu dicek:
   - Tidak ada perubahan sumber Misty, peluang Hazy 3,0%/tick, peluang evolusi Foggy 1,0%/tick, eligibility, atau Mutation Value Hazy/Foggy. Parameter tetap mengikuti D-084, D-092, D-094, D-101, dan D-102.
+
+
+---
+
+## 2026-12-08 · ChatGPT Website -> Pemilik (Audit Mutation Foggy D-125)
+- Selesai:
+  - Pemilik menetapkan Rarity Foggy = Rare.
+  - Foggy tidak memiliki efek gameplay.
+  - Visual Foggy menggunakan Dense Mist: kabut tebal menyelimuti seluruh buah; siluet buah tetap dapat dikenali, sedangkan warna dan tekstur asli tampak samar.
+  - Dense Mist jauh lebih pekat daripada Thin Mist Hazy dan tidak menggunakan lapisan air, droplets, atau pantulan basah.
+  - Visual Foggy bersifat statis tanpa animasi gerakan kabut, partikel, efek berkedip, atau gerakan tambahan.
+  - D-125 ditambahkan secara append-only dan dokumen utama diselaraskan langsung pada branch `main`.
+- File diubah:
+  - `README.md`
+  - `docs/02_GAME_DESIGN_DOCUMENT.md` (v3.75)
+  - `docs/DECISIONS.md` (D-125)
+  - `docs/design/PRD_SPRING.md`
+  - `docs/design/MUTATION_DATABASE.md`
+  - `docs/HANDOFF.md`
+- Status:
+  - Catatan desain D-125 berada di `main`.
+  - PRD Spring dan Mutation Database tetap DRAFT.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+- Berikutnya:
+  - Lanjutkan audit identitas Mutation Spring berikutnya, yaitu Shocked.
+- Pertanyaan terbuka:
+  - Rarity, visual identity, efek gameplay, dan animasi Shocked.
+- Asumsi yang perlu dicek:
+  - Tidak ada perubahan sumber Misty, peluang evolusi Foggy 1,0% per buah per tick, eligibility, aturan evolusi Hazy → Foggy, atau Mutation Value Foggy +3,5. Parameter tetap mengikuti D-084, D-091, D-094, dan D-102.
