@@ -2301,3 +2301,31 @@ Entri terbaru di paling atas.
   - Bobot pemilihan cuaca Autumn dan durasi episode masing-masing cuaca.
   - Rarity, visual identity, efek gameplay, dan eligibility khusus Shiny serta Prismatic.
   - Rarity Fall serta detail visual dan efek Mutation Autumn.
+
+
+### D-114 · Cadence Mutation Winter dan peluang Glacial
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Parameter mekanisme perolehan Mutation Winter yang sebelumnya belum ditetapkan. Keputusan ini tidak menetapkan ulang roster cuaca Winter, bobot cuaca, durasi episode, atau Mutation Value.
+- Konteks: Pemilik mengonfirmasi bahwa Mutation Snow, Rosy, Chill, Icicle, dan Glacial mengikuti pola perolehan seperti Mutation cuaca musim lain, yaitu roll berulang setiap tick selama cuaca sumber aktif. Glacial ditetapkan sebagai Mutation langka dengan peluang lebih rendah.
+- Keputusan:
+  - Snow dari Snowfall menggunakan **Continuous Roll setiap tick** untuk setiap buah eligible.
+  - Rosy dari Alpenglow menggunakan **Continuous Roll setiap tick** untuk setiap buah eligible.
+  - Chill dari Frost menggunakan **Continuous Roll setiap tick** untuk setiap buah eligible.
+  - Icicle dari Freezing Rain menggunakan **Continuous Roll setiap tick** untuk setiap buah eligible.
+  - Glacial dari Blizzard menggunakan **Continuous Roll setiap tick** untuk setiap buah eligible, dengan peluang baseline **0,1% per buah per tick**.
+  - Glacial adalah Mutation langka yang berdiri sendiri; D-114 tidak menetapkannya sebagai evolusi Icicle atau Mutation lain.
+  - Peluang baseline Snow, Rosy, Chill, dan Icicle selain catatan asumsi di bawah tetap BELUM DIPUTUSKAN.
+  - **ASUMSI yang belum disetujui:** peluang Chill 1%/tick berasal dari usulan awal dan belum dikonfirmasi sebagai angka final.
+  - Mutation Value, rarity tier formal, visual identity terperinci, efek gameplay, bobot cuaca, dan durasi episode Winter tetap BELUM DIPUTUSKAN.
+- Dampak:
+  - Continuous Roll Winter mengikuti fondasi evaluasi per buah eligible setiap tick; 1 tick = 30 detik.
+  - Dengan asumsi roll independen dan buah belum memiliki Glacial, peluang kumulatif Glacial dalam 20 tick adalah sekitar **1,98%**. Angka kumulatif ini merupakan hasil matematika dari baseline 0,1%/tick, bukan peluang baru yang berdiri sendiri.
+  - D-114 tidak mengubah aturan status Frozen, klasifikasi toleransi dingin, aturan Greenhouse, atau kebijakan bahwa tanaman tidak dapat mati akibat cuaca/status.
+  - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+- Hal yang belum diputuskan:
+  - Peluang baseline Snow, Rosy, Chill, dan Icicle.
+  - Mutation Value seluruh Mutation Winter.
+  - Rarity tier formal, visual identity, dan efek gameplay masing-masing Mutation Winter.
+  - Bobot pemilihan cuaca dan durasi episode Winter.
