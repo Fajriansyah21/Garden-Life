@@ -902,6 +902,31 @@
 Aturan: **hanya ditambah, tidak dihapus.** Untuk mengubah keputusan, tulis entri baru yang menyebut "Menggantikan D-0xx".
 Entri terbaru di paling atas.
 
+### D-127 · Evolusi Shocked menjadi Charged hanya pada sambaran petir lanjutan
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Menggantikan:
+  - Ketentuan D-094 dan D-101 yang menempatkan roll Charged 15% pada sambaran yang sama ketika Shocked pertama kali diberikan.
+  - Interpretasi timing evolusi Shocked → Charged yang bertentangan pada dokumen turunan.
+- Konteks: Pemilik menetapkan bahwa Charged hanya muncul ketika buah yang sudah memiliki Shocked terkena sambaran petir lagi. Charged juga harus menjadi hasil evolusi yang permanen.
+- Keputusan:
+  - Buah yang belum memiliki Shocked dan terkena sambaran petir memperoleh Shocked dengan peluang **100%**.
+  - Sambaran yang sama yang pertama kali memberikan Shocked **tidak** melakukan roll Charged.
+  - Jika buah yang sudah memiliki Shocked sebelum sambaran petir berikutnya terkena sambaran, buah tersebut melakukan roll Charged dengan peluang **15% per buah per sambaran**.
+  - Jika roll berhasil, Charged menggantikan Shocked. Shocked dan Charged tidak dapat dimiliki bersamaan.
+  - Jika roll gagal, buah tetap memiliki Shocked dan eligible untuk roll Charged pada sambaran petir berikutnya selama syarat lainnya tetap terpenuhi.
+  - Buah yang sudah memiliki Charged mempertahankan Charged secara permanen. Sambaran petir berikutnya tidak menghapus, mengubah, atau melakukan roll ulang terhadap Charged.
+  - Charged tetap memiliki Mutation Value **+6,0** sesuai D-103. Shocked tetap memiliki Mutation Value **+4,0** sesuai D-101; nilai Shocked tidak lagi dihitung setelah evolusi.
+  - Identitas Shocked sebagai dampak listrik langsung dan Charged sebagai energi listrik tersimpan tetap mengikuti D-093.
+- Dampak:
+  - GDD, PRD Spring, dan Mutation Database harus menggunakan urutan pemberian Shocked pada sambaran pertama dan roll evolusi Charged hanya pada sambaran berikutnya.
+  - D-101 tetap berlaku untuk model Mutation Value aditif, rumus harga, dan prinsip evolusi yang menggantikan Mutation asal, kecuali timing roll Charged yang diperbarui oleh D-127.
+  - D-094 tetap berlaku untuk aturan evaluasi Mutation Spring lainnya; hanya timing roll Charged yang digantikan oleh D-127.
+  - Tidak ada perubahan pada rarity, visual identity, gameplay effect, eligibility universal, atau nilai Mutation Shocked/Charged.
+  - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+
+
 ### D-021 · Setiap buah hanya dapat memperoleh mutasi banjir satu kali
 - Tanggal: 2026-11-15
 - Diputuskan oleh: Pemilik proyek
