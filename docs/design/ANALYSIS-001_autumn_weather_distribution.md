@@ -60,6 +60,23 @@ Tanpa mengarang target, logging/playtest dapat mengukur:
 
 Target angka metrik perlu ditetapkan setelah scheduler, ekonomi dasar, dan metode playtest disepakati.
 
+## Usulan untuk hal yang belum diputuskan
+
+Berikut opsi diskusi, bukan keputusan D-117 atau aturan implementasi:
+
+| Topik | USULAN | Alasan desain dan ekonomi |
+|---|---|---|
+| Rarity Fall | **Epic** sebagai tier sementara | Baseline 0,5%/tick sama dengan titik referensi Icicle Epic pada D-115. Ini memberi pembanding konsisten; rarity tidak mengubah peluang baseline tanpa keputusan terpisah. |
+| Rarity Shiny | **Uncommon** sebagai tier sementara | Baseline 1,0%/tick sejalan dengan referensi Chill Uncommon D-115. Nama Shiny tetap dapat memberi nilai visual tanpa mendorong klaim kelangkaan yang tidak didukung roll rate. |
+| Rarity Prismatic | **Legendary** sebagai tier sementara | Baseline 0,25%/tick lebih langka dari referensi Epic 0,5%, namun lebih sering dari Glacial Legendary 0,1%. Tetapkan tier ini hanya jika pemilik menerima bahwa tier tidak mengubah peluang; alternatifnya, tunda rarity sampai evaluasi lintas musim. |
+| Efek gameplay ketiganya | **Tidak menambah modifier gameplay pada rilis pertama**; gunakan visual dan Mutation Value D-113 saja | Menghindari sumber pendapatan/hasil tambahan di luar rumus D-101 dan menjaga efek cuaca serta ekonomi mudah diuji. Jika efek tambahan diinginkan, analisis source/sink dan stacking sebelum menyetujui angka. |
+| Visual Fall | Warna daun tembaga/amber yang menempel pada buah, tanpa mengubah siluet/Variant | Menguatkan tema Leaffall dan mudah dibedakan dari status/Variant. |
+| Visual Shiny | Kilau emas hangat yang halus dan stabil, terpisah dari Golden Hour sebagai sumber cuaca | Menandai Mutation tanpa menambah gameplay; mengurangi kebingungan antara cuaca dan atribut buah. |
+| Visual Prismatic | Kilau spektrum yang bergerak pada permukaan buah; jangan memakai model/ikon Variant Rainbow | Menjaga Prismatic sebagai Mutation yang terpisah dan mencegah pemain mengira Variant Factor Rainbow berlaku. |
+| Eligibility khusus | **Tidak menambah syarat khusus**: pakai eligibility universal D-084 dan kekebalan Greenhouse terhadap Mutation cuaca | Mengurangi pengecualian dan menjaga hasil roll dapat dijelaskan. Pemilik dapat menetapkan batas khusus bila ada konflik visual/ekonomi yang terbukti. |
+
+Rarity dan visual di atas adalah usulan awal, bukan persetujuan. Secara khusus, Prismatic perlu dibahas karena jarak baseline 0,25% berada di antara contoh tier Epic dan Legendary pada D-115; jangan mengubah peluang atau nilai D-113 berdasarkan pemetaan ini.
+
 ## Kesimpulan & rekomendasi
 
 **Rekomendasi:** catat bobot dan durasi Autumn sebagai parameter yang disetujui melalui D-117, lalu bahas scheduler global sebagai keputusan terpisah sebelum implementasi cuaca Autumn. Jangan menerapkan no-repeat, event limit, atau Soft Transition ke Autumn dengan inferensi dari D-048; jangan menetapkan rarity, efek, visual, atau eligibility khusus dari analisis ini.
