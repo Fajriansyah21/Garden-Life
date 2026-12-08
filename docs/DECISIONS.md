@@ -2529,3 +2529,23 @@ Entri terbaru di paling atas.
 - Hal yang belum diputuskan:
   - Pemilihan cuaca pada transisi musim/Soft Transition.
   - Apakah scheduler musim lain menggunakan algoritme yang sama dengan Autumn.
+
+
+### D-122 · Rarity, visual identity, dan efek gameplay Mutation Wet
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Audit Mutation Spring dimulai dari Wet. Sumber, peluang baseline, Mutation Value, dan aturan universal Wet telah tercatat pada D-086, D-094, D-101, serta D-084. Identitas visual, rarity, dan efek gameplay perlu dipastikan agar data Mutation lengkap.
+- Keputusan:
+  - Rarity Mutation **Wet** adalah **Common**.
+  - Wet **tidak memiliki efek gameplay**. Wet tidak mengubah pertumbuhan, produksi buah, ukuran buah, WaterLevel, atau atribut gameplay tanaman/buah lainnya.
+  - Visual identity Wet adalah **droplets**: tetesan air bening berukuran kecil yang menempel pada permukaan buah.
+  - Tetesan air bersifat **statis**. Tidak ada animasi gerakan/mengalir, animasi tambahan, atau partikel yang terus-menerus dipancarkan.
+  - Pantulan cahaya lembut pada tetesan boleh digunakan sebagai bagian tampilan statis untuk memberi kesan segar; tidak boleh berubah menjadi aura atau efek gameplay.
+  - Keputusan ini tidak mengubah sumber Wet (D-086), peluang baseline 2,5% per buah per tick (D-094), Mutation Value +1,5 (D-101), eligibility universal (D-084), maupun evolusi Wet → Flooded (D-088/D-090).
+- Dampak:
+  - GDD dan Mutation Database mencatat Wet sebagai Common, tanpa efek gameplay, dengan droplets statis tanpa animasi.
+  - PRD Spring tetap DRAFT; keputusan ini tidak menaikkan status PRD atau spec fitur menjadi READY.
+  - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, atau aturan evolusi.
+- Hal yang belum diputuskan:
+  - Detail teknis implementasi visual seperti ukuran/penempatan droplet per model buah dan kebutuhan optimasi aset; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
