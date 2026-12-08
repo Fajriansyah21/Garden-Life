@@ -902,6 +902,28 @@
 Aturan: **hanya ditambah, tidak dihapus.** Untuk mengubah keputusan, tulis entri baru yang menyebut "Menggantikan D-0xx".
 Entri terbaru di paling atas.
 
+### D-128 · Flooded dapat berevolusi selama Rainy dan Thunderstorm
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Menggantikan:
+  - Batas sumber evolusi Flooded pada D-094 yang sebelumnya hanya mengizinkan evolusi selama Rainy.
+  - Batas sumber Flooded selama Rainy pada D-087 dan D-090 hanya sejauh keputusan tersebut menyebut Rainy sebagai satu-satunya cuaca evolusi. Penghapusan jalur WaterLevel tinggi pada D-087 tetap berlaku.
+- Konteks: Pemilik menegaskan bahwa Flooded dapat diperoleh dari hujan yang cukup deras, tetapi bukan dari semua cuaca basah. Rainy dan Thunderstorm termasuk hujan; Drizzle hanya gerimis ringan dan Misty bukan hujan.
+- Keputusan:
+  - Mutation Flooded hanya dapat diperoleh melalui evolusi Wet → Flooded selama **Rainy** atau **Thunderstorm**.
+  - Peluang evolusi Flooded adalah **1,0% per buah per tick** pada Rainy dan **1,0% per buah per tick** pada Thunderstorm.
+  - Drizzle tidak memberikan roll evolusi Flooded karena hanya gerimis ringan.
+  - Misty tidak memberikan roll evolusi Flooded karena bukan cuaca hujan.
+  - Buah harus sudah memiliki Wet sebelum tick berjalan untuk melakukan roll evolusi. Buah yang baru memperoleh Wet pada tick berjalan tidak melakukan roll Flooded pada tick yang sama.
+  - Jika evolusi berhasil, Flooded menggantikan Wet. Wet tidak lagi tercatat pada buah.
+  - Flooded tidak diperoleh dari WaterLevel tinggi. Batas satu kali per buah tetap berlaku.
+  - Peluang Wet 2,5% per tick pada Drizzle, Rainy, Misty, dan Thunderstorm tetap mengikuti D-086/D-094.
+- Dampak:
+  - GDD, PRD Spring, Mutation Database, dan README harus mencatat Rainy serta Thunderstorm sebagai sumber evolusi Flooded; Drizzle dan Misty bukan sumber evolusi.
+  - D-094 tetap berlaku untuk peluang 1,0%, urutan evaluasi, dan penggantian Wet, dengan cakupan cuaca diperluas oleh keputusan ini.
+  - Tidak ada spec yang dinaikkan menjadi READY.
+
 ### D-127 · Evolusi Shocked menjadi Charged hanya pada sambaran petir lanjutan
 - Tanggal: 2026-12-08
 - Diputuskan oleh: Pemilik proyek
