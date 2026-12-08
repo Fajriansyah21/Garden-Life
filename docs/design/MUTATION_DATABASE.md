@@ -190,7 +190,25 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 
 Pantulan cahaya lembut boleh dipakai sebagai detail visual statis pada droplet. Ukuran dan penempatan droplet per model buah merupakan detail art implementation dan tidak mengubah identitas visual yang disetujui. Rarity Common tidak mengubah peluang roll, Mutation Value, atau rumus harga jual.
 
-### 9.1 Catatan interpretasi dan konflik yang harus direkonsiliasi
+### 9.2 Identitas Mutation Flooded · D-123
+
+| Field | Nilai |
+|---|---|
+| Rarity | Uncommon |
+| Visual Identity | Water Coating: lapisan air bening/transparan menutupi seluruh permukaan buah |
+| Visual Treatment | Warna dan tekstur asli buah tetap terlihat; pantulan basah lebih kuat daripada Wet |
+| Visual Motion | Statis; tidak mengalir atau bergerak |
+| Animation / Particles | Tidak ada animasi, tetesan jatuh, ripple, atau partikel tambahan |
+| Gameplay Effect | None; tidak mengubah atribut gameplay |
+| Mutation Value | +2,5 (D-101) |
+| Chance | 1,0% per buah per tick selama Rainy, hanya jika buah sudah memiliki Wet sebelum tick berjalan (D-094) |
+| Source | Evolusi Wet → Flooded selama Rainy (D-087/D-088/D-094) |
+| Eligibility | Mengikuti aturan universal D-084; syarat evolusi Wet mengikuti D-094 |
+| Evolution | Wet → Flooded; Flooded menggantikan Wet (D-088/D-090) |
+
+Lapisan harus cukup transparan agar warna dan tekstur asli buah tetap terbaca. Hindari tampilan berlendir, busuk, atau seperti material gel. Rarity Uncommon tidak mengubah peluang roll, Mutation Value, atau rumus harga jual. Detail material, intensitas refleksi, dan optimasi per model buah merupakan pekerjaan art/technical implementation.
+
+### 9.3 Catatan interpretasi dan konflik yang harus direkonsiliasi
 
 1. **Flooded pada Thunderstorm dicatat sebagai sumber aktif dalam draft ini**, dengan peluang 1%/tick dan operasi evolusi Wet → Flooded. Ini memperluas sumber Flooded dari aturan D-087/D-094 yang sebelumnya membatasi evolusi pada Rainy. Perubahan ini belum menggantikan keputusan lama.
 2. Flooded tetap tercatat pada Rainy sesuai baseline sebelumnya. Dengan demikian, draft ini mencatat Rainy **dan** Thunderstorm sebagai sumber evolusi Flooded.
