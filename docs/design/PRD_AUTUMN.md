@@ -1,7 +1,7 @@
 # PRD: Musim Autumn (Garden Life - First Release)
 
 **Status dokumen:** DRAFT · Arah roster direvisi melalui D-112  
-**Terakhir diperbarui:** 2026-12-06
+**Terakhir diperbarui:** 2026-12-08
 
 ## 1. Tujuan
 Autumn berlangsung 30 hari in-game. Identitas musim berfokus pada Cozy Harvest, pembersihan daun, pengolahan bahan organik, serta suasana hangat dan berwarna melalui Golden Hour dan Rainbow.
@@ -14,24 +14,24 @@ Autumn berlangsung 30 hari in-game. Identitas musim berfokus pada Cozy Harvest, 
 - Status Frosted tidak digunakan sebagai status Autumn. Frosted telah digabungkan ke jalur Frozen sesuai D-104.
 
 ## 3. Roster cuaca Autumn
-| Cuaca | Mutation | Peluang baseline Mutation | Bobot cuaca | Durasi episode |
-|---|---|---:|---:|---:|
-| Sunny | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Cloudy | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Windy | Tidak ada | - | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rainy | Wet | **2,5%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rainy | Flooded | **2,5%/tick (Evolution)** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Leaffall | Fall | **0,5%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Golden Hour | Shiny | **1,0%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
-| Rainbow | Prismatic | **0,25%/tick** | BELUM DIPUTUSKAN | BELUM DIPUTUSKAN |
+| Cuaca | Mutation | Peluang baseline Mutation | Bobot | Persentase | Durasi episode |
+|---|---|---:|---:|---:|---|
+| Sunny | Tidak ada | - | 30 | 30% | 10 menit (20 tick) |
+| Cloudy | Tidak ada | - | 20 | 20% | 10 menit (20 tick) |
+| Windy | Tidak ada | - | 15 | 15% | 10 menit (20 tick) |
+| Rainy | Wet; Flooded bersyarat | 2,5%/tick masing-masing | 15 | 15% | 10 menit (20 tick) |
+| Leaffall | Fall | 0,5%/tick | 10 | 10% | 10 menit (20 tick) |
+| Golden Hour | Shiny | 1,0%/tick | 7 | 7% | 10 menit (20 tick) |
+| Rainbow | Prismatic | 0,25%/tick | 3 | 3% | 10 menit (20 tick) |
+| **Total** | — | — | **100** | **100%** | — |
 
 Aturan roster:
 - Roster Autumn tidak mencakup Drizzle, Misty, atau Frost.
 - Drizzle dan Misty tetap dapat digunakan sebagai definisi Shared Weather untuk musim lain. Keberadaannya di Shared Weather Spec tidak berarti keduanya muncul pada Autumn.
-- Bobot lama D-054 (35/20/15/10/8/7/5) tidak berlaku karena roster berubah. Jangan menyalin bobot atau durasi lama ke roster baru.
-- Cuaca tidak mengulang dirinya sendiri langsung hanya jika aturan tersebut tetap berlaku setelah audit scheduler; detail scheduler perlu diverifikasi terhadap sistem cuaca global.
+- Bobot lama D-054 (35/20/15/10/8/7/5) tidak berlaku karena roster berubah. Bobot baru dan durasi seragam 10 menit disetujui melalui D-117.
+- D-117 menetapkan bobot dan durasi Autumn, tetapi tidak menetapkan algoritme scheduler global atau memastikan bobot diterapkan tanpa syarat pada setiap episode. Aturan tidak mengulang cuaca langsung dari D-048 bersifat khusus Spring sampai keputusan lintas musim menyatakan sebaliknya. Audit scheduler global masih terbuka.
 - 1 tick = 30 detik, mengikuti sistem waktu yang sudah berlaku.
-- Peluang Fall adalah 0,5% per buah eligible per tick. Peluang kumulatif tidak ditetapkan karena durasi episode Leaffall belum ditentukan.
+- Setiap episode cuaca berdurasi 10 menit = 20 tick (1 tick = 30 detik). Peluang Mutation tetap di-roll per buah eligible per tick saat cuaca sumber aktif; bobot cuaca bukan multiplier peluang Mutation.
 
 ## 4. Mutation Autumn
 | Mutation | Sumber | Peluang baseline | Rarity | Mutation Value | Status |
@@ -47,7 +47,7 @@ Catatan:
 - Flooded adalah Evolution Wet → Flooded. Roll 2,5% hanya dilakukan jika buah sudah memiliki Wet sebelum tick berjalan; Wet yang baru diperoleh pada tick yang sama tidak langsung dapat berevolusi, mengikuti urutan D-094.
 - Fall +3,5, Shiny +4,0, dan Prismatic +6,0 ditetapkan melalui D-113. Nilai bersifat aditif sesuai D-101.
 - Shiny dan Prismatic menggunakan Continuous Roll per tick. Rarity, efek, visual identity, serta eligibility khusus tetap belum diputuskan.
-- Peluang kumulatif untuk seluruh Mutation Autumn belum ditetapkan karena durasi episode cuaca baru belum diputuskan.
+- Ilustrasi jika satu buah eligible mengalami 20 roll independen pada cuaca sumber yang sama: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya jika buah sudah memiliki Wet sebelum semua evaluasi dan tetap eligible. Ini bukan peluang universal dan tidak dikalikan dengan bobot cuaca.
 - **Prismatic Mutation berbeda dari Variant Rainbow.** Prismatic dicatat sebagai Mutation dan tidak boleh memakai Variant Factor Rainbow. Visual dan ekonomi keduanya harus dibedakan sebelum balancing.
 - Chill tidak termasuk roster Autumn. Tidak ada roll Chill pada Autumn.
 
@@ -91,10 +91,11 @@ Catatan:
 1. Autumn berlangsung 30 hari in-game.
 2. Roster Autumn hanya Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow.
 3. Drizzle, Misty, Frost, dan Chill tidak muncul sebagai cuaca/Mutation Autumn.
-4. Bobot cuaca dan durasi episode tetap ditandai BELUM DIPUTUSKAN sampai disetujui.
+4. Bobot dan durasi episode mengikuti D-117: bobot total 100 dan semua cuaca berlangsung 10 menit (20 tick).
 5. Fall menggunakan baseline 0,5% per buah eligible per tick dan Mutation Value +3,5.
 6. Peluang baseline Autumn mengikuti D-113: Wet 2,5%/tick; Flooded 2,5%/tick sebagai evolusi bersyarat; Fall 0,5%/tick; Shiny 1,0%/tick; Prismatic 0,25%/tick.
 7. Prismatic Mutation tidak diperlakukan sebagai Variant Rainbow.
 8. Sistem Leaf Accumulation tetap konsisten dengan aturan yang dipertahankan.
 9. Tidak ada mekanik tanaman mati, poin kompos tanaman mati, atau Revive Robux yang tersisa sebagai aturan aktif.
 10. Tidak ada spec yang dinaikkan menjadi READY.
+11. Scheduler global dan penerapan aturan Spring ke Autumn tidak diasumsikan; aturan yang belum ditetapkan tetap ditandai terbuka.

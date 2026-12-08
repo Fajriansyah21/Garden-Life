@@ -212,7 +212,7 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 
 ## 11. Roster Mutation Autumn · Revisi D-112
 
- > **Status: parameter peluang dan Mutation Value disetujui melalui D-113.** Roster mengikuti D-112; rarity, visual identity, efek gameplay, eligibility khusus Shiny/Prismatic, bobot cuaca, dan durasi episode tetap BELUM DIPUTUSKAN.
+ > **Status:** roster mengikuti D-112; peluang dan Mutation Value mengikuti D-113; bobot serta durasi episode cuaca Autumn mengikuti D-117. Rarity, visual identity, efek gameplay, eligibility khusus Shiny/Prismatic, dan scheduler global tetap BELUM DIPUTUSKAN.
 
 | Cuaca | Mutation | Mekanisme perolehan | Peluang baseline | Mutation Value | Status / syarat |
 |---|---|---|---:|---:|---|
@@ -230,8 +230,8 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 - Chill tidak lagi menjadi Mutation Autumn. Jangan menghapus definisi atau kemungkinan sumber lintas musim sebelum audit Winter.
 - Frost hari 25–27, Frost 10% per pemilihan cuaca, dan episode Frost 10 menit tidak berlaku pada Autumn.
 - Klasifikasi toleransi dingin global tetap dipertahankan untuk Winter sesuai D-071.
-- Bobot cuaca Autumn lama D-054 tidak berlaku. Durasi episode roster baru juga belum ditetapkan.
-- Peluang dan Mutation Value Autumn mengikuti D-113. Peluang kumulatif belum ditetapkan karena durasi episode Autumn belum diputuskan.
+- Bobot lama D-054 tidak berlaku. Bobot dan durasi episode Autumn ditetapkan melalui D-117; semua cuaca berdurasi 10 menit (20 tick). D-117 tidak menetapkan algoritme scheduler, aturan no-repeat, event, atau transisi musim.
+- Peluang baseline dan Mutation Value Autumn mengikuti D-113. Ilustrasi 20 roll independen: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. Flooded 39,73% hanya jika buah sudah memiliki Wet sebelum semua 20 evaluasi dan tetap eligible. Angka ini tidak mencakup peluang episode cuaca terpilih.
 - Shiny dan Prismatic menggunakan Continuous Roll per tick. Rarity, visual identity, efek gameplay, dan eligibility khusus keduanya tetap belum ditetapkan.
 - Prismatic adalah Mutation, bukan Variant Rainbow, dan tidak menggunakan Variant Factor Rainbow.
 - Urutan evaluasi Wet/Flooded mengikuti D-094: Wet yang baru diperoleh pada tick berjalan tidak langsung eligible untuk evolusi Flooded pada tick yang sama.
@@ -276,3 +276,21 @@ Mutation Database tidak boleh mengubah status keputusan. Informasi yang hanya te
 | Rekonsiliasi PRD dan Shared Weather Spec | Pekerjaan lanjutan |
 
 **Batas pekerjaan dokumen ini:** bagian Summer mencatat baseline roster dan Mutation Value yang disetujui melalui D-110. Dokumen ini belum menetapkan efek gameplay, visual identity, atau aturan pengecualian baru. Peluang dan Mutation Value Autumn telah ditetapkan melalui D-113. Winter: cadence Continuous Roll dan peluang Glacial 0,1%/tick ditetapkan melalui D-114; peluang baseline dan rarity ditetapkan melalui D-115; Mutation Value ditetapkan melalui D-116. Visual, efek, serta bobot/durasi cuaca masih memerlukan audit.
+
+
+### 11.2 Distribusi cuaca dan peluang ilustratif (D-117)
+| Cuaca | Bobot | Persentase | Durasi |
+|---|---:|---:|---:|
+| Sunny | 30 | 30% | 10 menit / 20 tick |
+| Cloudy | 20 | 20% | 10 menit / 20 tick |
+| Windy | 15 | 15% | 10 menit / 20 tick |
+| Rainy | 15 | 15% | 10 menit / 20 tick |
+| Leaffall | 10 | 10% | 10 menit / 20 tick |
+| Golden Hour | 7 | 7% | 10 menit / 20 tick |
+| Rainbow | 3 | 3% | 10 menit / 20 tick |
+| **Total** | **100** | **100%** | — |
+
+- Satu tick adalah 30 detik. Bobot adalah parameter distribusi Autumn yang disetujui; dokumen ini tidak menetapkan algoritme scheduler global, no-repeat, event, atau transisi musim.
+- Peluang kumulatif ilustratif setelah 20 roll independen memakai rumus 1 - (1-p)^20: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%.
+- Flooded 39,73% hanya ilustrasi bersyarat ketika buah sudah memiliki Wet sebelum seluruh evaluasi dan tetap eligible selama semua 20 tick. Jika syarat tidak terpenuhi, peluangnya berbeda. Jangan mengalikan peluang roll tersebut dengan bobot cuaca atau menyebutnya peluang universal.
+- D-117 tidak mengubah peluang baseline, Mutation Value, atau mekanisme evolusi yang ditetapkan D-113.
