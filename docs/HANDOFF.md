@@ -1,3 +1,33 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Evolusi Shocked → Charged D-127)
+- Selesai:
+  - Pemilik menetapkan bahwa Charged hanya dapat muncul ketika buah yang sudah memiliki Shocked terkena sambaran petir berikutnya.
+  - Sambaran pertama memberikan Shocked 100% dan tidak melakukan roll Charged.
+  - Setiap sambaran lanjutan yang mengenai buah ber-Shocked melakukan roll Charged 15% per buah per sambaran.
+  - Jika gagal, buah tetap Shocked dan dapat mencoba lagi pada sambaran berikutnya. Jika berhasil, Charged menggantikan Shocked.
+  - Charged bersifat permanen; sambaran berikutnya tidak mengubah atau melakukan roll ulang.
+  - Mutation Value tetap Shocked +4,0 dan Charged +6,0; tidak ada perubahan rarity, visual identity, efek gameplay, atau eligibility.
+  - D-127 ditambahkan sebagai keputusan baru yang menggantikan timing roll Charged lama pada D-094/D-101. Identitas Shocked/Charged D-093 dan nilai Charged D-103 tetap berlaku.
+  - GDD diperbarui ke v3.77; README, PRD Spring, dan Mutation Database diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.77)
+  - docs/DECISIONS.md (D-127)
+  - docs/design/PRD_SPRING.md
+  - docs/design/MUTATION_DATABASE.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan diterapkan langsung ke `main`.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Berikutnya:
+  - Audit berikutnya dapat melanjutkan ke Mutation Spring lainnya atau rekonsiliasi sumber Flooded pada Thunderstorm yang masih ditandai sebagai konflik draft.
+- Pertanyaan terbuka:
+  - Tidak ada pertanyaan terbuka untuk aturan evolusi Shocked → Charged setelah D-127.
+- Asumsi / risiko:
+  - Peluang 15% dihitung independen untuk setiap buah yang sudah memiliki Shocked pada setiap sambaran lanjutan yang mengenainya.
+  - D-127 tidak mengubah batas maksimal sambaran per plot per episode atau aturan Thunderstorm lainnya.
+
+---
+
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Scheduler cuaca Autumn D-119)
 - Selesai:
   - Pemilik menyetujui Weighted Random independen untuk setiap pemilihan episode Autumn.
