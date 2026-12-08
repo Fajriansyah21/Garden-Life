@@ -2506,3 +2506,26 @@ Entri terbaru di paling atas.
   - Apakah Autumn memiliki event cuaca khusus.
   - Bagaimana pemilihan cuaca pada transisi musim/Soft Transition, termasuk akhir Autumn menuju Winter.
   - Apakah scheduler musim lain menggunakan algoritme yang sama.
+
+
+### D-121 · Tidak ada event cuaca khusus Autumn pada First Release
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Pertanyaan terbuka pada D-119 dan D-120 mengenai kemungkinan event cuaca khusus Autumn.
+- Konteks: Pemilik menyetujui agar identitas cuaca Autumn pada First Release tetap berfokus pada roster reguler dan aktivitas khas musim, tanpa menambah event cuaca khusus.
+- Keputusan:
+  - Autumn **tidak memiliki event cuaca khusus** di luar tujuh cuaca reguler pada First Release.
+  - Roster cuaca Autumn tetap mengikuti D-112 dan parameter bobot/durasi D-117: Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow.
+  - Scheduler serta cuaca pembuka Autumn tetap mengikuti D-119 dan D-120.
+  - Leaffall dan sistem Leaf Accumulation tetap dipertahankan sebagai bagian identitas gameplay Autumn; keputusan ini tidak menghapus aktivitas tersebut atau efek reguler cuaca Leaffall.
+  - D-121 hanya menetapkan ketiadaan event cuaca khusus Autumn pada First Release. Keputusan ini tidak mengubah roster, bobot, durasi, peluang Mutation, Mutation Value, scheduler, cuaca pembuka, maupun aturan Soft Transition.
+- Dampak:
+  - Identitas Autumn tetap dibentuk oleh tujuh cuaca reguler, Leaf Accumulation, serta Mutation Fall, Shiny, dan Prismatic.
+  - Tidak ada rantai event, event cuaca tambahan, atau pemicu event khusus Autumn yang perlu ditambahkan ke scope First Release.
+  - Scope dan kompleksitas cuaca Autumn tetap lebih sederhana tanpa mengurangi aktivitas khas Leaffall.
+  - Tidak ada sumber atau sink Life Coin baru, perubahan ekonomi, atau perubahan scope Vertical Slice.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec yang dinaikkan menjadi READY.
+- Hal yang belum diputuskan:
+  - Pemilihan cuaca pada transisi musim/Soft Transition.
+  - Apakah scheduler musim lain menggunakan algoritme yang sama dengan Autumn.
