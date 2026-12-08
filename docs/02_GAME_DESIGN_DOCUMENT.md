@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.62 · **Terakhir diubah:** 2026-12-06
+**Versi:** 3.63 · **Terakhir diubah:** 2026-12-08
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -152,16 +152,17 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
   | Sunny | Tidak ada | - |
   | Cloudy | Tidak ada | - |
   | Windy | Tidak ada | - |
-  | Rainy | Wet | BELUM DIPUTUSKAN |
-  | Rainy | Flooded | BELUM DIPUTUSKAN |
+  | Rainy | Wet | 2,5%/tick |
+  | Rainy | Flooded | 2,5%/tick (Evolution; Wet harus sudah dimiliki sebelum tick) |
   | Leaffall | Fall | 0,5%/tick |
-  | Golden Hour | Shiny | BELUM DIPUTUSKAN |
-  | Rainbow | Prismatic | BELUM DIPUTUSKAN |
+  | Golden Hour | Shiny | 1,0%/tick |
+  | Rainbow | Prismatic | 0,25%/tick |
 
-- Fall 0,5%/tick adalah baseline yang diberikan pemilik. Rarity dan Mutation Value Fall belum ditetapkan.
-- Shiny dan Prismatic adalah nama Mutation yang berasal dari Golden Hour dan Rainbow. Peluang, rarity, Mutation Value, efek, visual identity, dan cadence keduanya belum ditetapkan.
-- **Prismatic bukan Variant Rainbow.** Keduanya harus dipisahkan secara data, visual, dan ekonomi. Prismatic tidak otomatis memakai Variant Factor Rainbow.
-- Peluang Wet dan Flooded pada Rainy Autumn belum ditetapkan. Jangan menyalin peluang dari tabel Shared Weather lama tanpa rekonsiliasi eksplisit.
+- Peluang baseline dan Mutation Value Autumn ditetapkan melalui D-113: Wet +1,5; Flooded +2,5; Fall +3,5; Shiny +4,0; Prismatic +6,0.
+- Wet menggunakan Continuous Roll 2,5% per buah eligible per tick. Flooded merupakan Evolution Wet → Flooded dengan roll 2,5% per buah eligible per tick, hanya jika Wet sudah dimiliki sebelum tick berjalan; Flooded menggantikan Wet.
+- Fall, Shiny, dan Prismatic menggunakan Continuous Roll sesuai peluang per tick pada tabel. Mutation Value mengikuti model aditif D-101.
+- **Prismatic bukan Variant Rainbow.** Prismatic adalah Mutation, tidak menggunakan Variant Factor Rainbow.
+- Rarity, visual identity, efek gameplay, eligibility khusus Shiny/Prismatic, bobot cuaca, dan durasi episode Autumn tetap BELUM DIPUTUSKAN. Peluang kumulatif tidak ditetapkan sampai durasi episode diketahui.
 - Sistem Leaf Accumulation tetap: Leaffall menaruh daun di plot aktif; Garden Rake mengumpulkan daun ke satu titik; daun dapat diambil satu per satu atau dengan Leaf Basket sekali pakai; daun yang tidak dibersihkan selama 2 hari in-game memberi Blocked dan penalti pertumbuhan 50%.
 - Penghapusan Frost dari Autumn tidak menghapus klasifikasi toleransi dingin global yang masih relevan untuk Winter (D-071). Chill tidak lagi menjadi Mutation Autumn.
 

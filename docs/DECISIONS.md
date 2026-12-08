@@ -2272,3 +2272,32 @@ Entri terbaru di paling atas.
   - Rarity, Mutation Value, efek gameplay, visual identity, serta cadence/eligibility khusus Shiny dan Prismatic.
   - Perbedaan visual dan mekanis Prismatic dari Variant Rainbow.
   - Rarity dan Mutation Value Fall.
+
+
+
+### D-113 · Peluang baseline dan Mutation Value Autumn
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Parameter peluang baseline dan Mutation Value Autumn yang masih terbuka pada D-112.
+- Konteks: Setelah roster Autumn direvisi melalui D-112, pemilik menyetujui parameter peluang dan nilai ekonomi untuk Mutation Autumn. Keputusan ini melengkapi D-112 tanpa mengubah roster, durasi musim, maupun keputusan peluang Spring dan Summer.
+- Keputusan:
+  - **Rainy → Wet:** Continuous Roll sebesar **2,5% per buah eligible per tick**. Mutation Value Wet tetap **+1,5** sesuai model universal D-101–D-103.
+  - **Rainy → Flooded:** Evolution Wet → Flooded sebesar **2,5% per buah eligible per tick**, hanya jika buah sudah memiliki Wet sebelum tick yang sedang dievaluasi. Jika berhasil, Flooded menggantikan Wet, bukan menambah Mutation kedua. Mutation Value Flooded tetap **+2,5**.
+  - **Leaffall → Fall:** Continuous Roll sebesar **0,5% per buah eligible per tick**. Mutation Value Fall ditetapkan **+3,5**.
+  - **Golden Hour → Shiny:** Continuous Roll sebesar **1,0% per buah eligible per tick**. Mutation Value Shiny ditetapkan **+4,0**.
+  - **Rainbow → Prismatic:** Continuous Roll sebesar **0,25% per buah eligible per tick**. Mutation Value Prismatic ditetapkan **+6,0**.
+  - Semua Mutation Value bersifat aditif mengikuti D-101. Evolusi menggantikan Mutation asal dan hanya nilai Mutation tujuan yang dihitung.
+  - Prismatic tetap merupakan Mutation, bukan Variant Rainbow, dan tidak menggunakan Variant Factor Rainbow.
+  - Aturan urutan evaluasi D-094 tetap berlaku: Wet diperiksa/diperoleh pada tick berjalan; buah yang baru memperoleh Wet pada tick itu tidak boleh langsung melakukan roll evolusi Flooded pada tick yang sama.
+  - D-113 hanya menetapkan peluang baseline dan Mutation Value Autumn. D-112 tetap berlaku untuk roster Autumn, durasi 30 hari, dan penghapusan Drizzle/Misty/Frost dari roster.
+- Dampak:
+  - Tabel Autumn pada GDD, Mutation Database, dan PRD Autumn diperbarui.
+  - Peluang kumulatif tidak ditetapkan karena durasi episode tiap cuaca Autumn masih BELUM DIPUTUSKAN. 1 tick tetap 30 detik sesuai sistem waktu yang berlaku.
+  - Rarity, visual identity, efek gameplay, eligibility khusus Shiny/Prismatic, bobot cuaca, dan durasi episode tetap BELUM DIPUTUSKAN.
+  - D-113 tidak mengubah peluang Flooded Spring (D-094) atau Summer (D-110), dan tidak mengubah nilai Mutation universal Wet/Flooded.
+  - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+- Hal yang belum diputuskan:
+  - Bobot pemilihan cuaca Autumn dan durasi episode masing-masing cuaca.
+  - Rarity, visual identity, efek gameplay, dan eligibility khusus Shiny serta Prismatic.
+  - Rarity Fall serta detail visual dan efek Mutation Autumn.
