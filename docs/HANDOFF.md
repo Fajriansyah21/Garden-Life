@@ -2309,3 +2309,31 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
 - Asumsi / risiko:
   - Tidak ada event cuaca khusus Autumn pada First Release; ini tidak menghapus tujuh cuaca reguler, Leaffall, atau Leaf Accumulation.
   - D-121 tidak menetapkan aturan Soft Transition maupun scheduler musim lain.
+
+
+---
+
+## 2026-12-08 · ChatGPT Website -> Pemilik (Audit Mutation Wet D-122)
+- Selesai:
+  - Pemilik menetapkan Rarity Wet = Common.
+  - Wet tidak memiliki efek gameplay.
+  - Visual Wet berupa tetesan air bening kecil yang menempel statis pada permukaan buah.
+  - Tidak ada animasi, efek mengalir, atau partikel tambahan; pantulan cahaya lembut diperbolehkan sebagai detail visual statis.
+  - D-122 ditambahkan secara append-only dan dokumen utama diselaraskan langsung pada branch `main` sesuai instruksi pemilik.
+- File diubah:
+  - `README.md`
+  - `docs/02_GAME_DESIGN_DOCUMENT.md` (v3.72)
+  - `docs/DECISIONS.md` (D-122)
+  - `docs/design/PRD_SPRING.md`
+  - `docs/design/MUTATION_DATABASE.md`
+  - `docs/HANDOFF.md`
+- Status:
+  - Catatan desain D-122 berada di `main`.
+  - PRD Spring dan Mutation Database tetap DRAFT.
+  - Tidak ada spec yang dinaikkan menjadi READY.
+- Berikutnya:
+  - Melanjutkan audit Mutation Flooded: rarity, efek gameplay, dan visual identity.
+- Pertanyaan terbuka:
+  - Rarity, efek gameplay, visual identity, dan animasi Flooded.
+- Asumsi yang perlu dicek:
+  - Tidak ada angka atau efek gameplay baru untuk Wet; seluruh parameter sumber, peluang, eligibility, evolusi, dan nilai ekonomi tetap mengikuti D-084, D-086, D-088/D-090, D-094, dan D-101.
