@@ -1,6 +1,6 @@
 # PRD: Musim Autumn (Garden Life - First Release)
 
-**Status dokumen:** DRAFT · Parameter Autumn mengikuti D-112 sampai D-119  
+**Status dokumen:** DRAFT · Parameter Autumn mengikuti D-112 sampai D-121  
 **Terakhir diperbarui:** 2026-12-08
 
 ## 1. Tujuan
@@ -32,7 +32,7 @@ Aturan roster:
 - Scheduler Autumn menggunakan Weighted Random independen setiap episode sesuai D-119. Setiap kali episode selesai, ambil satu bilangan bulat acak seragam 1–100 dan petakan ke bobot D-117: 1–30 Sunny; 31–50 Cloudy; 51–65 Windy; 66–80 Rainy; 81–90 Leaffall; 91–97 Golden Hour; 98–100 Rainbow.
 - Tidak ada filter atau reroll berdasarkan cuaca sebelumnya. Cuaca yang sama boleh muncul berturut-turut. Bobot merupakan peluang pada setiap pemilihan episode, bukan kuota atau urutan yang harus dipenuhi.
 - Saat Autumn dimulai, episode pertama selalu **Sunny** selama 10 menit (20 tick) sesuai D-120. Setelah episode pembuka selesai, pemilihan kembali ke Weighted Random independen D-119; Sunny dapat terpilih lagi.
-- D-119 dan D-120 hanya mengatur scheduler Autumn dan cuaca pembukanya. Event khusus dan pemilihan cuaca pada transisi musim/Soft Transition masih belum ditetapkan. Scheduler musim lain tidak otomatis mengikuti aturan ini.
+- D-119 dan D-120 mengatur scheduler Autumn dan cuaca pembukanya. Berdasarkan D-121, Autumn tidak memiliki event cuaca khusus di luar tujuh cuaca reguler pada First Release. Leaffall dan Leaf Accumulation tetap menjadi bagian identitas musim. Pemilihan cuaca pada transisi musim/Soft Transition masih belum ditetapkan. Scheduler musim lain tidak otomatis mengikuti aturan Autumn.
 - 1 tick = 30 detik, mengikuti sistem waktu yang sudah berlaku.
 - Setiap episode cuaca berdurasi 10 menit = 20 tick (1 tick = 30 detik). Peluang Mutation tetap di-roll per buah eligible per tick saat cuaca sumber aktif; bobot cuaca bukan multiplier peluang Mutation.
 
@@ -105,4 +105,4 @@ Catatan:
 11. Tidak ada mekanik tanaman mati, poin kompos tanaman mati, atau Revive Robux yang tersisa sebagai aturan aktif.
 12. Tidak ada spec yang dinaikkan menjadi READY.
 13. Scheduler Autumn mengikuti Weighted Random independen D-119; cuaca yang sama boleh muncul berturut-turut.
-14. Cuaca awal Autumn, event khusus, dan pemilihan pada transisi musim/Soft Transition tetap ditandai belum diputuskan.
+14. Autumn tidak memiliki event cuaca khusus pada First Release sesuai D-121; pemilihan cuaca pada transisi musim/Soft Transition tetap belum diputuskan.

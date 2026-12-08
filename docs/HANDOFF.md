@@ -2279,3 +2279,33 @@ Entri terbaru di paling atas. Setiap sesi ChatGPT atau Claude berakhir dengan sa
 - Asumsi yang perlu dicek:
   - Peluang kumulatif belum dihitung sebagai aturan final karena durasi episode masing-masing cuaca belum ditetapkan.
   - Roll per tick mengikuti fondasi 1 tick = 30 detik dan eligibilitas buah pada D-084.
+
+---
+
+## 2026-12-08 · ChatGPT Website -> Pemilik (Event Cuaca Autumn D-121)
+- Selesai:
+  - Pemilik menyetujui bahwa Autumn tidak memiliki event cuaca khusus di luar tujuh cuaca reguler pada First Release.
+  - Leaffall dan Leaf Accumulation tetap dipertahankan sebagai identitas gameplay Autumn.
+  - D-121 ditambahkan secara append-only; D-119 dan D-120 tetap berlaku untuk scheduler serta cuaca pembuka Autumn.
+  - GDD diperbarui ke v3.71; README, PRD Autumn, dan Shared Weather Spec diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.71)
+  - docs/DECISIONS.md (D-121)
+  - docs/design/PRD_AUTUMN.md
+  - docs/design/SHARED_WEATHER_SPEC.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan diajukan melalui branch `design/autumn-no-special-weather-event-d121` untuk ditinjau melalui Pull Request.
+  - Tidak ada perubahan pada main sebelum PR di-merge oleh pemilik.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Berikutnya:
+  - Bahas aturan pemilihan cuaca selama Soft Transition dan pada batas pergantian musim.
+  - Setelah itu, tentukan apakah musim lain memakai scheduler yang sama atau konfigurasi scheduler per musim.
+- Pertanyaan terbuka:
+  - Bagaimana pemilihan cuaca selama Soft Transition hari 28–30 pada masing-masing pasangan musim.
+  - Bagaimana episode cuaca ditutup/dimulai tepat saat kalender berpindah musim.
+  - Apakah scheduler Spring, Summer, Autumn, dan Winter memakai satu algoritme yang sama atau profil per musim.
+- Asumsi / risiko:
+  - Tidak ada event cuaca khusus Autumn pada First Release; ini tidak menghapus tujuh cuaca reguler, Leaffall, atau Leaf Accumulation.
+  - D-121 tidak menetapkan aturan Soft Transition maupun scheduler musim lain.
