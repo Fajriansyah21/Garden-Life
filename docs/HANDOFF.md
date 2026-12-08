@@ -1,3 +1,29 @@
+## 2026-12-08 · ChatGPT Website -> Pemilik (Sumber evolusi Flooded D-128)
+- Selesai:
+  - Pemilik mengonfirmasi Flooded dapat berevolusi dari Wet selama Rainy dan Thunderstorm.
+  - Peluang Flooded ditetapkan sama pada kedua cuaca: 1,0% per buah per tick.
+  - Drizzle tidak memberikan evolusi Flooded karena hanya gerimis ringan; Misty tidak memberikan evolusi Flooded karena bukan cuaca hujan.
+  - Buah harus sudah memiliki Wet sebelum tick berjalan. Wet yang baru diperoleh tidak langsung melakukan roll Flooded pada tick yang sama.
+  - Jika berhasil, Flooded menggantikan Wet. Jalur dari WaterLevel tinggi tetap dihapus.
+  - D-128 ditambahkan sebagai keputusan baru yang memperluas sumber cuaca evolusi pada D-094; aturan lain D-094 tetap berlaku.
+  - GDD diperbarui ke v3.78; README, PRD Spring, dan Mutation Database diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.78)
+  - docs/DECISIONS.md (D-128)
+  - docs/design/PRD_SPRING.md
+  - docs/design/MUTATION_DATABASE.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan diterapkan langsung ke `main`.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Berikutnya:
+  - Lanjutkan audit Mutation Spring berikutnya atau audit konsistensi dokumen cuaca bersama secara terpisah.
+- Pertanyaan terbuka:
+  - Tidak ada pertanyaan terbuka untuk sumber dan peluang evolusi Flooded Spring.
+- Asumsi / risiko:
+  - Tidak ada asumsi baru. Peluang 1,0% berlaku independen per buah per tick pada Rainy dan Thunderstorm.
+
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Evolusi Shocked → Charged D-127)
 - Selesai:
   - Pemilik menetapkan bahwa Charged hanya dapat muncul ketika buah yang sudah memiliki Shocked terkena sambaran petir berikutnya.
