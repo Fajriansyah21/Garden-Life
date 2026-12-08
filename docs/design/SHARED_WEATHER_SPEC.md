@@ -16,13 +16,12 @@
 - Multiplier Wet global = 2,5%/tick.
 
 ## 2. Status Priority
-```text
-Dead > Uprooted > Rest > Frozen > Frosted > Overwatered > Blocked > Windblown > Normal
-```
+- Urutan berikut dari D-061 bersifat historis dan **tidak dapat dipakai sebagai urutan aktif**: Dead dihapus sebagai kondisi akibat lingkungan (D-104/D-108), Frosted digabung ke Frozen (D-104), dan Overwatered berganti nama menjadi Overwater dengan efek/pemulihan D-107.
+- Urutan prioritas lengkap antarstatus setelah perubahan tersebut belum ditemukan dalam keputusan yang dibaca. Jangan menyimpulkan urutan baru dari daftar lama; perlu keputusan atau spec status yang diselaraskan sebelum implementasi.
 
 ## 3. Rules Matrix
 - **Rest:** WaterLevel freeze, kebal mutasi/cuaca, butuh Season Pill/Greenhouse/musim cocok.
 - **Frozen:** Butuh Heater (salju hilang tidak menghapus Frozen).
-- **Uprooted:** Menyimpan status lama (Blocked/Frosted/Windblown). Trowel tanam ulang.
-- **Greenhouse:** Masih bisa Overwatered. Kebal badai/mutasi/Rest.
-- **Meltwater:** 1 Snow Block -> 5 min -> Meltwater Bottle (+1,000 WaterLevel). Dilarang saat Overwatered.
+- **Uprooted:** Menyimpan status sementara yang relevan (Blocked/Frozen/Windblown); prioritas/penanganan konflik antarstatus belum diperbarui di spec ini. Trowel tanam ulang.
+- **Greenhouse:** Masih bisa mengalami Overwater. Kebal badai/mutasi/Rest.
+- **Meltwater:** 1 Snow Block -> 5 min -> Meltwater Bottle (+1,000 WaterLevel). Dilarang saat Overwater.
