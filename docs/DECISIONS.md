@@ -2612,3 +2612,25 @@ Entri terbaru di paling atas.
   - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, eligibility, atau aturan evolusi.
 - Hal yang belum diputuskan:
   - Detail teknis implementasi material kabut, tingkat transparansi, intensitas visual per model buah, dan optimasi aset; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
+
+### D-126 · Rarity, visual identity, dan efek gameplay Mutation Shocked
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Konteks: Audit identitas Mutation Spring dilanjutkan ke Shocked. Sumber Shocked berasal dari sambaran petir Thunderstorm dan identitas konseptualnya sebagai dampak listrik langsung telah dicatat pada D-093. Rarity, efek gameplay, bentuk visual, dan animasi perlu dipastikan.
+- Keputusan:
+  - Rarity Mutation **Shocked** adalah **Epic**.
+  - Shocked **tidak memiliki efek gameplay**. Shocked tidak mengubah pertumbuhan, produksi buah, ukuran buah, WaterLevel, atau atribut gameplay tanaman/buah lainnya.
+  - Visual identity Shocked adalah **Yellow Electric Arcs**: beberapa garis kilatan listrik kecil bercabang berwarna kuning yang menempel pada permukaan buah.
+  - Kilatan listrik menggunakan warna kuning terang; bagian pusat kilatan boleh mendekati putih untuk memberi kontras, selama identitas utamanya tetap kuning.
+  - Garis kilatan dibuat kecil dan tersebar pada permukaan buah, bukan satu bentuk petir besar yang menutupi buah. Bentuk dasar buah harus tetap mudah dikenali.
+  - Visual bersifat **statis**. Tidak ada animasi gerakan, kedipan, partikel, atau efek listrik tambahan.
+  - Keputusan ini tidak mengubah sumber Shocked dari sambaran Thunderstorm, pemberian Shocked 100% pada buah di tanaman yang terkena sambaran, eligibility universal, atau Mutation Value +4,0. Parameter tersebut tetap mengikuti D-084, D-093, D-094, dan D-101.
+  - Keputusan ini tidak merekonsiliasi atau mengubah aturan evolusi Shocked → Charged. Aturan dan konflik interpretasi yang sudah tercatat pada D-094 serta catatan draft PRD/Mutation Database tetap terbuka untuk audit terpisah.
+- Dampak:
+  - GDD, PRD Spring, dan Mutation Database mencatat Shocked sebagai Epic, tanpa efek gameplay, dengan beberapa garis kilatan listrik kecil bercabang berwarna kuning yang statis.
+  - PRD Spring dan Mutation Database tetap DRAFT; keputusan ini tidak menaikkan status PRD atau spec fitur menjadi READY.
+  - Tidak ada perubahan pada peluang, ekonomi, sumber Mutation, eligibility, atau aturan evolusi.
+- Hal yang belum diputuskan:
+  - Detail teknis implementasi seperti material/ketebalan garis kilat, penempatan per model buah, intensitas warna, dan optimasi aset; ditentukan saat art/technical implementation tanpa mengubah identitas visual yang disetujui.
+  - Rekonsiliasi aturan evaluasi Charged dari Shocked tetap memerlukan keputusan terpisah.
