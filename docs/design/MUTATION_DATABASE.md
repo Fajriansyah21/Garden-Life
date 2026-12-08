@@ -208,7 +208,25 @@ Pantulan cahaya lembut boleh dipakai sebagai detail visual statis pada droplet. 
 
 Lapisan harus cukup transparan agar warna dan tekstur asli buah tetap terbaca. Hindari tampilan berlendir, busuk, atau seperti material gel. Rarity Uncommon tidak mengubah peluang roll, Mutation Value, atau rumus harga jual. Detail material, intensitas refleksi, dan optimasi per model buah merupakan pekerjaan art/technical implementation.
 
-### 9.3 Catatan interpretasi dan konflik yang harus direkonsiliasi
+### 9.3 Identitas Mutation Hazy · D-124
+
+| Field | Nilai |
+|---|---|
+| Rarity | Uncommon |
+| Visual Identity | Thin Mist: kabut putih tipis transparan menyelimuti buah |
+| Visual Treatment | Bentuk, warna, dan tekstur asli buah tetap terlihat jelas; intensitas lebih ringan daripada Foggy; bukan lapisan air atau droplets |
+| Visual Motion | Statis |
+| Animation / Particles | Tidak ada animasi gerakan kabut, partikel, efek berkedip, atau gerakan tambahan |
+| Gameplay Effect | None; tidak mengubah atribut gameplay |
+| Mutation Value | +2,5 (D-101) |
+| Chance | 3,0% per buah per tick selama Misty (D-094) |
+| Source | Misty (D-092/D-094) |
+| Eligibility | Mengikuti aturan universal D-084 |
+| Evolution | Hazy → Foggy dengan peluang 1,0% per buah per tick; Foggy menggantikan Hazy (D-094/D-102) |
+
+Rarity Uncommon tidak mengubah peluang roll, Mutation Value, atau rumus harga jual. Keputusan D-124 hanya menetapkan identitas Hazy dan tidak mengubah sumber, eligibility, cadence, peluang, atau aturan evolusi. Detail material, transparansi, intensitas visual per model buah, dan optimasi merupakan pekerjaan art/technical implementation.
+
+### 9.4 Catatan interpretasi dan konflik yang harus direkonsiliasi
 
 1. **Flooded pada Thunderstorm dicatat sebagai sumber aktif dalam draft ini**, dengan peluang 1%/tick dan operasi evolusi Wet → Flooded. Ini memperluas sumber Flooded dari aturan D-087/D-094 yang sebelumnya membatasi evolusi pada Rainy. Perubahan ini belum menggantikan keputusan lama.
 2. Flooded tetap tercatat pada Rainy sesuai baseline sebelumnya. Dengan demikian, draft ini mencatat Rainy **dan** Thunderstorm sebagai sumber evolusi Flooded.
