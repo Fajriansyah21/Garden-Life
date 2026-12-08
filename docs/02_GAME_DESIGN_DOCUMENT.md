@@ -1,7 +1,7 @@
 # 02 · Game Design Document (GDD)
 
 **Pemilik:** ChatGPT Website (Perancang) · **Penyetuju:** Pemilik proyek
-**Versi:** 3.66 · **Terakhir diubah:** 2026-12-08
+**Versi:** 3.67 · **Terakhir diubah:** 2026-12-08
 
 > Dokumen ini mencatat arah desain yang telah dikonfirmasi. Detail yang belum diputuskan ditandai **BELUM DIPUTUSKAN** atau **ASUMSI** dan tidak boleh dianggap sebagai aturan implementasi.
 
@@ -141,31 +141,42 @@ Loop di atas adalah rancangan konseptual; detail transaksi dan pertumbuhan tetap
 - Summer Shower dan Muggy dapat muncul secara normal tanpa memicu Tornado. Rantai Tornado (Heatwave → Summer Shower → Muggy → Tornado) tetap menjadi sistem pemicu terpisah.
 - Durasi: Sunny 20 menit; lainnya 10 menit. Tidak ada pengulangan cuaca yang sama berturut-turut.
 
-### Musim & cuaca Autumn (D-054 sebagaimana direvisi D-112)
+### Musim & cuaca Autumn (D-054 sebagaimana direvisi D-112, D-117)
 - Durasi Autumn tetap **30 hari in-game**.
-- Roster Autumn saat ini: Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow. Drizzle, Misty, dan Frost tidak termasuk roster Autumn.
-- Bobot pemilihan cuaca dan durasi episode roster baru masih **BELUM DIPUTUSKAN**. Bobot lama D-054 tidak berlaku pada roster baru.
+- Roster Autumn: Sunny, Cloudy, Windy, Rainy, Leaffall, Golden Hour, dan Rainbow. Drizzle, Misty, dan Frost tidak termasuk roster; Chill bukan Mutation Autumn.
+- D-117 menyetujui bobot dan durasi episode Autumn berikut. Total bobot 100; setiap episode berlangsung 10 menit atau 20 tick (1 tick = 30 detik).
+
+  | Cuaca | Bobot | Persentase | Durasi |
+  |---|---:|---:|---:|
+  | Sunny | 30 | 30% | 10 menit (20 tick) |
+  | Cloudy | 20 | 20% | 10 menit (20 tick) |
+  | Windy | 15 | 15% | 10 menit (20 tick) |
+  | Rainy | 15 | 15% | 10 menit (20 tick) |
+  | Leaffall | 10 | 10% | 10 menit (20 tick) |
+  | Golden Hour | 7 | 7% | 10 menit (20 tick) |
+  | Rainbow | 3 | 3% | 10 menit (20 tick) |
+  | **Total** | **100** | **100%** | — |
+
+- Bobot lama D-054 tidak berlaku. D-117 menetapkan parameter Autumn saja; algoritme scheduler global, apakah bobot dipakai pada setiap episode, pengulangan cuaca berturut-turut, event, serta transisi musim/Soft Transition tetap mengikuti aturan global yang berlaku atau menunggu keputusan jika belum didefinisikan. Jangan menganggap aturan Spring otomatis berlaku lintas musim.
 - Tabel Mutation Autumn:
 
-  | Cuaca | Mutation | Peluang baseline |
-  |---|---|---:|
-  | Sunny | Tidak ada | - |
-  | Cloudy | Tidak ada | - |
-  | Windy | Tidak ada | - |
-  | Rainy | Wet | 2,5%/tick |
-  | Rainy | Flooded | 2,5%/tick (Evolution; Wet harus sudah dimiliki sebelum tick) |
-  | Leaffall | Fall | 0,5%/tick |
-  | Golden Hour | Shiny | 1,0%/tick |
-  | Rainbow | Prismatic | 0,25%/tick |
+  | Cuaca | Mutation | Mekanisme | Peluang baseline |
+  |---|---|---|---:|
+  | Sunny | Tidak ada | - | - |
+  | Cloudy | Tidak ada | - | - |
+  | Windy | Tidak ada | - | - |
+  | Rainy | Wet | Continuous Roll | 2,5%/tick |
+  | Rainy | Flooded | Evolution Wet → Flooded | 2,5%/tick* |
+  | Leaffall | Fall | Continuous Roll | 0,5%/tick |
+  | Golden Hour | Shiny | Continuous Roll | 1,0%/tick |
+  | Rainbow | Prismatic | Continuous Roll | 0,25%/tick |
 
-- Peluang baseline dan Mutation Value Autumn ditetapkan melalui D-113: Wet +1,5; Flooded +2,5; Fall +3,5; Shiny +4,0; Prismatic +6,0.
-- Wet menggunakan Continuous Roll 2,5% per buah eligible per tick. Flooded merupakan Evolution Wet → Flooded dengan roll 2,5% per buah eligible per tick, hanya jika Wet sudah dimiliki sebelum tick berjalan; Flooded menggantikan Wet.
-- Fall, Shiny, dan Prismatic menggunakan Continuous Roll sesuai peluang per tick pada tabel. Mutation Value mengikuti model aditif D-101.
-- **Prismatic bukan Variant Rainbow.** Prismatic adalah Mutation, tidak menggunakan Variant Factor Rainbow.
-- Rarity, visual identity, efek gameplay, eligibility khusus Shiny/Prismatic, bobot cuaca, dan durasi episode Autumn tetap BELUM DIPUTUSKAN. Peluang kumulatif tidak ditetapkan sampai durasi episode diketahui.
+- Peluang baseline dan Mutation Value mengikuti D-113: Wet +1,5; Flooded +2,5; Fall +3,5; Shiny +4,0; Prismatic +6,0. Roll dilakukan per buah eligible tiap tick. Greenhouse kebal terhadap Mutation bersumber cuaca; eligibilitas universal mengikuti D-084 dan keputusan terkait.
+- Flooded hanya di-roll jika buah sudah memiliki Wet sebelum tick berjalan. Wet yang baru diperoleh pada tick berjalan tidak eligible untuk evolusi di tick yang sama; jika berhasil, Flooded menggantikan Wet.
+- Dengan 20 roll independen, ilustrasi peluang mendapat setidaknya satu: Wet 39,73%; Fall 9,54%; Shiny 18,21%; Prismatic 4,88%. **Flooded 39,73% hanya ilustrasi** jika buah sudah memiliki Wet sebelum semua 20 evaluasi dan tetap eligible. Angka ini tidak memperhitungkan peluang episode cuaca terpilih. Bobot cuaca menentukan distribusi episode; peluang Mutation dihitung per tick saat cuaca sumber aktif.
+- Rarity, efek gameplay, visual identity, serta eligibility khusus Shiny dan Prismatic tetap **BELUM DIPUTUSKAN**. Prismatic adalah Mutation, bukan Variant Rainbow, dan tidak memakai Variant Factor Rainbow.
 - Sistem Leaf Accumulation tetap: Leaffall menaruh daun di plot aktif; Garden Rake mengumpulkan daun ke satu titik; daun dapat diambil satu per satu atau dengan Leaf Basket sekali pakai; daun yang tidak dibersihkan selama 2 hari in-game memberi Blocked dan penalti pertumbuhan 50%.
-- Penghapusan Frost dari Autumn tidak menghapus klasifikasi toleransi dingin global yang masih relevan untuk Winter (D-071). Chill tidak lagi menjadi Mutation Autumn.
-
+- Penghapusan Frost dari Autumn tidak menghapus klasifikasi toleransi dingin global yang masih relevan untuk Winter (D-071).
 
 ### Rest dan kompos Autumn (D-056, D-063)
 - Status berhenti tumbuh bernama Rest, bukan Dormant. Rest membekukan pertumbuhan sementara dan tidak menyebabkan kematian.
