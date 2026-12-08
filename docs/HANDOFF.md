@@ -18,17 +18,46 @@
   - Belum ada perubahan pada main sampai PR digabungkan oleh pemilik.
   - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
 - Berikutnya:
-  - Tentukan cuaca awal Autumn dan perilaku scheduler pada batas transisi musim.
-  - Evaluasi apakah Autumn memerlukan event cuaca khusus.
+  - Bahas apakah Autumn memerlukan event cuaca khusus.
+  - Tentukan perilaku pemilihan cuaca pada transisi musim/Soft Transition.
 - Pertanyaan terbuka:
-  - Cuaca apa yang menjadi episode pertama saat Autumn dimulai?
   - Apakah ada event khusus Autumn di luar tujuh cuaca roster reguler?
-  - Bagaimana pemilihan cuaca saat transisi musim/Soft Transition?
+  - Bagaimana pemilihan cuaca saat transisi musim/Soft Transition, terutama akhir Autumn menuju Winter?
+  - Apakah scheduler musim lain memakai algoritme yang sama?
 - Asumsi / risiko:
-  - Persentase bobot adalah peluang tiap episode; frekuensi aktual dalam sampel terbatas dapat berbeda.
-  - D-119 hanya mengatur Autumn dan tidak mengubah scheduler musim lain.
-  - Pengulangan cuaca berturut-turut diizinkan.
+  - Persentase bobot adalah peluang tiap episode setelah episode pembuka; frekuensi aktual dalam sampel terbatas dapat berbeda.
+  - D-119 dan D-120 hanya mengatur scheduler Autumn.
+  - Episode Sunny pembuka berlangsung 10 menit; setelahnya cuaca dipilih independen dan dapat berulang.
   
+---
+
+## 2026-12-08 · ChatGPT Website -> Pemilik (Cuaca pembuka Autumn D-120)
+- Selesai:
+  - Pemilik menyetujui Sunny sebagai cuaca pertama saat Autumn dimulai.
+  - Episode Sunny pembuka berlangsung 10 menit / 20 tick. Setelah selesai, pemilihan cuaca kembali menggunakan Weighted Random independen D-119.
+  - Sunny tetap dapat terpilih kembali pada pemilihan acak berikutnya, termasuk dua episode atau lebih berturut-turut.
+  - D-120 ditambahkan; GDD diperbarui ke v3.70; README, PRD Autumn, dan Shared Weather Spec diselaraskan.
+- File diubah:
+  - README.md
+  - docs/02_GAME_DESIGN_DOCUMENT.md (v3.70)
+  - docs/DECISIONS.md (D-120)
+  - docs/design/PRD_AUTUMN.md
+  - docs/design/SHARED_WEATHER_SPEC.md
+  - docs/HANDOFF.md
+- Status:
+  - Perubahan disiapkan pada branch design/autumn-initial-weather-d120 untuk ditinjau melalui Pull Request.
+  - Belum ada perubahan pada main sampai PR digabungkan oleh pemilik.
+  - FEAT-001 dan FEAT-002 tetap DRAFT; tidak ada spec READY.
+- Berikutnya:
+  - Bahas event khusus Autumn dan pemilihan cuaca pada transisi musim/Soft Transition.
+- Pertanyaan terbuka:
+  - Apakah Autumn memiliki event cuaca khusus?
+  - Bagaimana scheduler menangani transisi musim, terutama akhir Autumn menuju Winter?
+  - Apakah musim lain memakai algoritme scheduler yang sama?
+- Asumsi / risiko:
+  - Episode Sunny pembuka memakai durasi seragam Autumn D-117, bukan durasi khusus.
+  - Tidak ada perubahan pada peluang Mutation, ekonomi, atau scope Vertical Slice.
+
 ---
 
 ## 2026-12-08 · ChatGPT Website -> Pemilik (Identitas Mutation Autumn D-118)

@@ -31,7 +31,8 @@ Aturan roster:
 - Bobot lama D-054 (35/20/15/10/8/7/5) tidak berlaku karena roster berubah. Bobot baru dan durasi seragam 10 menit disetujui melalui D-117.
 - Scheduler Autumn menggunakan Weighted Random independen setiap episode sesuai D-119. Setiap kali episode selesai, ambil satu bilangan bulat acak seragam 1–100 dan petakan ke bobot D-117: 1–30 Sunny; 31–50 Cloudy; 51–65 Windy; 66–80 Rainy; 81–90 Leaffall; 91–97 Golden Hour; 98–100 Rainbow.
 - Tidak ada filter atau reroll berdasarkan cuaca sebelumnya. Cuaca yang sama boleh muncul berturut-turut. Bobot merupakan peluang pada setiap pemilihan episode, bukan kuota atau urutan yang harus dipenuhi.
-- D-119 hanya berlaku untuk Autumn. Cuaca pertama saat Autumn dimulai, event khusus, dan pemilihan cuaca pada transisi musim/Soft Transition masih belum ditetapkan. Scheduler musim lain tidak otomatis mengikuti aturan ini.
+- Saat Autumn dimulai, episode pertama selalu **Sunny** selama 10 menit (20 tick) sesuai D-120. Setelah episode pembuka selesai, pemilihan kembali ke Weighted Random independen D-119; Sunny dapat terpilih lagi.
+- D-119 dan D-120 hanya mengatur scheduler Autumn dan cuaca pembukanya. Event khusus dan pemilihan cuaca pada transisi musim/Soft Transition masih belum ditetapkan. Scheduler musim lain tidak otomatis mengikuti aturan ini.
 - 1 tick = 30 detik, mengikuti sistem waktu yang sudah berlaku.
 - Setiap episode cuaca berdurasi 10 menit = 20 tick (1 tick = 30 detik). Peluang Mutation tetap di-roll per buah eligible per tick saat cuaca sumber aktif; bobot cuaca bukan multiplier peluang Mutation.
 
