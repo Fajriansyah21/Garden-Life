@@ -39,7 +39,7 @@ Spring memperkenalkan cuaca, WaterLevel, Mutation cuaca, dan perlindungan petir 
 - WaterLevel disimpan dengan presisi 0,001, rentang 0,000-5,000.
 - Mutation cuaca hanya roll pada plot yang ditempati. Greenhouse tidak menerima Mutation cuaca.
 - Maksimal 15 Mutation unik per buah.
-- **Wet (D-122):** rarity Common, tanpa efek gameplay, visual droplets statis berupa tetesan air bening kecil pada permukaan buah. Tidak ada animasi gerakan/mengalir atau partikel tambahan; pantulan cahaya lembut hanya detail visual statis. Sumber, peluang, dan Mutation Value tetap mengikuti D-086, D-094, dan D-101.
+- **Wet (D-122):** rarity Common, tanpa efek gameplay, visual droplets statis berupa tetesan air bening kecil pada permukaan buah. Tidak ada animasi gerakan/mengalir atau partikel tambahan; pantulan cahaya lembut hanya detail visual statis. Sumber, peluang, dan Mutation Value tetap mengikuti D-086, D-094, dan D-101.\n- **Flooded (D-123):** rarity Uncommon, tanpa efek gameplay, visual Water Coating berupa lapisan air bening transparan yang menutupi seluruh permukaan buah. Warna dan tekstur asli buah tetap terlihat; pantulan basah lebih kuat daripada Wet. Lapisan statis tanpa animasi, gerakan mengalir, tetesan jatuh, ripple, atau partikel tambahan. Sumber, peluang, eligibility, evolusi, dan Mutation Value tetap mengikuti D-084, D-087, D-088, D-094, dan D-101.
 
 ## 5. Thunderstorm dan perlindungan petir
 - Setiap plot melakukan roll sambaran 1% per tick; maksimal 5 sambaran per plot per episode.
