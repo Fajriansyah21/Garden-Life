@@ -2360,3 +2360,33 @@ Entri terbaru di paling atas.
   - Visual identity dan efek gameplay masing-masing Mutation.
   - Bobot pemilihan cuaca dan durasi episode Winter.
   - Rekonsiliasi roster cuaca Winter pada PRD dengan roster terbaru yang memuat Alpenglow.
+
+
+### D-116 · Mutation Value Winter
+- Tanggal: 2026-12-08
+- Diputuskan oleh: Pemilik proyek
+- Status: Disetujui
+- Memperbarui: Parameter ekonomi Mutation Winter yang masih terbuka pada D-114 dan D-115. D-101 tetap menjadi dasar model Mutation Value aditif dan rumus harga; D-114/D-115 tetap berlaku untuk sumber, Continuous Roll, peluang baseline, dan rarity tier.
+- Konteks: Setelah peluang baseline dan rarity tier Winter ditetapkan, pemilik menyetujui nilai ekonomi kelima Mutation Winter agar selaras dengan skala nilai Mutation musim lain.
+- Keputusan:
+  | Mutation | Rarity tier | Peluang baseline | Mutation Value |
+  |---|---|---:|---:|
+  | Snow | Common | 2,5%/tick | **+1,5** |
+  | Chill | Uncommon | 1,0%/tick | **+2,5** |
+  | Rosy | Rare | 0,75%/tick | **+3,5** |
+  | Icicle | Epic | 0,5%/tick | **+4,5** |
+  | Glacial | Legendary | 0,1%/tick | **+6,0** |
+  - Seluruh Mutation Value bersifat aditif dan dijumlahkan dengan Mutation lain yang dimiliki buah, sesuai D-101.
+  - Peluang baseline dan rarity tier pada tabel merupakan referensi D-115; D-116 tidak mengubah parameter perolehan tersebut.
+  - Glacial tetap Mutation mandiri, bukan evolusi Icicle atau Mutation lain.
+- Dampak:
+  - Harga jual buah tetap dihitung dengan rumus D-101: `Base Price × Variant Factor × Total Mutation Value`.
+  - Jika satu buah memiliki kelima Mutation Winter sekaligus, total Mutation Value Winter adalah **+18,0** sebelum Variant Factor. Nilai ini merupakan hasil penjumlahan lima Mutation terpisah, bukan multiplier tambahan.
+  - Akumulasi lintas musim tetap mengikuti aturan universal bahwa Mutation non-evolusi dapat tersimpan bersama; dampak total terhadap inflasi Life Coin perlu diaudit bersama seluruh roster Mutation dan durasi cuaca sebelum ekonomi jual dikunci.
+  - D-116 hanya menetapkan Mutation Value Winter. Keputusan ini tidak mengubah peluang, sumber, cadence, rarity, visual identity, efek gameplay, eligibility, roster cuaca, bobot, atau durasi episode.
+  - Tidak ada spec yang dinaikkan menjadi READY dan tidak ada perubahan scope Vertical Slice.
+- Hal yang belum diputuskan:
+  - Visual identity dan efek gameplay masing-masing Mutation Winter.
+  - Bobot pemilihan cuaca dan durasi episode Winter.
+  - Rekonsiliasi roster cuaca Winter pada PRD dengan roster terbaru yang memuat Alpenglow.
+  - Audit ekonomi gabungan Mutation lintas musim dan potensi inflasi Life Coin.
